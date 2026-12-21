@@ -2,7 +2,7 @@
 
 ## What this project is
 
-A transparency website for **Danphil Daniel** (UWP), **Colihaut Constituency** in Dominica, which covers three villages: **Colihaut**, **Dublanc (including Syndicate)** and **Bioche**.
+A transparency website for **Danphil Daniel, UWP Candidate**, **Colihaut Constituency** in Dominica, which covers three villages: **Colihaut**, **Dublanc (including Syndicate)** and **Bioche**.
 
 - **Slogan:** Less talk. More service.
 - **Secondary line:** Here to serve, not to be served.
@@ -103,4 +103,4 @@ _Fill this in after Prompt 2.2._
 
 ## Design context
 
-_Add a one-line pointer to the Impeccable design context file after Prompt 1.1._
+Product and design context for the Impeccable skill: `PRODUCT.md` (users, purpose, brand commitments, open decisions). The visual system will live in `DESIGN.md` after Prompt 1.2.
