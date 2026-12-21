@@ -75,27 +75,36 @@ Sample data is labelled SAMPLE. Never invent real facts about Danphil, donors or
 
 ## Folder layout
 
-_Fill this in as it is created._
+Next.js 16 with no `src/` folder; the `@/*` import alias points at the repo root. Next 16 differs from older versions: read `node_modules/next/dist/docs/` before using an unfamiliar API (see `AGENTS.md`). Cache Components is on, so a route that reads request data or the time must call `await connection()` (or use `"use cache"`).
 
 ```
-/                          repo root
-  CLAUDE.md                this file
-  Danphil Daniel Website Plan.md
-  Build Prompts.md
-  .claude/                 Claude Code settings, agents, skills
+app/                     routes (App Router); app/api/health = Render health check
+components/ui/           design-system components (Prompt 1.2)
+lib/                     server and shared logic; *.test.ts unit tests sit beside the code
+  db.ts                  Prisma client (pg adapter, server-only)
+  supabase/              Supabase clients: server.ts (cookies, RLS) and client.ts (browser)
+  generated/prisma/      generated Prisma client (gitignored)
+prisma/                  schema.prisma, migrations/ (incl. raw SQL rules), seed.ts
+prisma.config.ts         Prisma CLI config (uses DIRECT_URL for migrations)
+e2e/                     Playwright tests (phone 360x740 + desktop)
+scripts/                 build helpers (copy-standalone-assets.mjs)
+test/                    test helpers and stubs
+.github/workflows/ci.yml lint, typecheck, unit tests, build
+PRODUCT.md               product/design context for the Impeccable skill
 ```
 
 ## How to run, test and seed
 
-_Fill this in as it is created (after Prompt 2.1)._
-
-- Install: TBD
-- Dev server: TBD
-- Lint / typecheck: TBD
-- Unit tests (Vitest): TBD
-- E2E tests (Playwright): TBD
-- Database migrations: TBD
-- Seed SAMPLE data: TBD
+- Node 24+. Install: `npm install` (its postinstall runs `prisma generate`).
+- Env: copy `.env.example` to `.env` and fill in. Never commit `.env`.
+- Dev server: `npm run dev` (http://localhost:3000)
+- Lint / format / typecheck: `npm run lint`, `npm run format`, `npm run typecheck`
+- Unit tests (Vitest): `npm test`
+- E2E tests (Playwright): `npm run test:e2e` builds, then starts the standalone server on port 3100. First time: `npx playwright install chromium`.
+- Production build: `npm run build` (also copies `public/` and `.next/static/` into `.next/standalone/`), then `npm start` runs `node .next/standalone/server.js`, the same as Render.
+- Database migrations: `npm run db:migrate` (dev), `npm run db:deploy` (production)
+- Seed SAMPLE data: `npm run db:seed`
+- Prisma is pinned to 7.x (`prisma-client` generator + `@prisma/adapter-pg`). Don't move to 8 without a deliberate upgrade.
 
 ## Schema notes
 

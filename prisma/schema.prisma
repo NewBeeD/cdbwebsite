@@ -1,0 +1,12 @@
+// Prisma schema. Models arrive in Prompt 2.2 (Database schema and money safety).
+// Money rules (append-only ledger, no self-approval, buckets) are enforced by raw SQL
+// migrations in prisma/migrations as well as here. See CLAUDE.md.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
