@@ -1,0 +1,106 @@
+# CLAUDE.md
+
+## What this project is
+
+A transparency website for **Danphil Daniel** (UWP), **Colihaut Constituency** in Dominica, which covers three villages: **Colihaut**, **Dublanc (including Syndicate)** and **Bioche**.
+
+- **Slogan:** Less talk. More service.
+- **Secondary line:** Here to serve, not to be served.
+- **Purpose:** Show every project, the manifesto, and every dollar raised and spent, with honest progress for active projects.
+
+The site carries two identities:
+1. **Danphil's political site** (manifesto, projects, updates, advocacy, events).
+2. **The Constituency Development Fund**, independent of any party or government. It has its own name, mark and palette now, and later its own deployment, database and domain owned by the Fund.
+
+Source of truth for scope and features: `Danphil Daniel Website Plan.md` (the plan). Build steps, in order: `Build Prompts.md`.
+
+## Tech choices
+
+| Topic | Choice |
+|---|---|
+| Framework | Next.js (App Router), TypeScript (strict) |
+| Styling | Tailwind CSS, with design tokens from the Impeccable design pass |
+| Database | Supabase (PostgreSQL), Prisma for app data access |
+| Money safety | Enforced **inside the database** (triggers + permissions). Prisma's connection bypasses RLS, so RLS alone is not enough. |
+| Logins | Supabase Auth, no public sign-up; TOTP two-factor required for admin, treasurer, reviewer, board_member |
+| Files | Supabase Storage. Original receipts and bank statements are private; only redacted receipts become public, and only after approval. |
+| Hosting | Render Web Service, Next.js as Node server (`output: "standalone"`), `render.yaml` Blueprint, **paid instance** (no sleeping). Render Cron Jobs for scheduled tasks. No Vercel-only features. |
+| Tests | Vitest (logic, DB rules) and Playwright (360x740 phone + desktop) |
+| Analytics | Plausible or Umami (privacy-friendly, no ad trackers) |
+| Content | Sample data clearly marked **SAMPLE** until real content is ready |
+| Party colours | Neutral, token-swappable palette until UWP permission is confirmed |
+
+## Non-negotiable rules
+
+**Money**
+- Money entries are append-only. Never UPDATE or DELETE a transaction. Corrections are new entries linked by `correction_of`.
+- The only allowed change to a transaction is pending -> approved, setting `approved_by` and `approved_at`.
+- Nobody approves an entry they created, including the admin. Enforce it in the database, not only in the UI.
+- Fund-bucket entries must be approved by a user with the `board_member` role.
+- Every transaction has a bucket: `campaign`, `fund` or `restricted`. Restricted entries must name their project.
+- Store amounts as integer **EC$ cents**, plus `original_currency`, `original_amount` and `fx_rate` (and fees).
+- Only approved transactions are public.
+- Never add buckets together without labelling the total clearly.
+- The audit log is append-only and written by database triggers.
+
+**Progress**
+- Progress bars are calculated from milestones (weighted if weights exist, else equal shares). Never type a percentage by hand.
+- Every bar can explain itself on tap ("3 of 5 milestones done: ...").
+- Advocating projects show an action count ("5 actions taken, last one 12 Jan") instead of a bar.
+- On-hold projects always show their reason.
+
+**Privacy and consent**
+- Show donor names only with recorded consent; otherwise "Anonymous donor".
+- Never name individual workers without consent ("Labour: 3 workers, 2 days"). Businesses are always named.
+- Redact receipts (account numbers, IDs, personal phones, home addresses) before they go public. Strip EXIF/location from every upload.
+- Check photo consent before publishing photos of people; a parent's consent for children.
+- Never store canvass or voter data.
+- "Check on someone" requests, volunteer and donor lists are private, never public.
+
+**Experience**
+- Mobile first; readable at 320px wide. Light pages for weak data and cheap Android phones.
+- Elder-friendly: big-text toggle, WCAG AA contrast minimum, touch targets at least 44px, simple menus.
+- A WhatsApp share button and good link previews (Open Graph) on every content page.
+- A "Last updated" date on every page, from the latest change to that page's data.
+- Light Kwéyòl touches in headings and greetings, always alongside clear English.
+- Status badges use an icon and text, never colour alone.
+
+**Separation**
+- Keep the campaign and the Fund separate in data (buckets) and in branding (`data-brand` theme).
+- No attacks on opponents. Past-government-promise records need a source and a date.
+
+## Sample data and facts
+
+Sample data is labelled SAMPLE. Never invent real facts about Danphil, donors or projects. Use clearly marked `TODO` / `TODO-CONFIRM` placeholders instead. Leave policy blanks (`EC$___`) visible until they are decided.
+
+## Folder layout
+
+_Fill this in as it is created._
+
+```
+/                          repo root
+  CLAUDE.md                this file
+  Danphil Daniel Website Plan.md
+  Build Prompts.md
+  .claude/                 Claude Code settings, agents, skills
+```
+
+## How to run, test and seed
+
+_Fill this in as it is created (after Prompt 2.1)._
+
+- Install: TBD
+- Dev server: TBD
+- Lint / typecheck: TBD
+- Unit tests (Vitest): TBD
+- E2E tests (Playwright): TBD
+- Database migrations: TBD
+- Seed SAMPLE data: TBD
+
+## Schema notes
+
+_Fill this in after Prompt 2.2._
+
+## Design context
+
+_Add a one-line pointer to the Impeccable design context file after Prompt 1.1._
