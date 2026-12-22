@@ -26,6 +26,8 @@
   --c-on-action: #ffffff;
   --c-data: #0f2a47;
   --c-track: #e1e8ef;
+  --c-money-in: #1f5c99;
+  --c-money-out: #a8623a;
 
   /* Campaign letters are painted in capitals, one thick pinstripe. */
   --paint-case: uppercase;
@@ -48,6 +50,8 @@
   --c-on-action: #ffffff;
   --c-data: #3a2244;
   --c-track: #ece4ef;
+  --c-money-in: #74509a;
+  --c-money-out: #a8623a;
 
   /* The Fund letters in mixed case with a double hairline stripe: civic, not campaign. */
   --paint-case: none;
@@ -120,6 +124,8 @@
   --color-on-action: var(--c-on-action);
   --color-data: var(--c-data);
   --color-track: var(--c-track);
+  --color-money-in: var(--c-money-in);
+  --color-money-out: var(--c-money-out);
   --color-white: #ffffff;
 
   /* System fonts read the body: nothing to download. One small display face paints names and numbers. */

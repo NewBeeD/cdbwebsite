@@ -43,7 +43,7 @@ export const MONEY_APPROVER_ROLES: readonly Role[] = [
 ];
 
 export type Section =
-  "dashboard" | "money" | "reports" | "projects" | "content" | "settings" | "users";
+  "dashboard" | "money" | "reports" | "projects" | "content" | "messages" | "settings" | "users";
 
 type SectionInfo = {
   href: string;
@@ -84,6 +84,12 @@ export const SECTIONS: Record<Section, SectionInfo> = {
     description: "Updates, events and documents.",
     roles: ["admin", "editor", "project_lead"],
   },
+  messages: {
+    href: "/admin/messages",
+    label: "Messages",
+    description: "Messages sent through the contact form (private).",
+    roles: ["admin"],
+  },
   settings: {
     href: "/admin/settings",
     label: "Site settings",
@@ -104,6 +110,7 @@ export const SECTION_ORDER: readonly Section[] = [
   "reports",
   "projects",
   "content",
+  "messages",
   "settings",
   "users",
 ];

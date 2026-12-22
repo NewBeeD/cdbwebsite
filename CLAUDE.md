@@ -83,7 +83,11 @@ components/ui/           design-system components ("Painted boat"); import from 
 components/site/         public frame: PublicFrame (header, menu, footer, emergency banner), PageFoot, Kweyol
 components/home/         home page sections (each DB part streams in its own Suspense)
 components/projects/     ProjectCard (status, place, plan, milestone bar or action tally, MoneyBar), Tracker (filtered list), StatusKey, ProjectDetail (the project page's sections)
+components/money/        Every Dollar: EveryDollarLedger (books tabs, totals, lists, bank checks, CSV link), Charts (server-drawn HTML bars + table views)
 components/plan/         plan tiles, linked projects, change history, PDF downloads
+components/events/       EventList (upcoming with .ics + WhatsApp share, past with recaps)
+components/contact/      ContactForm (client; Server Action in app/(site)/contact/actions.ts)
+components/donate/       Donate steps (choose campaign/project, bank/cash/abroad/online), OnlineGiftForm
 components/content/      Todo / Confirm / MediaPlaceholder marks for MDX, SampleNotice
 content/                 written pages as MDX + YAML frontmatter: about.mdx, plan-overview.mdx, manifesto/<slug>.mdx (+ index.ts registry). Words come from "Draft Manifesto Colihaut Constituency.pdf" (`draft: true`)
 mdx-components.tsx       how MDX elements look (required by @next/mdx)
@@ -109,10 +113,19 @@ lib/                     server and shared logic; *.test.ts unit tests sit besid
   kweyol.ts              every Kwéyòl phrase in one place (TODO-CONFIRM by a speaker)
   content.ts, manifesto.ts  MDX frontmatter checks; PLAN_SLUGS (the eight plans of the Draft Manifesto, 25 Nov 2026; = projects.plan_slug)
   village-promises.ts    promises by village, exactly as the plan lists them
+  every-dollar.ts        Every Dollar rules: ?books=/?project= views, PUBLIC_LEDGER_SQL (approved only; tested on PGlite), sums, admin share, CSV
+  every-dollar.server.ts cached ledger + reconciliation reads
   plan.server.ts         a plan's linked projects (cached)
   projects.ts            tracker rules: URL filters (?village=&plan=&status=), status order, project money, volunteer totals
   projects.server.ts     tracker list and one project's page (cached; public data only, consent checked on read)
   files.server.ts        public file lookup + signed Storage links (served by app/files/[id])
+  events.ts, events.server.ts   event types, eventWhere(), splitEvents() (upcoming until it ends), cached list
+  contact.ts, contact.server.ts form rules, honeypot, rate limit (per-sender HMAC of IP, key per process), save + notify
+  email.ts               email interface (EMAIL_PROVIDER=resend built in; off = log only)
+  turnstile.ts           optional Cloudflare Turnstile (on only with both keys)
+  donate.ts, donate.server.ts   ?for= choice, transfer reference, BANK_ACCOUNTS (TODO-CONFIRM), giving projects
+  payments.ts            PaymentProvider interface + FEATURE_ONLINE_PAYMENTS flag (no provider registered yet)
+  policies.ts            POLICY_SLUGS (= footer POLICY_LINKS); MDX in content/policies/
   auth/                  roles.ts (who sees what), staff.ts (requireStaff: the one gate), forms.ts
   supabase/              Supabase clients: server.ts (cookies, RLS), client.ts (browser), admin.ts (secret key)
   generated/prisma/      generated Prisma client (gitignored)
@@ -147,6 +160,7 @@ PRODUCT.md               product/design context for the Impeccable skill
 - The emergency banner, "Last updated" dates and public page data are cached for about a minute. Admin changes must call `revalidateTag("site-settings")` / `revalidateTag("last-updated")` / `revalidateTag("public-data")` (`PUBLIC_DATA_TAG`).
 - Database `DATE` columns arrive as UTC midnight, which is the evening before in Dominica. Pass `dbDay(date)` (a "YYYY-MM-DD" string) to the date formatters and components, never the raw Date.
 - Home money summary: campaign + restricted only, approved only, labelled as such; the Fund is never added in. Fees count as spending; in-kind gifts are shown beside the totals, never in them.
+- Every Dollar reads money only through `PUBLIC_LEDGER_SQL` in `lib/every-dollar.ts` (approved entries, consented donor names, businesses named, workers counted, roles not staff names, redacted receipts only). Extend that query, and its PGlite test, rather than reading transactions another way. The CSV (`/every-dollar/data.csv`) uses the same read. Chart colours are the `money-in` / `money-out` tokens (validated as a colour-blind-safe pair per brand).
 - Written pages are MDX in `content/`, imported by their page (never routed). Frontmatter is checked by `lib/content.ts` / `lib/manifesto.ts` (bad YAML fails build and tests; quote values containing ": "). A plan's `last_updated` must equal its newest `changes` entry, so every change is recorded. Use `<Todo>` for missing detail and `<Confirm>` around unchecked facts.
 - `notFound()` on a public page renders `app/(site)/not-found.tsx` inside the frame. With Cache Components a request-time `notFound()` may return HTTP 200 + noindex (documented Next behaviour).
 - Menu and footer paths are fixed in `lib/site.ts` (`/plan`, `/projects`, `/every-dollar`, `/events`, `/about`, `/donate`, `/contact`, `/policies/*`, `/fund`). Build later pages at exactly these paths.
@@ -159,6 +173,8 @@ PRODUCT.md               product/design context for the Impeccable skill
 - `reconciliations` are append-only, prepared and checked by two different people (Fund: board member checks); `difference_cents` = bank − book; non-zero needs an explanation.
 - `documents`: bank statements never public; a receipt is public only as an approved redacted copy (`redacted_from` set). Project photos carry `photo_stage` (before/during/after), `caption`, and `shows_people`; a public photo of people needs `photo_consent_id` (an active `photo` consent).
 - Files live in one PRIVATE Storage bucket (`SUPABASE_STORAGE_BUCKET`, default `documents`). The public reaches a file only via `/files/<id>`, which re-checks it is public (and its consent still stands) and redirects to a short-lived signed link. Never link Storage directly.
+- `contact_messages` (`*_contact_messages` migration): private, closed to the browser. Needs a phone or an email; kept as sent (only `notified_at` may be set, once); deletable for a "forget me" request. Stores a rate-limit hash, never the IP. Admin reads them at `/admin/messages` (admin only).
+- Streamed (Suspense) content needs JavaScript to appear. Anything that must work without JS (the contact form) goes in the page's static shell, not behind request data.
 - Project page details (`*_project_details` migration): `project_partners` (organisations, always named), `volunteer_sessions` (counts and hours only, never names), `volunteer_thanks` (a name only through an active `name` consent; server-only), `project_problems` (resolved needs a resolution).
 - Donor names: use SQL `donor_display_name(id)`, which returns the name only while a `name` consent is active, else "Anonymous donor".
 - Audit: AFTER triggers on every table write `audit_log` (append-only). Actor comes from `app.user_id`, so do admin writes through `withActor(userId, tx => ...)` in `lib/db.ts`. A new table needs the audit trigger (a test fails otherwise).

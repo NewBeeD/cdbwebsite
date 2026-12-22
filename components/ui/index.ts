@@ -21,4 +21,11 @@ export { ShareOnWhatsApp, whatsAppShareHref } from "./ShareOnWhatsApp";
 export { BigTextToggle } from "./BigTextToggle";
 export { PaintedBand, RegCode } from "./Painted";
 export { StickyFoot } from "./StickyFoot";
-export { TextField, Checkbox, CheckboxGroup, FieldError } from "./Field";
+export {
+  TextField,
+  TextAreaField,
+  SelectField,
+  Checkbox,
+  CheckboxGroup,
+  FieldError,
+} from "./Field";

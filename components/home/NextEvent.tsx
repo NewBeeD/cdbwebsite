@@ -4,7 +4,7 @@ import { buttonClasses, EmptyState, Link, SampleTag } from "@/components/ui";
 import { CalendarIcon, ClockIcon, PinIcon } from "@/components/ui/icons";
 import { formatEventWhen } from "@/lib/dates";
 import { getUpcomingEvents } from "@/lib/home.server";
-import { VILLAGE_LABELS } from "@/lib/places";
+import { eventFacts, eventWhere, isStillAhead } from "@/lib/events";
 import { HomeSection, SectionLoading, SectionUnavailable } from "./Section";
 
 /** The next approved event, with "Add to calendar" (an .ics file every phone understands). */
@@ -36,7 +36,9 @@ async function EventBox() {
     return <SectionUnavailable what="next event" />;
   }
 
-  const event = firstStillAhead(events);
+  // The list is cached for a minute or so: skip any event that has ended since.
+  const now = new Date();
+  const event = events.find((e) => isStillAhead(e, now));
 
   if (!event) {
     return (
@@ -47,12 +49,7 @@ async function EventBox() {
     );
   }
 
-  // "Bioche basketball court, Bioche" says Bioche twice; name the village only if needed.
-  const village = event.village ? VILLAGE_LABELS[event.village] : null;
-  const where =
-    village && !event.place.toLowerCase().includes(village.toLowerCase())
-      ? `${event.place}, ${village}`
-      : event.place;
+  const where = eventWhere(event.place, event.village);
 
   return (
     <article className="flex flex-1 flex-col gap-3 rounded-md border-2 border-rule-soft bg-ground p-4">
@@ -76,11 +73,7 @@ async function EventBox() {
           </span>
         </li>
       </ul>
-      <p className="text-sm text-ink-muted">
-        {[event.audience ? `For: ${event.audience}` : null, event.isFree ? "Free" : "Not free"]
-          .filter(Boolean)
-          .join(" · ")}
-      </p>
+      <p className="text-sm text-ink-muted">{eventFacts(event)}</p>
       {event.description ? <p className="text-pretty">{event.description}</p> : null}
       <div className="mt-auto pt-1">
         <a
@@ -94,10 +87,4 @@ async function EventBox() {
       </div>
     </article>
   );
-}
-
-/** The list is cached for a minute or so: skip any event that has started since. */
-function firstStillAhead<T extends { startsAt: Date }>(events: readonly T[]): T | undefined {
-  const now = Date.now();
-  return events.find((e) => e.startsAt.getTime() > now);
 }

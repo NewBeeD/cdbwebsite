@@ -1,4 +1,9 @@
-import type { InputHTMLAttributes, ReactNode } from "react";
+import type {
+  InputHTMLAttributes,
+  ReactNode,
+  SelectHTMLAttributes,
+  TextareaHTMLAttributes,
+} from "react";
 import { cx } from "@/lib/cx";
 
 /*
@@ -114,5 +119,121 @@ export function CheckboxGroup({
       {children}
       {error ? <FieldError>{error}</FieldError> : null}
     </fieldset>
+  );
+}
+
+function FieldFrame({
+  id,
+  label,
+  hint,
+  error,
+  className,
+  children,
+}: {
+  id: string;
+  label: ReactNode;
+  hint?: ReactNode;
+  error?: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className={cx("flex flex-col gap-1.5", className)}>
+      <label htmlFor={id} className="font-semibold">
+        {label}
+      </label>
+      {hint ? (
+        <p id={`${id}-hint`} className="text-sm text-ink-muted">
+          {hint}
+        </p>
+      ) : null}
+      {children}
+      {error ? <FieldError id={`${id}-error`}>{error}</FieldError> : null}
+    </div>
+  );
+}
+
+function boxClasses(error?: string) {
+  return cx(
+    "w-full rounded-md border-2 bg-ground px-3 py-2 text-base text-ink",
+    error ? "border-[var(--f-error-rule)]" : "border-rule",
+  );
+}
+
+type TextAreaFieldProps = Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "id" | "name"> & {
+  name: string;
+  label: ReactNode;
+  hint?: ReactNode;
+  error?: string;
+  id?: string;
+};
+
+/** A box for longer writing, with the same label, hint and error as TextField. */
+export function TextAreaField({
+  name,
+  label,
+  hint,
+  error,
+  id = `field-${name}`,
+  className,
+  rows = 6,
+  ...rest
+}: TextAreaFieldProps) {
+  return (
+    <FieldFrame id={id} label={label} hint={hint} error={error} className={className}>
+      <textarea
+        id={id}
+        name={name}
+        rows={rows}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={cx(hint ? `${id}-hint` : null, error ? `${id}-error` : null) || undefined}
+        className={cx(boxClasses(error), "min-h-32 resize-y")}
+        {...rest}
+      />
+    </FieldFrame>
+  );
+}
+
+type SelectFieldProps = Omit<SelectHTMLAttributes<HTMLSelectElement>, "id" | "name"> & {
+  name: string;
+  label: ReactNode;
+  hint?: ReactNode;
+  error?: string;
+  id?: string;
+  options: readonly { value: string; label: string }[];
+  /** The first, empty choice, e.g. "Choose one (optional)". */
+  placeholder?: string;
+};
+
+/** A drop-down list: a native select, which every phone shows in its own easy picker. */
+export function SelectField({
+  name,
+  label,
+  hint,
+  error,
+  id = `field-${name}`,
+  className,
+  options,
+  placeholder,
+  ...rest
+}: SelectFieldProps) {
+  return (
+    <FieldFrame id={id} label={label} hint={hint} error={error} className={className}>
+      <select
+        id={id}
+        name={name}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={cx(hint ? `${id}-hint` : null, error ? `${id}-error` : null) || undefined}
+        className={cx(boxClasses(error), "min-h-12")}
+        {...rest}
+      >
+        {placeholder !== undefined ? <option value="">{placeholder}</option> : null}
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    </FieldFrame>
   );
 }

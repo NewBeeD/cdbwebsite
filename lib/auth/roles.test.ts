@@ -40,6 +40,7 @@ describe("sections by role", () => {
       "reports",
       "projects",
       "content",
+      "messages",
       "settings",
       "users",
     ]);

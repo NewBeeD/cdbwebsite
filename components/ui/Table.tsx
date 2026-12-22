@@ -16,6 +16,8 @@ type TableProps<Row> = {
   columns: readonly TableColumn<Row>[];
   rows: readonly Row[];
   rowKey: (row: Row) => string;
+  /** An id for each row, so a link can jump to it (e.g. "entry-42"). */
+  rowId?: (row: Row) => string;
   /** Shown in place of the table when there are no rows. */
   empty?: ReactNode;
   className?: string;
@@ -32,6 +34,7 @@ export function Table<Row>({
   columns,
   rows,
   rowKey,
+  rowId,
   empty,
   className,
 }: TableProps<Row>) {
@@ -61,7 +64,11 @@ export function Table<Row>({
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={rowKey(row)} className="border-b border-rule-soft">
+            <tr
+              key={rowKey(row)}
+              id={rowId?.(row)}
+              className="scroll-mt-20 border-b border-rule-soft target:bg-ground-2"
+            >
               {columns.map((c) => (
                 <td
                   key={c.key}

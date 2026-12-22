@@ -1,7 +1,7 @@
 import { connection, type NextRequest } from "next/server";
 import { getPublicEvent } from "@/lib/home.server";
 import { buildIcs } from "@/lib/ics";
-import { VILLAGE_LABELS } from "@/lib/places";
+import { eventPath, eventWhere } from "@/lib/events";
 import { absoluteUrl, siteUrl } from "@/lib/site";
 
 // "Add to my calendar": one approved event as an .ics file. Unapproved or unknown events
@@ -27,11 +27,7 @@ export async function GET(_req: NextRequest, ctx: RouteContext<"/events/[slug]/c
     });
   }
 
-  const village = event.village ? VILLAGE_LABELS[event.village] : null;
-  const location =
-    village && !event.place.toLowerCase().includes(village.toLowerCase())
-      ? `${event.place}, ${village}, Dominica`
-      : `${event.place}, Dominica`;
+  const location = `${eventWhere(event.place, event.village)}, Dominica`;
 
   const ics = buildIcs({
     uid: `${event.slug}@${new URL(siteUrl()).host}`,
@@ -40,7 +36,7 @@ export async function GET(_req: NextRequest, ctx: RouteContext<"/events/[slug]/c
     endsAt: event.endsAt,
     location,
     description: event.description,
-    url: absoluteUrl(`/events/${event.slug}`),
+    url: absoluteUrl(eventPath(event.slug)),
   });
 
   return new Response(ics, {

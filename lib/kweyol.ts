@@ -13,6 +13,7 @@ export const KWEYOL = {
   together: { kw: "Ansanm, nou pi fò", en: "Together, we're stronger" },
   ourPlan: { kw: "Plan nou", en: "Our plan" },
   everyVillage: { kw: "Chak vilaj", en: "Every village" },
+  everyDollar: { kw: "Chak dola", en: "Every dollar" },
 } as const satisfies Record<string, KweyolPhrase>;
 
 /**

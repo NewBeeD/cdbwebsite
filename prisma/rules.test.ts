@@ -383,6 +383,7 @@ describe("row-level security and browser access", () => {
         "users",
         "audit_log",
         "reconciliations",
+        "contact_messages",
       ]) {
         await expect(asRole(role, () => db.query(`SELECT * FROM ${table}`))).rejects.toThrow(
           /permission denied/,
@@ -561,5 +562,42 @@ describe("project page details", () => {
     } finally {
       await db.exec(`RESET ROLE`);
     }
+  });
+});
+
+describe("contact messages", () => {
+  async function send(fields: { phone?: string | null; email?: string | null; ref?: number }) {
+    return one<{ id: string }>(
+      `INSERT INTO contact_messages (name, phone, email, message, transaction_number, sender_hash)
+       VALUES ('SAMPLE Sender', $1, $2, 'SAMPLE message', $3, 'hash') RETURNING id`,
+      [fields.phone ?? null, fields.email ?? null, fields.ref ?? null],
+    );
+  }
+
+  it("needs a way to reply: a phone/WhatsApp number or an email", async () => {
+    await expect(send({})).rejects.toThrow(/contact_messages_reply_way/);
+    await expect(send({ phone: "  ", email: "" })).rejects.toThrow(/contact_messages_reply_way/);
+    await expect(send({ phone: "767 555 0100" })).resolves.toBeTruthy();
+    await expect(send({ email: "sample@example.com" })).resolves.toBeTruthy();
+    await expect(send({ phone: "767 555 0100", ref: 0 })).rejects.toThrow(
+      /transaction_number_positive/,
+    );
+  });
+
+  it("keeps a message as sent: only notified_at may be set, once", async () => {
+    const { id } = await send({ phone: "767 555 0100", ref: 12 });
+    await expect(
+      db.query(`UPDATE contact_messages SET message = 'changed' WHERE id = $1`, [id]),
+    ).rejects.toThrow(/kept as sent/);
+    await db.query(`UPDATE contact_messages SET notified_at = now() WHERE id = $1`, [id]);
+    await expect(
+      db.query(`UPDATE contact_messages SET notified_at = now() WHERE id = $1`, [id]),
+    ).rejects.toThrow(/kept as sent/);
+    const audit = await db.query<{ action: string }>(
+      `SELECT action FROM audit_log WHERE table_name = 'contact_messages' AND row_id = $1
+       ORDER BY id`,
+      [id],
+    );
+    expect(audit.rows.map((r) => r.action)).toEqual(["INSERT", "UPDATE"]);
   });
 });

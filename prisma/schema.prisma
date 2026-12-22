@@ -553,6 +553,29 @@ model Update {
   @@map("updates")
 }
 
+/// Messages from the contact form. Private: never public, server-only, closed to the browser.
+/// At least one way to reply (phone/WhatsApp or email) is required (database check).
+model ContactMessage {
+  id                String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name              String
+  /// Phone or WhatsApp number, as typed.
+  phone             String?
+  email             String?
+  village           Village?
+  message           String
+  /// "Question about a transaction?": the public entry number (#12), as given.
+  transactionNumber Int?      @map("transaction_number")
+  /// HMAC of the sender's IP address, only for the rate limit. Never the address itself.
+  senderHash        String    @map("sender_hash")
+  /// When the admin was emailed about it (null: not sent, or email not set up).
+  notifiedAt        DateTime? @map("notified_at") @db.Timestamptz
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz
+
+  @@index([senderHash, createdAt])
+  @@index([createdAt])
+  @@map("contact_messages")
+}
+
 /// Community events. Submitted events stay hidden until approved.
 model Event {
   id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
