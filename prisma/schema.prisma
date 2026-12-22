@@ -1,6 +1,11 @@
-// Prisma schema. Models arrive in Prompt 2.2 (Database schema and money safety).
-// Money rules (append-only ledger, no self-approval, buckets) are enforced by raw SQL
-// migrations in prisma/migrations as well as here. See CLAUDE.md.
+// Prisma schema, Phase 1.
+//
+// Prisma describes the tables; the money rules live in the database itself, in the raw SQL
+// migration prisma/migrations/*_money_rules (triggers, checks, grants, row-level security).
+// Prisma's connection bypasses RLS, so never rely on this file alone for a rule. See CLAUDE.md.
+//
+// Conventions: tables and columns are snake_case in Postgres (@@map / @map), camelCase here.
+// Money is integer EC$ cents (Int, max about EC$21 million per entry).
 
 generator client {
   provider = "prisma-client"
@@ -9,4 +14,519 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+}
+
+// ---------------------------------------------------------------------------
+// Enums
+// ---------------------------------------------------------------------------
+
+enum UserRole {
+  admin
+  treasurer
+  editor
+  project_lead
+  reviewer
+  board_member
+
+  @@map("user_role")
+}
+
+/// Dublanc includes Syndicate (use `place` for the exact spot).
+enum Village {
+  colihaut
+  dublanc
+  bioche
+
+  @@map("village")
+}
+
+enum ProjectStatus {
+  idea
+  planning
+  seeking_funds
+  in_progress
+  completed
+  on_hold
+  advocating
+
+  @@map("project_status")
+}
+
+/// Which bank account / books the money belongs to. Never mix them without a label.
+enum Bucket {
+  campaign
+  fund
+  restricted
+
+  @@map("bucket")
+}
+
+enum TxDirection {
+  in
+  out
+
+  @@map("tx_direction")
+}
+
+enum TxStatus {
+  pending
+  approved
+
+  @@map("tx_status")
+}
+
+enum TxMethod {
+  cash
+  bank_transfer
+  online
+  cheque
+  in_kind
+
+  @@map("tx_method")
+}
+
+/// What money out was spent on (the "where it went" breakdown).
+enum TxCategory {
+  materials
+  labour
+  transport
+  equipment
+  events
+  admin
+  fees
+  other
+
+  @@map("tx_category")
+}
+
+enum PayeeKind {
+  business
+  individual
+  workers
+  organisation
+
+  @@map("payee_kind")
+}
+
+enum DonorLocation {
+  local
+  diaspora
+
+  @@map("donor_location")
+}
+
+enum AdvocacyType {
+  letter
+  meeting
+  petition
+  follow_up
+
+  @@map("advocacy_type")
+}
+
+enum ConsentPurpose {
+  name
+  photo
+  business_listing
+
+  @@map("consent_purpose")
+}
+
+enum UpdateStatus {
+  draft
+  published
+
+  @@map("update_status")
+}
+
+enum EventType {
+  sport
+  youth
+  elders
+  church
+  market
+  training
+  clean_up
+  day_of_service
+  meeting
+  cultural
+  other
+
+  @@map("event_type")
+}
+
+enum DocumentKind {
+  receipt
+  bank_statement
+  letter
+  photo
+  report
+  constitution
+  other
+
+  @@map("document_kind")
+}
+
+// ---------------------------------------------------------------------------
+// People and settings
+// ---------------------------------------------------------------------------
+
+/// Staff logins. `id` is the Supabase Auth user id (auth.users.id); invites arrive in Prompt 2.3.
+model User {
+  id          String     @id @db.Uuid
+  email       String     @unique
+  displayName String     @map("display_name")
+  roles       UserRole[]
+  active      Boolean    @default(true)
+  createdAt   DateTime   @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  ledProjects         Project[]        @relation("ProjectLead")
+  createdTransactions Transaction[]    @relation("TxCreatedBy")
+  approvedTxs         Transaction[]    @relation("TxApprovedBy")
+  preparedRecs        Reconciliation[] @relation("RecPreparedBy")
+  checkedRecs         Reconciliation[] @relation("RecCheckedBy")
+  updates             Update[]
+  approvedEvents      Event[]
+  uploadedDocuments   Document[]       @relation("DocUploadedBy")
+  approvedDocuments   Document[]       @relation("DocApprovedBy")
+  recordedConsents    Consent[]
+
+  @@map("users")
+}
+
+/// One row only (id = 1).
+model SiteSettings {
+  id               Int      @id @default(1)
+  emergencyMode    Boolean  @default(false) @map("emergency_mode")
+  emergencyMessage String?  @map("emergency_message")
+  updatedAt        DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+  updatedById      String?  @map("updated_by") @db.Uuid
+
+  @@map("site_settings")
+}
+
+// ---------------------------------------------------------------------------
+// Projects
+// ---------------------------------------------------------------------------
+
+model Project {
+  id               String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug             String        @unique
+  name             String
+  villages         Village[]
+  /// Exact spot within a village, e.g. "Syndicate".
+  place            String?
+  /// Manifesto plan this belongs to (manifesto pages arrive in Prompt 3.2).
+  planSlug         String?       @map("plan_slug")
+  status           ProjectStatus @default(idea)
+  /// Required when status = on_hold (database check).
+  holdReason       String?       @map("hold_reason")
+  summary          String
+  problem          String?
+  beneficiaries    String?
+  budgetCents      Int?          @map("budget_cents")
+  /// Which books this project's money is kept in.
+  bucket           Bucket        @default(campaign)
+  startOn          DateTime?     @map("start_on") @db.Date
+  expectedFinishOn DateTime?     @map("expected_finish_on") @db.Date
+  finishedOn       DateTime?     @map("finished_on") @db.Date
+  leadId           String?       @map("lead_id") @db.Uuid
+  isSample         Boolean       @default(false) @map("is_sample")
+  createdAt        DateTime      @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt        DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  lead            User?            @relation("ProjectLead", fields: [leadId], references: [id])
+  milestones      Milestone[]
+  advocacyActions AdvocacyAction[]
+  transactions    Transaction[]
+  updates         Update[]
+  documents       Document[]
+
+  @@index([status])
+  @@map("projects")
+}
+
+/// Drives the progress bar. Weighted only when every milestone of the project has a weight.
+model Milestone {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  projectId    String    @map("project_id") @db.Uuid
+  position     Int
+  title        String
+  weight       Int?
+  done         Boolean   @default(false)
+  /// Set exactly when done (database check).
+  doneOn       DateTime? @map("done_on") @db.Date
+  note         String?
+  proofPhotoId String?   @map("proof_photo_id") @db.Uuid
+  updatedAt    DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  project    Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  proofPhoto Document? @relation("MilestoneProof", fields: [proofPhotoId], references: [id])
+
+  @@unique([projectId, position])
+  @@map("milestones")
+}
+
+/// For Advocating projects: what was done to push government, shown instead of a bar.
+model AdvocacyAction {
+  id           String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  projectId    String       @map("project_id") @db.Uuid
+  takenOn      DateTime     @map("taken_on") @db.Date
+  type         AdvocacyType
+  sentTo       String       @map("sent_to")
+  summary      String
+  response     String?
+  responseOn   DateTime?    @map("response_on") @db.Date
+  attachmentId String?      @map("attachment_id") @db.Uuid
+  createdAt    DateTime     @default(now()) @map("created_at") @db.Timestamptz
+
+  project    Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  attachment Document? @relation("AdvocacyAttachment", fields: [attachmentId], references: [id])
+
+  @@index([projectId, takenOn])
+  @@map("advocacy_actions")
+}
+
+// ---------------------------------------------------------------------------
+// Money
+// ---------------------------------------------------------------------------
+
+/// Private list (never public). Public pages show a name only with an active `name` consent.
+model Donor {
+  id        String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  /// The name to show publicly if (and only if) consent is on record.
+  name      String
+  location  DonorLocation
+  /// ISO 3166-1 alpha-2, e.g. DM, US, GB, CA.
+  country   String        @default("DM") @db.Char(2)
+  village   Village?
+  contact   String?
+  notes     String?
+  isSample  Boolean       @default(false) @map("is_sample")
+  createdAt DateTime      @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  transactions Transaction[]
+  consents     Consent[]
+
+  @@map("donors")
+}
+
+/// Append-only ledger. The only allowed change is pending -> approved (approved_by, approved_at).
+/// Corrections are new rows with `correctionOf` set; their signed amount adjusts the original.
+model Transaction {
+  id                  String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  /// Human-friendly running number for "Question about entry #42?".
+  number              Int         @unique @default(autoincrement())
+  direction           TxDirection
+  bucket              Bucket
+  status              TxStatus    @default(pending)
+  /// When the money moved (Dominica date).
+  occurredOn          DateTime    @map("occurred_on") @db.Date
+  /// EC$ cents, gross. Positive, except a correction may be negative.
+  amountCents         Int         @map("amount_cents")
+  /// Bank or payment fees, EC$ cents.
+  feesCents           Int         @default(0) @map("fees_cents")
+  /// ISO 4217, e.g. XCD, USD, GBP, CAD.
+  originalCurrency    String      @default("XCD") @map("original_currency") @db.Char(3)
+  /// Amount in the original currency's minor units (cents/pence).
+  originalAmountMinor Int         @map("original_amount_minor")
+  /// EC$ per 1 unit of the original currency (1 for XCD).
+  fxRate              Decimal     @default(1) @map("fx_rate") @db.Decimal(12, 6)
+  method              TxMethod
+  /// In-kind gifts are estimates and must say so.
+  isEstimate          Boolean     @default(false) @map("is_estimate")
+  category            TxCategory?
+  description         String
+  /// Required when bucket = restricted.
+  projectId           String?     @map("project_id") @db.Uuid
+  donorId             String?     @map("donor_id") @db.Uuid
+  payeeName           String?     @map("payee_name")
+  payeeKind           PayeeKind?  @map("payee_kind")
+  /// "Labour: 3 workers, 2 days" when individual workers aren't named.
+  workersCount        Int?        @map("workers_count")
+  workDays            Decimal?    @map("work_days") @db.Decimal(5, 1)
+  correctionOfId      String?     @map("correction_of") @db.Uuid
+  createdById         String      @map("created_by") @db.Uuid
+  createdAt           DateTime    @default(now()) @map("created_at") @db.Timestamptz
+  approvedById        String?     @map("approved_by") @db.Uuid
+  approvedAt          DateTime?   @map("approved_at") @db.Timestamptz
+  isSample            Boolean     @default(false) @map("is_sample")
+
+  project      Project?      @relation(fields: [projectId], references: [id], onDelete: Restrict)
+  donor        Donor?        @relation(fields: [donorId], references: [id], onDelete: Restrict)
+  correctionOf Transaction?  @relation("Correction", fields: [correctionOfId], references: [id], onDelete: Restrict)
+  corrections  Transaction[] @relation("Correction")
+  createdBy    User          @relation("TxCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  approvedBy   User?         @relation("TxApprovedBy", fields: [approvedById], references: [id], onDelete: Restrict)
+  documents    Document[]
+
+  @@index([bucket, status, occurredOn])
+  @@index([projectId])
+  @@map("transactions")
+}
+
+/// Monthly check of the books against the bank statement. Append-only.
+model Reconciliation {
+  id               String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  bucket           Bucket
+  /// First day of the month checked.
+  month            DateTime @db.Date
+  bankBalanceCents Int      @map("bank_balance_cents")
+  bookBalanceCents Int      @map("book_balance_cents")
+  /// bank - book (a database check keeps it honest).
+  differenceCents  Int      @map("difference_cents")
+  /// Required when the difference isn't zero (database check).
+  explanation      String?
+  preparedById     String   @map("prepared_by") @db.Uuid
+  checkedById      String   @map("checked_by") @db.Uuid
+  checkedAt        DateTime @default(now()) @map("checked_at") @db.Timestamptz
+  /// The bank statement PDF. Private, never public.
+  statementId      String?  @map("statement_id") @db.Uuid
+  isSample         Boolean  @default(false) @map("is_sample")
+
+  preparedBy User      @relation("RecPreparedBy", fields: [preparedById], references: [id], onDelete: Restrict)
+  checkedBy  User      @relation("RecCheckedBy", fields: [checkedById], references: [id], onDelete: Restrict)
+  statement  Document? @relation("RecStatement", fields: [statementId], references: [id])
+
+  @@unique([bucket, month])
+  @@map("reconciliations")
+}
+
+// ---------------------------------------------------------------------------
+// Consent, content and files
+// ---------------------------------------------------------------------------
+
+/// Whose permission, for what, when given and when withdrawn. A parent gives it for a child.
+model Consent {
+  id             String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  purpose        ConsentPurpose
+  /// The person (or business) the consent is about.
+  subjectName    String         @map("subject_name")
+  /// Set when the subject is a child; then `givenBy` is the parent or guardian.
+  subjectIsMinor Boolean        @default(false) @map("subject_is_minor")
+  givenBy        String         @map("given_by")
+  donorId        String?        @map("donor_id") @db.Uuid
+  givenOn        DateTime       @map("given_on") @db.Date
+  withdrawnOn    DateTime?      @map("withdrawn_on") @db.Date
+  /// A signed form or message, kept private.
+  evidenceId     String?        @map("evidence_id") @db.Uuid
+  notes          String?
+  recordedById   String         @map("recorded_by") @db.Uuid
+  createdAt      DateTime       @default(now()) @map("created_at") @db.Timestamptz
+
+  donor      Donor?    @relation(fields: [donorId], references: [id], onDelete: Cascade)
+  evidence   Document? @relation("ConsentEvidence", fields: [evidenceId], references: [id])
+  recordedBy User      @relation(fields: [recordedById], references: [id], onDelete: Restrict)
+
+  @@index([donorId, purpose])
+  @@map("consents")
+}
+
+/// News posts ("This week in the constituency"), tagged by project and village.
+model Update {
+  id          String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug        String       @unique
+  title       String
+  body        String
+  status      UpdateStatus @default(draft)
+  publishedAt DateTime?    @map("published_at") @db.Timestamptz
+  projectId   String?      @map("project_id") @db.Uuid
+  villages    Village[]
+  authorId    String       @map("author_id") @db.Uuid
+  isSample    Boolean      @default(false) @map("is_sample")
+  createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  project Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  author  User     @relation(fields: [authorId], references: [id], onDelete: Restrict)
+
+  @@index([status, publishedAt])
+  @@map("updates")
+}
+
+/// Community events. Submitted events stay hidden until approved.
+model Event {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug            String    @unique
+  title           String
+  description     String?
+  type            EventType
+  startsAt        DateTime  @map("starts_at") @db.Timestamptz
+  endsAt          DateTime? @map("ends_at") @db.Timestamptz
+  place           String
+  village         Village?
+  /// Who it's for, e.g. "Youths 12-18".
+  audience        String?
+  organiser       String
+  contactName     String?   @map("contact_name")
+  contactPhone    String?   @map("contact_phone")
+  isFree          Boolean   @default(true) @map("is_free")
+  approved        Boolean   @default(false)
+  approvedById    String?   @map("approved_by") @db.Uuid
+  /// Set when sent in through "Submit your event" (private).
+  submittedByName String?   @map("submitted_by_name")
+  recap           String?
+  isSample        Boolean   @default(false) @map("is_sample")
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt       DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  approvedBy User? @relation(fields: [approvedById], references: [id], onDelete: Restrict)
+
+  @@index([approved, startsAt])
+  @@map("events")
+}
+
+/// Files in Supabase Storage. Originals are private; a redacted copy points at its original
+/// via `redactedFromId` and becomes public only once approved.
+model Document {
+  id             String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  kind           DocumentKind
+  title          String
+  /// Path inside the Storage bucket.
+  storagePath    String       @unique @map("storage_path")
+  mimeType       String       @map("mime_type")
+  isPublic       Boolean      @default(false) @map("is_public")
+  redactedFromId String?      @map("redacted_from") @db.Uuid
+  transactionId  String?      @map("transaction_id") @db.Uuid
+  projectId      String?      @map("project_id") @db.Uuid
+  takenOn        DateTime?    @map("taken_on") @db.Date
+  uploadedById   String       @map("uploaded_by") @db.Uuid
+  approvedById   String?      @map("approved_by") @db.Uuid
+  approvedAt     DateTime?    @map("approved_at") @db.Timestamptz
+  createdAt      DateTime     @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  redactedFrom    Document?        @relation("Redaction", fields: [redactedFromId], references: [id], onDelete: Restrict)
+  redactions      Document[]       @relation("Redaction")
+  transaction     Transaction?     @relation(fields: [transactionId], references: [id], onDelete: Restrict)
+  project         Project?         @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  uploadedBy      User             @relation("DocUploadedBy", fields: [uploadedById], references: [id], onDelete: Restrict)
+  approvedBy      User?            @relation("DocApprovedBy", fields: [approvedById], references: [id], onDelete: Restrict)
+  milestones      Milestone[]      @relation("MilestoneProof")
+  advocacy        AdvocacyAction[] @relation("AdvocacyAttachment")
+  reconciliations Reconciliation[] @relation("RecStatement")
+  consents        Consent[]        @relation("ConsentEvidence")
+
+  @@index([transactionId])
+  @@map("documents")
+}
+
+/// Who changed what and when. Written only by database triggers; append-only.
+model AuditLog {
+  id        BigInt   @id @default(autoincrement())
+  at        DateTime @default(now()) @db.Timestamptz
+  tableName String   @map("table_name")
+  rowId     String?  @map("row_id")
+  action    String
+  /// The app user (set per request with set_config('app.user_id', ...)) or the Supabase JWT subject.
+  actorId   String?  @map("actor_id") @db.Uuid
+  dbRole    String   @map("db_role")
+  oldData   Json?    @map("old_data")
+  newData   Json?    @map("new_data")
+
+  @@index([tableName, rowId])
+  @@index([at])
+  @@map("audit_log")
 }

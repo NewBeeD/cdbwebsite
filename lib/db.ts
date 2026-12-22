@@ -21,3 +21,20 @@ export function getDb(): PrismaClient {
   }
   return globalForPrisma.prisma;
 }
+
+export type DbTx = Omit<
+  PrismaClient,
+  "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends"
+>;
+
+/**
+ * Run writes as a named staff user, in one database transaction. The audit-log triggers read
+ * this user from `app.user_id`, so every admin write should go through here.
+ * (set_config(..., true) lasts only for this transaction, so it is safe with the pooler.)
+ */
+export async function withActor<T>(userId: string, fn: (tx: DbTx) => Promise<T>): Promise<T> {
+  return getDb().$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT set_config('app.user_id', ${userId}, true)`;
+    return fn(tx);
+  });
+}
