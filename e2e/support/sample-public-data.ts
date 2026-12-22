@@ -12,15 +12,16 @@ export const SAMPLE_APPROVERS = {
 } as const;
 
 /**
- * What the home page should show from this data (campaign + restricted, approved only):
- * raised 1,500.00 + 540.00; spent 320.00 + 13.50 fees; in-kind 350.00 beside the totals.
- * The Fund's approved 1,000.00 and a pending 200.00 must never be counted.
+ * What the home page (and Every Dollar's default view) should show from this data
+ * (campaign + restricted, approved only): raised 1,500.00 + 540.00 + 270.00 (US$100) + 50.00;
+ * spent 320.00 - 20.00 (a correction) + 300.00 (labour) + 13.50 + 10.00 fees; in-kind 350.00
+ * beside the totals. The Fund's approved 1,000.00 and a pending 200.00 must never be counted.
  */
 export const EXPECTED_HOME_MONEY = {
-  raised: "EC$2,040.00",
-  spent: "EC$333.50",
-  fees: "EC$13.50",
-  balance: "EC$1,706.50",
+  raised: "EC$2,360.00",
+  spent: "EC$623.50",
+  fees: "EC$23.50",
+  balance: "EC$1,736.50",
   inKind: "EC$350.00",
 } as const;
 
@@ -40,6 +41,17 @@ export const SAMPLE_NAMES = {
   thanked: "SAMPLE Thanked Volunteer",
   /** Agreed to be thanked by name, then withdrew: must never show. */
   withdrawn: "SAMPLE Withdrawn Volunteer",
+  /** Agreed to be named as a donor. */
+  namedDonor: "SAMPLE Named Donor",
+  /** Gave without agreeing to be named: must never show. */
+  shyDonor: "SAMPLE Shy Donor",
+  /** One of three workers paid by the day: people paid are never named. */
+  workerName: "SAMPLE Worker Name",
+  soundHire: "SAMPLE: Sound system for the town meeting",
+  soundBusiness: "SAMPLE Sound System Hire",
+  fundGift: "SAMPLE: Gift to the Fund",
+  /** Entered but not approved: must never show in public. */
+  pendingEntry: "SAMPLE: Pending gift, not approved",
 } as const;
 
 async function as(tx: Transaction, userId: string) {
@@ -146,31 +158,195 @@ export async function seedPublicSample(db: PGlite): Promise<void> {
     return { court, fund };
   });
 
-  // Money: [direction, bucket, amount, fees, method, project, approver or null].
-  const entries: [string, string, number, number, string, string | null, string | null][] = [
-    ["in", "campaign", 150_000, 0, "cash", null, SAMPLE_APPROVERS.reviewer],
-    ["in", "campaign", 54_000, 1_350, "bank_transfer", null, SAMPLE_APPROVERS.reviewer],
-    ["out", "campaign", 32_000, 0, "cheque", null, SAMPLE_APPROVERS.reviewer],
-    ["in", "restricted", 35_000, 0, "in_kind", projectIds.court, SAMPLE_APPROVERS.reviewer],
-    ["in", "fund", 100_000, 0, "bank_transfer", projectIds.fund, SAMPLE_APPROVERS.board],
-    ["in", "campaign", 20_000, 0, "cash", null, null],
+  // Donors: one agreed to be named, one did not (their name must never show).
+  const donors = await db.transaction(async (tx) => {
+    await as(tx, treasurer);
+    const donor = async (name: string, location: string, country: string) =>
+      (
+        await tx.query<{ id: string }>(
+          `INSERT INTO donors (name, location, country, contact, is_sample)
+           VALUES ($1, $2::donor_location, $3, '+1 767 555 0199', true) RETURNING id`,
+          [name, location, country],
+        )
+      ).rows[0].id;
+    const named = await donor(SAMPLE_NAMES.namedDonor, "diaspora", "US");
+    const shy = await donor(SAMPLE_NAMES.shyDonor, "local", "DM");
+    await tx.query(
+      `INSERT INTO consents (purpose, subject_name, given_by, donor_id, given_on, recorded_by)
+       VALUES ('name', $1, $1, $2, '2026-10-01', $3)`,
+      [SAMPLE_NAMES.namedDonor, named, treasurer],
+    );
+    return { named, shy };
+  });
+
+  // Money, entered by the treasurer and approved by someone else (or left pending).
+  type Entry = {
+    direction: "in" | "out";
+    bucket: "campaign" | "restricted" | "fund";
+    on: string;
+    amount: number;
+    fees?: number;
+    method: string;
+    description: string;
+    project?: string;
+    donor?: string;
+    currency?: [code: string, originalMinor: number, rate: string];
+    category?: string;
+    payee?: [kind: string, name: string | null, workers: number | null, days: number | null];
+    corrects?: number;
+    approver: string | null;
+  };
+  const entries: Entry[] = [
+    {
+      direction: "in",
+      bucket: "campaign",
+      on: "2026-10-01",
+      amount: 150_000,
+      method: "cash",
+      description: "SAMPLE: Fundraiser fish fry takings",
+      approver: SAMPLE_APPROVERS.reviewer,
+    },
+    {
+      direction: "in",
+      bucket: "campaign",
+      on: "2026-10-01",
+      amount: 54_000,
+      fees: 1_350,
+      method: "bank_transfer",
+      description: "SAMPLE: Bank transfer gift",
+      approver: SAMPLE_APPROVERS.reviewer,
+    },
+    {
+      direction: "out",
+      bucket: "campaign",
+      on: "2026-10-01",
+      amount: 32_000,
+      method: "cheque",
+      description: SAMPLE_NAMES.soundHire,
+      category: "events",
+      payee: ["business", SAMPLE_NAMES.soundBusiness, null, null],
+      approver: SAMPLE_APPROVERS.reviewer,
+    },
+    {
+      direction: "in",
+      bucket: "restricted",
+      on: "2026-10-01",
+      amount: 35_000,
+      method: "in_kind",
+      description: "SAMPLE: Fencing wire, donated",
+      project: projectIds.court,
+      approver: SAMPLE_APPROVERS.reviewer,
+    },
+    {
+      direction: "in",
+      bucket: "fund",
+      on: "2026-10-01",
+      amount: 100_000,
+      method: "bank_transfer",
+      description: SAMPLE_NAMES.fundGift,
+      project: projectIds.fund,
+      approver: SAMPLE_APPROVERS.board,
+    },
+    {
+      direction: "in",
+      bucket: "campaign",
+      on: "2026-10-01",
+      amount: 20_000,
+      method: "cash",
+      description: SAMPLE_NAMES.pendingEntry,
+      approver: null,
+    },
+    // November: a US$ gift from the diaspora (named, with consent), a local gift (not
+    // named), three workers paid by the day, and a correction to October's sound hire.
+    {
+      direction: "in",
+      bucket: "campaign",
+      on: "2026-11-04",
+      amount: 27_000,
+      fees: 1_000,
+      method: "online",
+      description: "SAMPLE: Online gift",
+      donor: donors.named,
+      currency: ["USD", 10_000, "2.7"],
+      approver: SAMPLE_APPROVERS.reviewer,
+    },
+    {
+      direction: "in",
+      bucket: "campaign",
+      on: "2026-11-10",
+      amount: 5_000,
+      method: "cash",
+      description: "SAMPLE: Cash gift",
+      donor: donors.shy,
+      approver: SAMPLE_APPROVERS.reviewer,
+    },
+    {
+      direction: "out",
+      bucket: "campaign",
+      on: "2026-11-12",
+      amount: 30_000,
+      method: "cash",
+      description: "SAMPLE: Clearing the Colihaut river path",
+      category: "labour",
+      payee: ["workers", SAMPLE_NAMES.workerName, 3, 2],
+      approver: SAMPLE_APPROVERS.reviewer,
+    },
+    {
+      direction: "out",
+      bucket: "campaign",
+      on: "2026-11-15",
+      amount: -2_000,
+      method: "cheque",
+      description: "SAMPLE: The sound hire cost less than entered",
+      category: "events",
+      payee: ["business", SAMPLE_NAMES.soundBusiness, null, null],
+      corrects: 2,
+      approver: SAMPLE_APPROVERS.reviewer,
+    },
   ];
-  for (const [direction, bucket, amount, fees, method, projectId, approver] of entries) {
+  const ids: string[] = [];
+  for (const e of entries) {
+    const [currency, originalMinor, rate] = e.currency ?? ["XCD", e.amount, "1"];
+    const [payeeKind, payeeName, workers, days] = e.payee ?? [null, null, null, null];
     const id = await db.transaction(async (tx) => {
       await as(tx, treasurer);
       const { rows } = await tx.query<{ id: string }>(
         `INSERT INTO transactions
-           (direction, bucket, occurred_on, amount_cents, fees_cents, original_amount_minor,
-            method, is_estimate, category, description, project_id, created_by, is_sample)
-         VALUES ($1::tx_direction, $2::bucket, '2026-10-01', $3, $4, $3, $5::tx_method,
-                 $5 = 'in_kind', CASE WHEN $1 = 'out' THEN 'events'::tx_category END,
-                 'SAMPLE entry', $6, $7, true)
+           (direction, bucket, occurred_on, amount_cents, fees_cents, original_currency,
+            original_amount_minor, fx_rate, method, is_estimate, category, description,
+            project_id, donor_id, payee_kind, payee_name, workers_count, work_days,
+            correction_of, created_by, is_sample)
+         VALUES ($1::tx_direction, $2::bucket, $3, $4, $5, $6, $7, $8::numeric, $9::tx_method,
+                 $9 = 'in_kind', $10::tx_category, $11, $12, $13, $14::payee_kind, $15, $16,
+                 $17, $18, $19, true)
          RETURNING id`,
-        [direction, bucket, amount, fees, method, projectId, treasurer],
+        [
+          e.direction,
+          e.bucket,
+          e.on,
+          e.amount,
+          e.fees ?? 0,
+          currency,
+          originalMinor,
+          rate,
+          e.method,
+          e.category ?? null,
+          e.description,
+          e.project ?? null,
+          e.donor ?? null,
+          payeeKind,
+          payeeName,
+          workers,
+          days,
+          e.corrects === undefined ? null : ids[e.corrects],
+          treasurer,
+        ],
       );
       return rows[0].id;
     });
-    if (approver) {
+    ids.push(id);
+    if (e.approver) {
+      const approver = e.approver;
       await db.transaction(async (tx) => {
         await as(tx, approver);
         await tx.query(
@@ -180,6 +356,32 @@ export async function seedPublicSample(db: PGlite): Promise<void> {
       });
     }
   }
+
+  // The sound hire's receipt: a private original and an approved, redacted public copy.
+  // And October's campaign account, checked against the bank by two people.
+  await db.transaction(async (tx) => {
+    await as(tx, treasurer);
+    const { rows } = await tx.query<{ id: string }>(
+      `INSERT INTO documents (kind, title, storage_path, mime_type, transaction_id, uploaded_by)
+       VALUES ('receipt', 'SAMPLE receipt (original)', 'sample/receipt-original.jpg',
+               'image/jpeg', $1, $2) RETURNING id`,
+      [ids[2], treasurer],
+    );
+    await tx.query(
+      `INSERT INTO documents (kind, title, storage_path, mime_type, transaction_id, is_public,
+         redacted_from, uploaded_by, approved_by, approved_at)
+       VALUES ('receipt', 'SAMPLE receipt (redacted)', 'sample/receipt-redacted.jpg',
+               'image/jpeg', $1, true, $2, $3, $4, now())`,
+      [ids[2], rows[0].id, treasurer, SAMPLE_APPROVERS.reviewer],
+    );
+    // Book balance at 31 Oct: 1,500.00 + 540.00 - 13.50 fees - 320.00 = 1,706.50.
+    await tx.query(
+      `INSERT INTO reconciliations (bucket, month, bank_balance_cents, book_balance_cents,
+         difference_cents, prepared_by, checked_by, is_sample)
+       VALUES ('campaign', '2026-10-01', 170650, 170650, 0, $1, $2, true)`,
+      [treasurer, SAMPLE_APPROVERS.reviewer],
+    );
+  });
 
   await db.transaction(async (tx) => {
     await as(tx, editor);

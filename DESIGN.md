@@ -16,6 +16,8 @@ colors:
   on-action: "#ffffff"
   data: "#0f2a47"
   track: "#e1e8ef"
+  money-in: "#1f5c99"
+  money-out: "#a8623a"
   fund-ground: "#faf8f5"
   fund-ground-2: "#eeeaef"
   fund-ink: "#16121a"
@@ -30,6 +32,8 @@ colors:
   fund-on-action: "#ffffff"
   fund-data: "#3a2244"
   fund-track: "#ece4ef"
+  fund-money-in: "#74509a"
+  fund-money-out: "#a8623a"
   status-idea: "#59636c"
   status-planning: "#3d4a56"
   status-seeking-funds: "#6a4312"
@@ -333,6 +337,9 @@ For advocating projects, in place of a bar: a painted count, "actions taken, las
 
 ### Money
 EC$ amounts in tabular figures. Totals are painted (35px, data colour); amounts in tables and text are semibold body. An optional "≈ US$" line sits under it in muted caption. On a project page, Raised and Spent sit side by side in a two-cell box ruled 2px in ink.
+
+### Charts
+Every Dollar draws charts as plain HTML bars on the server (no script): thin bars with a 4px rounded end, each value printed at its tip, a key for two series, and a "See these numbers as a table" view. Money in is `money-in` (campaign blue, Fund violet), money out is `money-out` (copper), a pair checked for colour blindness on each brand ground.
 
 ### Tables
 A ledger: 2px ink rule under the head, bold 15px headers, numbers right-aligned in tabular figures. Below 36rem of container width each row stacks into a ruled card.

@@ -27,6 +27,9 @@ export const brandColours = {
     "on-action": "#FFFFFF",
     data: "#0F2A47", // progress fill, big numbers
     track: "#E1E8EF",
+    // Charts on Every Dollar: money in and money out (validated as a pair for colour blindness).
+    "money-in": "#1F5C99",
+    "money-out": "#A8623A",
   },
   fund: {
     ground: "#FAF8F5",
@@ -43,6 +46,8 @@ export const brandColours = {
     "on-action": "#FFFFFF",
     data: "#3A2244",
     track: "#ECE4EF",
+    "money-in": "#74509A",
+    "money-out": "#A8623A",
   },
 } as const satisfies Record<Brand, Record<string, string>>;
 
@@ -106,6 +111,8 @@ export function contrastPairs(): ContrastPair[] {
     add("data fill on track", c.data, c.track, "ui");
     add("notice rule (hull) on ground-2", c.hull, c["ground-2"], "ui");
     add("action outline on ground", c.action, c.ground, "ui");
+    add("money-in bars on ground", c["money-in"], c.ground, "ui");
+    add("money-out bars on ground", c["money-out"], c.ground, "ui");
   }
   for (const [name, s] of Object.entries(statusColours)) {
     for (const brand of ["campaign", "fund"] as const) {

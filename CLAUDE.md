@@ -83,6 +83,7 @@ components/ui/           design-system components ("Painted boat"); import from 
 components/site/         public frame: PublicFrame (header, menu, footer, emergency banner), PageFoot, Kweyol
 components/home/         home page sections (each DB part streams in its own Suspense)
 components/projects/     ProjectCard (status, place, plan, milestone bar or action tally, MoneyBar), Tracker (filtered list), StatusKey, ProjectDetail (the project page's sections)
+components/money/        Every Dollar: EveryDollarLedger (books tabs, totals, lists, bank checks, CSV link), Charts (server-drawn HTML bars + table views)
 components/plan/         plan tiles, linked projects, change history, PDF downloads
 components/content/      Todo / Confirm / MediaPlaceholder marks for MDX, SampleNotice
 content/                 written pages as MDX + YAML frontmatter: about.mdx, plan-overview.mdx, manifesto/<slug>.mdx (+ index.ts registry). Words come from "Draft Manifesto Colihaut Constituency.pdf" (`draft: true`)
@@ -109,6 +110,8 @@ lib/                     server and shared logic; *.test.ts unit tests sit besid
   kweyol.ts              every Kwéyòl phrase in one place (TODO-CONFIRM by a speaker)
   content.ts, manifesto.ts  MDX frontmatter checks; PLAN_SLUGS (the eight plans of the Draft Manifesto, 25 Nov 2026; = projects.plan_slug)
   village-promises.ts    promises by village, exactly as the plan lists them
+  every-dollar.ts        Every Dollar rules: ?books=/?project= views, PUBLIC_LEDGER_SQL (approved only; tested on PGlite), sums, admin share, CSV
+  every-dollar.server.ts cached ledger + reconciliation reads
   plan.server.ts         a plan's linked projects (cached)
   projects.ts            tracker rules: URL filters (?village=&plan=&status=), status order, project money, volunteer totals
   projects.server.ts     tracker list and one project's page (cached; public data only, consent checked on read)
@@ -147,6 +150,7 @@ PRODUCT.md               product/design context for the Impeccable skill
 - The emergency banner, "Last updated" dates and public page data are cached for about a minute. Admin changes must call `revalidateTag("site-settings")` / `revalidateTag("last-updated")` / `revalidateTag("public-data")` (`PUBLIC_DATA_TAG`).
 - Database `DATE` columns arrive as UTC midnight, which is the evening before in Dominica. Pass `dbDay(date)` (a "YYYY-MM-DD" string) to the date formatters and components, never the raw Date.
 - Home money summary: campaign + restricted only, approved only, labelled as such; the Fund is never added in. Fees count as spending; in-kind gifts are shown beside the totals, never in them.
+- Every Dollar reads money only through `PUBLIC_LEDGER_SQL` in `lib/every-dollar.ts` (approved entries, consented donor names, businesses named, workers counted, roles not staff names, redacted receipts only). Extend that query, and its PGlite test, rather than reading transactions another way. The CSV (`/every-dollar/data.csv`) uses the same read. Chart colours are the `money-in` / `money-out` tokens (validated as a colour-blind-safe pair per brand).
 - Written pages are MDX in `content/`, imported by their page (never routed). Frontmatter is checked by `lib/content.ts` / `lib/manifesto.ts` (bad YAML fails build and tests; quote values containing ": "). A plan's `last_updated` must equal its newest `changes` entry, so every change is recorded. Use `<Todo>` for missing detail and `<Confirm>` around unchecked facts.
 - `notFound()` on a public page renders `app/(site)/not-found.tsx` inside the frame. With Cache Components a request-time `notFound()` may return HTTP 200 + noindex (documented Next behaviour).
 - Menu and footer paths are fixed in `lib/site.ts` (`/plan`, `/projects`, `/every-dollar`, `/events`, `/about`, `/donate`, `/contact`, `/policies/*`, `/fund`). Build later pages at exactly these paths.
