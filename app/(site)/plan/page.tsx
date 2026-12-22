@@ -1,42 +1,67 @@
 import type { Metadata } from "next";
+import { DraftNotice } from "@/components/content/DraftNotice";
 import { SampleNotice } from "@/components/content/SampleNotice";
 import { PlanDownloads } from "@/components/plan/PlanDownloads";
 import { PlanTile } from "@/components/plan/PlanTile";
 import { Kweyol, PageFoot, PageHeader } from "@/components/site";
 import { Link } from "@/components/ui";
 import { PLANS } from "@/content/manifesto";
+import Overview, { frontmatter } from "@/content/plan-overview.mdx";
+import { parsePageFrontmatter } from "@/lib/content";
 import { KWEYOL } from "@/lib/kweyol";
 import { newestPlanUpdate } from "@/lib/manifesto";
 import { pageMetadata } from "@/lib/metadata";
 import { SITE } from "@/lib/site";
 
-const TITLE = "The Plan";
-const DESCRIPTION =
-  "Seven plans for Colihaut, Dublanc (including Syndicate) and Bioche, in plain words, with what can be done now and what needs government.";
+const page = parsePageFrontmatter("plan-overview.mdx", frontmatter);
 
 export const metadata: Metadata = pageMetadata({
-  title: TITLE,
-  description: DESCRIPTION,
+  title: page.title,
+  description: page.description,
   path: "/plan",
 });
 
-/** When the words on this page last changed. Update it when you edit the copy. */
-const COPY_UPDATED = "2026-12-22";
+/**
+ * The manifesto on one page (plan, section 3): the plans at a glance as tiles, the way to
+ * each village's promises, then what people said, the UWP pillars and the promise
+ * (content/plan-overview.mdx).
+ */
+const WORDS = [
+  "Zero",
+  "One",
+  "Two",
+  "Three",
+  "Four",
+  "Five",
+  "Six",
+  "Seven",
+  "Eight",
+  "Nine",
+  "Ten",
+];
 
-/** The manifesto on one page (plan, section 3): seven tiles, then promises by village. */
+/** "Eight", not "8", at the start of a sentence. */
+function countWord(n: number): string {
+  return WORDS[n] ?? String(n);
+}
+
 export default function PlanPage() {
-  const updated = newestPlanUpdate(PLANS) ?? COPY_UPDATED;
+  const updated = newestPlanUpdate([...PLANS, page]) ?? page.lastUpdated;
   return (
     <>
       <PageHeader
-        crumbs={[{ label: "Home", href: "/" }, { label: TITLE }]}
+        crumbs={[{ label: "Home", href: "/" }, { label: page.title }]}
         kicker={<Kweyol phrase={KWEYOL.ourPlan} />}
-        title={TITLE}
-        lead="Seven plans, in plain words. Each one says what the problem is, what I propose, who benefits, how it will be paid for, and what I can do now versus what needs government."
+        title={page.title}
+        lead={`${countWord(PLANS.length)} plans, built on what you told me at your doors. Each plan says what the problem is, what I propose, and the jobs and opportunities it creates.`}
       />
       {PLANS.some((p) => p.sample) ? <SampleNotice what="The Plan" /> : null}
+      {page.draft || PLANS.some((p) => p.draft) ? <DraftNotice what="The Plan" /> : null}
 
-      <ol aria-label="The seven plans" className="grid gap-4 md:grid-cols-2">
+      <h2 id="glance-title" className="mb-4 text-2xl font-bold">
+        Our plans at a glance
+      </h2>
+      <ol aria-labelledby="glance-title" className="grid gap-4 md:grid-cols-2">
         {PLANS.map((plan) => (
           <PlanTile key={plan.slug} plan={plan} />
         ))}
@@ -47,18 +72,22 @@ export default function PlanPage() {
         className="mt-10 rounded-md border-2 border-hull bg-ground-2 px-4 py-5 sm:px-6"
       >
         <h2 id="by-village-title" className="text-2xl font-bold">
-          Find your village&rsquo;s promises
+          Our four communities
         </h2>
         <p className="mt-2 max-w-[60ch] text-pretty">
-          Every promise made to Colihaut, Dublanc (including Syndicate) and Bioche, listed village
-          by village.
+          Every community has its own story and its own needs. See what we will do in Colihaut,
+          Dublanc, Syndicate and Bioche.
         </p>
         <p className="mt-3">
           <Link href="/plan/villages" className="min-h-11 items-center">
-            See the promises by village
+            See the promises for each community
           </Link>
         </p>
       </section>
+
+      <div className="mt-2">
+        <Overview />
+      </div>
 
       <p className="mt-8 max-w-[65ch] text-pretty text-ink-muted">
         The plans carry no number targets. Progress is shown in the{" "}
@@ -68,7 +97,7 @@ export default function PlanPage() {
 
       <PlanDownloads className="mt-8" />
 
-      <PageFoot path="/plan" shareText={`${TITLE}: ${SITE.name}`} contentUpdated={updated} />
+      <PageFoot path="/plan" shareText={`${page.title}: ${SITE.name}`} contentUpdated={updated} />
     </>
   );
 }

@@ -15,7 +15,7 @@ export function PlanTile({ plan }: { plan: PlanMeta }) {
         {plan.number}
       </span>
       <div className="min-w-0">
-        <h2 className="text-lg leading-snug font-bold text-balance">
+        <h3 className="text-lg leading-snug font-bold text-balance">
           <NextLink
             href={`/plan/${plan.slug}`}
             className="inline-block py-1 text-action underline decoration-[1.5px] underline-offset-[0.2em] hover:text-action-hover hover:decoration-[3px]"
@@ -23,7 +23,7 @@ export function PlanTile({ plan }: { plan: PlanMeta }) {
             <span className="sr-only">Plan {plan.number}: </span>
             {plan.title}
           </NextLink>
-        </h2>
+        </h3>
         <p className="mt-1 text-pretty">{plan.summary}</p>
         <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-muted">
           <span className="inline-flex items-center gap-1.5">

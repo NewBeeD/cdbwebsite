@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import NextLink from "next/link";
 import { notFound } from "next/navigation";
+import { DraftNotice } from "@/components/content/DraftNotice";
 import { SampleNotice } from "@/components/content/SampleNotice";
 import { ChangeHistory } from "@/components/plan/ChangeHistory";
 import { LinkedProjects } from "@/components/plan/LinkedProjects";
@@ -31,9 +32,9 @@ export async function generateMetadata({ params }: PageProps<"/plan/[slug]">): P
 }
 
 /**
- * One plan of the manifesto (plan, section 3): the problem, what is proposed, who
- * benefits, how it is paid for, what can be done now versus what needs government, then
- * the tracker's linked projects and the plan's change history.
+ * One plan of the manifesto (plan, section 3): the problem (with what people said), what
+ * is proposed, the jobs it creates, who benefits, how it is paid for, what can be done now
+ * versus what needs government, then the tracker's linked projects and the change history.
  */
 export default async function PlanDetailPage({ params }: PageProps<"/plan/[slug]">) {
   const { slug } = await params;
@@ -78,6 +79,7 @@ export default async function PlanDetailPage({ params }: PageProps<"/plan/[slug]
       </PageHeader>
 
       {plan.sample ? <SampleNotice what="This plan" /> : null}
+      {plan.draft ? <DraftNotice what="This plan" /> : null}
 
       <div className="[&>h2:first-child]:mt-0">
         <Content />

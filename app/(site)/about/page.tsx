@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DraftNotice } from "@/components/content/DraftNotice";
 import { SampleNotice } from "@/components/content/SampleNotice";
 import { PageFoot, PageHeader } from "@/components/site";
 import { Link } from "@/components/ui";
@@ -16,8 +17,8 @@ export const metadata: Metadata = pageMetadata({
 });
 
 /**
- * About Danphil (plan, section 2). The words live in content/about.mdx; every factual
- * claim is marked "To confirm" until Danphil has checked it.
+ * About Danphil (plan, section 2). The words live in content/about.mdx, taken from the
+ * draft manifesto (25 Nov 2026): the message from Danphil, the bio, vision and values.
  */
 export default function AboutPage() {
   return (
@@ -29,6 +30,7 @@ export default function AboutPage() {
         lead={SITE.secondaryLine}
       />
       {page.sample ? <SampleNotice /> : null}
+      {page.draft ? <DraftNotice /> : null}
       <div className="[&>h2:first-child]:mt-0">
         <About />
       </div>

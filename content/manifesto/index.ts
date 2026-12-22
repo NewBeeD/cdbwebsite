@@ -6,22 +6,24 @@ import * as constituencyDevelopmentFund from "./constituency-development-fund.md
 import * as fishingAndFarming from "./fishing-and-farming.mdx";
 import * as quarryPartnership from "./quarry-partnership.mdx";
 import * as roadsWaterAndPower from "./roads-water-and-power.mdx";
+import * as tourism from "./tourism.mdx";
 import * as youthAndSport from "./youth-and-sport.mdx";
 
-// The seven plans of the manifesto. One MDX file per plan; a new plan needs its slug in
+// The eight plans of the Draft Manifesto (25 Nov 2026). One MDX file per plan; a new plan needs its slug in
 // lib/manifesto.ts (PLAN_SLUGS) and an import here. Frontmatter is checked when this
 // module loads, so a mistake fails the build.
 
 type PlanModule = { default: MDXContent; frontmatter: unknown };
 
 const FILES: Record<PlanSlug, PlanModule> = {
-  "constituency-development-fund": constituencyDevelopmentFund,
+  "roads-water-and-power": roadsWaterAndPower,
   "fishing-and-farming": fishingAndFarming,
   "youth-and-sport": youthAndSport,
-  "roads-water-and-power": roadsWaterAndPower,
   "care-for-elders": careForElders,
-  "community-life": communityLife,
+  tourism,
   "quarry-partnership": quarryPartnership,
+  "community-life": communityLife,
+  "constituency-development-fund": constituencyDevelopmentFund,
 };
 
 export type Plan = PlanMeta & { Content: MDXContent };

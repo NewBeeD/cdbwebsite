@@ -29,10 +29,13 @@ export function text(value: unknown, field: string, where: string): string {
   return value.trim();
 }
 
-/** `sample: true` marks SAMPLE wording. Missing means false. */
-export function parseSampleFlag(value: unknown, where: string): boolean {
+/**
+ * A true/false flag; missing means false. `sample: true` marks SAMPLE wording (not real);
+ * `draft: true` marks real words that may still change (e.g. the draft manifesto).
+ */
+export function parseFlag(value: unknown, field: string, where: string): boolean {
   if (value === undefined) return false;
-  if (typeof value !== "boolean") throw new Error(`${where}: "sample" must be true or false`);
+  if (typeof value !== "boolean") throw new Error(`${where}: "${field}" must be true or false`);
   return value;
 }
 
@@ -42,9 +45,10 @@ export type PageMeta = {
   /** "YYYY-MM-DD": when the page's words last changed. */
   lastUpdated: string;
   sample: boolean;
+  draft: boolean;
 };
 
-/** Frontmatter for a single written page: title, description, last_updated, sample. */
+/** Frontmatter for a single written page: title, description, last_updated, sample, draft. */
 export function parsePageFrontmatter(file: string, raw: unknown): PageMeta {
   const where = `content/${file}`;
   if (!raw || typeof raw !== "object") throw new Error(`${where}: frontmatter is missing`);
@@ -57,6 +61,7 @@ export function parsePageFrontmatter(file: string, raw: unknown): PageMeta {
     title: text(fm.title, "title", where),
     description: text(fm.description, "description", where),
     lastUpdated,
-    sample: parseSampleFlag(fm.sample, where),
+    sample: parseFlag(fm.sample, "sample", where),
+    draft: parseFlag(fm.draft, "draft", where),
   };
 }

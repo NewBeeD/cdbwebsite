@@ -1,22 +1,24 @@
 /**
- * The manifesto ("The Plan", plan section 3): seven plans, each an MDX file in
+ * The manifesto ("The Plan", plan section 3): eight plans, from the Draft Manifesto
+ * (25 Nov 2026), each an MDX file in
  * content/manifesto/<slug>.mdx with YAML frontmatter. This module holds the pure rules:
  * the fixed order and slugs, and the check every file's frontmatter must pass.
  * Projects link to a plan through `projects.plan_slug`, so these slugs never change.
  */
 
-import { asDay, isDay, parseSampleFlag, text } from "./content";
+import { asDay, isDay, parseFlag, text } from "./content";
 import { VILLAGE_LABELS, type Village } from "./places";
 
-/** The seven plans, in the manifesto's order. */
+/** The eight plans, in the manifesto's order. */
 export const PLAN_SLUGS = [
-  "constituency-development-fund",
+  "roads-water-and-power",
   "fishing-and-farming",
   "youth-and-sport",
-  "roads-water-and-power",
   "care-for-elders",
-  "community-life",
+  "tourism",
   "quarry-partnership",
+  "community-life",
+  "constituency-development-fund",
 ] as const;
 
 export type PlanSlug = (typeof PLAN_SLUGS)[number];
@@ -24,6 +26,9 @@ export type PlanSlug = (typeof PLAN_SLUGS)[number];
 export function isPlanSlug(value: string): value is PlanSlug {
   return (PLAN_SLUGS as readonly string[]).includes(value);
 }
+
+/** How many plans the manifesto has. */
+export const PLAN_COUNT = PLAN_SLUGS.length;
 
 /** 1-based position of the plan in the manifesto: "Plan 3". */
 export function planNumber(slug: PlanSlug): number {
@@ -43,8 +48,10 @@ export type PlanMeta = {
   lastUpdated: string;
   /** Newest first. Every change to a promise is listed here, openly. */
   changes: PlanChange[];
-  /** True while the words are SAMPLE text, not the final manifesto. */
+  /** True while the words are SAMPLE text, not real. */
   sample: boolean;
+  /** True while the words are the draft manifesto, which may still change. */
+  draft: boolean;
 };
 
 /**
@@ -52,7 +59,7 @@ export type PlanMeta = {
  * field named, so a mistake in the content breaks the build and the tests, never the page.
  *
  * Rules: title and summary are text; villages lists one or more of colihaut, dublanc,
- * bioche (no repeats); sample is true or false; last_updated is a real day; changes has
+ * bioche (no repeats); sample and draft are true or false; last_updated is a real day; changes has
  * at least one entry, newest first, and the newest change is on the last_updated day
  * (so a change can't go unrecorded).
  */
@@ -107,7 +114,8 @@ export function parsePlanFrontmatter(slug: PlanSlug, raw: unknown): PlanMeta {
     villages: villages as Village[],
     lastUpdated,
     changes,
-    sample: parseSampleFlag(fm.sample, where),
+    sample: parseFlag(fm.sample, "sample", where),
+    draft: parseFlag(fm.draft, "draft", where),
   };
 }
 

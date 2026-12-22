@@ -55,6 +55,7 @@ describe("the manifesto files", () => {
     for (const heading of [
       "## The problem, in plain words",
       "## What I propose",
+      "## Jobs and opportunities it creates",
       "## Who benefits",
       "## How it will be paid for",
       "## What I can do now, and what needs government",
@@ -65,9 +66,20 @@ describe("the manifesto files", () => {
     }
   });
 
-  it("the About page has valid frontmatter", () => {
-    const meta = parsePageFrontmatter("about.mdx", frontmatterOf(join(root, "content/about.mdx")));
-    expect(meta.title).toBe("About Danphil");
+  it("the About page and the plan overview have valid frontmatter", () => {
+    const about = parsePageFrontmatter("about.mdx", frontmatterOf(join(root, "content/about.mdx")));
+    expect(about.title).toBe("About Danphil");
+    const overview = parsePageFrontmatter(
+      "plan-overview.mdx",
+      frontmatterOf(join(root, "content/plan-overview.mdx")),
+    );
+    expect(overview.title).toBe("The Plan");
+  });
+
+  it.each(PLAN_SLUGS)("%s is marked as the draft manifesto, not SAMPLE text", (slug) => {
+    const meta = parsePlanFrontmatter(slug, frontmatterOf(join(manifestoDir, `${slug}.mdx`)));
+    expect(meta.draft).toBe(true);
+    expect(meta.sample).toBe(false);
   });
 
   it("every plan_slug used by the seed is a real plan", () => {
@@ -82,7 +94,7 @@ describe("parsePlanFrontmatter", () => {
   it("reads good frontmatter and numbers the plan", () => {
     const meta = parsePlanFrontmatter("roads-water-and-power", good);
     expect(meta).toMatchObject({
-      number: 4,
+      number: 1,
       title: "Roads",
       villages: ["colihaut", "dublanc"],
       lastUpdated: "2026-12-22",
@@ -122,6 +134,7 @@ changes:
     ],
     ["an unrecorded change", { ...good, last_updated: "2026-12-23" }, /must match the newest/],
     ["a non-boolean sample", { ...good, sample: "yes" }, /sample/],
+    ["a non-boolean draft", { ...good, draft: 1 }, /draft/],
   ];
   it.each(bad)("rejects %s", (_name, raw, message) => {
     expect(() => parsePlanFrontmatter("community-life", raw)).toThrow(message);
@@ -135,10 +148,11 @@ changes:
 });
 
 describe("plan helpers", () => {
-  it("numbers plans in manifesto order, 1 to 7", () => {
-    expect(PLAN_SLUGS).toHaveLength(7);
-    expect(planNumber("constituency-development-fund")).toBe(1);
-    expect(planNumber("quarry-partnership")).toBe(7);
+  it("numbers plans in the draft manifesto's order, 1 to 8", () => {
+    expect(PLAN_SLUGS).toHaveLength(8);
+    expect(planNumber("roads-water-and-power")).toBe(1);
+    expect(planNumber("tourism")).toBe(5);
+    expect(planNumber("constituency-development-fund")).toBe(8);
   });
 
   it("finds the newest update", () => {
@@ -149,25 +163,31 @@ describe("plan helpers", () => {
   });
 });
 
-describe("promises by village", () => {
-  it("lists the three villages, Dublanc first as in the plan", () => {
-    expect(VILLAGE_PROMISES.map((v) => v.village)).toEqual(["dublanc", "colihaut", "bioche"]);
-    expect(VILLAGE_PROMISES[0].heading).toBe("Dublanc (including Syndicate)");
-  });
-
-  it("marks Syndicate's electricity and roads as Syndicate commitments, and only those", () => {
-    const syndicate = VILLAGE_PROMISES.flatMap((v) =>
-      v.promises.filter((p) => p.syndicate).map((p) => ({ village: v.village, title: p.title })),
-    );
-    expect(syndicate).toEqual([
-      { village: "dublanc", title: "Electricity for Syndicate" },
-      { village: "dublanc", title: "Roads in Syndicate" },
+describe("our four communities", () => {
+  it("lists Colihaut, Dublanc and Syndicate, then Bioche, as in the manifesto", () => {
+    expect(VILLAGE_PROMISES.map((v) => v.heading)).toEqual([
+      "Colihaut",
+      "Dublanc and Syndicate",
+      "Bioche",
     ]);
   });
 
-  it("names no promise twice in a village", () => {
+  it("keeps Syndicate's promises in their own group, marked as Syndicate commitments", () => {
+    const groups = VILLAGE_PROMISES.flatMap((v) => v.groups);
+    const syndicate = groups.filter((g) => g.syndicate);
+    expect(syndicate).toHaveLength(1);
+    expect(syndicate[0].heading).toBe("What we will do in Syndicate");
+    expect(syndicate[0].promises.map((p) => p.title)).toEqual([
+      "Electricity for Syndicate",
+      "Better roads for Syndicate",
+      "Support for farmers: inputs, tools, training and markets",
+      "Online selling for Syndicate's produce",
+    ]);
+  });
+
+  it("names no promise twice in a community", () => {
     for (const v of VILLAGE_PROMISES) {
-      const titles = v.promises.map((p) => p.title);
+      const titles = v.groups.flatMap((g) => g.promises.map((p) => p.title));
       expect(new Set(titles).size).toBe(titles.length);
     }
   });

@@ -85,7 +85,7 @@ components/home/         home page sections (each DB part streams in its own Sus
 components/projects/     ProjectCard (status, place, milestone bar or action tally)
 components/plan/         plan tiles, linked projects, change history, PDF downloads
 components/content/      Todo / Confirm / MediaPlaceholder marks for MDX, SampleNotice
-content/                 written pages as MDX + YAML frontmatter: about.mdx, manifesto/<slug>.mdx (+ index.ts registry)
+content/                 written pages as MDX + YAML frontmatter: about.mdx, plan-overview.mdx, manifesto/<slug>.mdx (+ index.ts registry). Words come from "Draft Manifesto Colihaut Constituency.pdf" (`draft: true`)
 mdx-components.tsx       how MDX elements look (required by @next/mdx)
 public/docs/             manifesto.pdf, brochure.pdf (placeholders; scripts/make-placeholder-pdf.mjs)
 app/(site)/              public pages, all inside PublicFrame (app/(site)/layout.tsx)
@@ -107,7 +107,7 @@ lib/                     server and shared logic; *.test.ts unit tests sit besid
   public-data.ts         PUBLIC_DATA_TAG, the cache tag for public page data
   site-settings.ts       cached site_settings read (emergency mode)
   kweyol.ts              every Kwéyòl phrase in one place (TODO-CONFIRM by a speaker)
-  content.ts, manifesto.ts  MDX frontmatter checks; PLAN_SLUGS (the seven plans, = projects.plan_slug)
+  content.ts, manifesto.ts  MDX frontmatter checks; PLAN_SLUGS (the eight plans of the Draft Manifesto, 25 Nov 2026; = projects.plan_slug)
   village-promises.ts    promises by village, exactly as the plan lists them
   plan.server.ts         a plan's linked projects (cached)
   auth/                  roles.ts (who sees what), staff.ts (requireStaff: the one gate), forms.ts

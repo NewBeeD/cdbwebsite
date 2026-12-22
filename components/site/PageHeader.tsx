@@ -22,7 +22,9 @@ export function PageHeader({
     <header className="mb-8">
       <Breadcrumbs items={crumbs} className="mb-3" />
       {kicker ? <p className="text-lg font-semibold text-ink-muted">{kicker}</p> : null}
-      <h1 className="mt-1 text-4xl leading-[1.05] font-bold text-balance">{title}</h1>
+      <h1 className="mt-1 text-4xl leading-[1.05] font-bold text-balance break-words hyphens-auto">
+        {title}
+      </h1>
       {lead ? <p className="mt-3 max-w-[55ch] text-xl text-pretty">{lead}</p> : null}
       {children}
     </header>
