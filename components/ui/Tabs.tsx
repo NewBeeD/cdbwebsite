@@ -1,0 +1,47 @@
+import NextLink from "next/link";
+import { cx } from "@/lib/cx";
+
+export type TabItem = { href: string; label: string; current?: boolean; count?: number };
+
+type TabsProps = {
+  /** Names the group for screen readers, e.g. "Money buckets". */
+  label: string;
+  items: readonly TabItem[];
+  className?: string;
+};
+
+/**
+ * Tabs as links: each tab is its own URL, so it can be shared on WhatsApp,
+ * works without JavaScript, and loads only what it shows. The current tab
+ * carries a painted underline, bold text and aria-current.
+ */
+export function Tabs({ label, items, className }: TabsProps) {
+  return (
+    <nav aria-label={label} className={cx("w-full", className)}>
+      <ul className="flex flex-wrap gap-x-1 border-b-2 border-rule-soft">
+        {items.map((t) => (
+          <li key={t.href}>
+            <NextLink
+              href={t.href}
+              aria-current={t.current ? "page" : undefined}
+              className={cx(
+                "-mb-0.5 inline-flex min-h-12 items-center gap-2 border-b-4 px-3 text-base no-underline",
+                "transition-colors duration-[var(--dur-fast)] ease-out",
+                t.current
+                  ? "border-hull font-bold text-ink"
+                  : "border-transparent font-medium text-ink-muted hover:border-rule hover:text-ink",
+              )}
+            >
+              {t.label}
+              {typeof t.count === "number" ? (
+                <span className="rounded-sm bg-ground-2 px-1.5 text-sm text-ink tabular-nums">
+                  {t.count}
+                </span>
+              ) : null}
+            </NextLink>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}

@@ -1,21 +1,295 @@
 @import "tailwindcss";
 
-/* Temporary base styles. Design tokens replace these in Prompt 1.2. */
+/*
+ * Design tokens: "Painted boat".
+ * White hull ground, a deep gunwale band, a pale pinstripe, sign-painted
+ * capitals for names, codes and big numbers. Light theme only for now.
+ *
+ * Colour values are mirrored in lib/design/tokens.ts, where a test checks
+ * every text/background pair for WCAG AA and that the two files agree.
+ * The campaign and the Fund swap palettes through data-brand.
+ */
+
+:root,
+[data-brand="campaign"] {
+  --c-ground: #fbfaf6;
+  --c-ground-2: #efede6;
+  --c-ink: #101418;
+  --c-ink-muted: #3d4a56;
+  --c-rule: #75828e;
+  --c-rule-soft: #d5dbe0;
+  --c-hull: #0f2a47;
+  --c-on-hull: #fbfaf6;
+  --c-stripe: #bfd9ec;
+  --c-action: #1a4e8c;
+  --c-action-hover: #123a6a;
+  --c-on-action: #ffffff;
+  --c-data: #0f2a47;
+  --c-track: #e1e8ef;
+
+  /* Campaign letters are painted in capitals, one thick pinstripe. */
+  --paint-case: uppercase;
+  --paint-tracking: 0.01em;
+  --band-stripe: var(--c-stripe) 0 4px, var(--c-hull) 4px 8px;
+}
+
+[data-brand="fund"] {
+  --c-ground: #faf8f5;
+  --c-ground-2: #eeeaef;
+  --c-ink: #16121a;
+  --c-ink-muted: #4a4253;
+  --c-rule: #857b8d;
+  --c-rule-soft: #dcd5df;
+  --c-hull: #3a2244;
+  --c-on-hull: #faf8f5;
+  --c-stripe: #e3d2e8;
+  --c-action: #5e3570;
+  --c-action-hover: #47285a;
+  --c-on-action: #ffffff;
+  --c-data: #3a2244;
+  --c-track: #ece4ef;
+
+  /* The Fund letters in mixed case with a double hairline stripe: civic, not campaign. */
+  --paint-case: none;
+  --paint-tracking: 0;
+  --band-stripe:
+    var(--c-stripe) 0 2px, var(--c-hull) 2px 4px, var(--c-stripe) 4px 6px, var(--c-hull) 6px 8px;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #1a1a1a;
+  /* Big text: one fixed ratio applied to the whole type scale. */
+  --type-scale: 1;
+
+  /* Status plates and warning/error notices are shared by both brands (no brand hues). */
+  --s-idea: #59636c;
+  --s-planning: #3d4a56;
+  --s-seeking-funds: #6a4312;
+  --s-in-progress: #1f4a54;
+  --s-completed: #101418;
+  --s-on-hold: #6b3b2a;
+  --s-advocating: #101418;
+
+  --f-warning-bg: #f4e9da;
+  --f-warning-fg: #5e3a0d;
+  --f-warning-rule: #a87a3c;
+  --f-error-bg: #f6e4e1;
+  --f-error-fg: #7e2416;
+  --f-error-rule: #b4604f;
+  --f-emergency-bg: #101418;
+  --f-emergency-fg: #ffffff;
+
+  /* Motion: short, state-only, exponential ease-out. */
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+  --dur-slow: 250ms;
+}
+
+[data-text="big"] {
+  --type-scale: 1.25;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0.01ms;
+    --dur-base: 0.01ms;
+    --dur-slow: 0.01ms;
+  }
+}
+
+/* Clear Tailwind's default palette, sizes, radii and shadows: tokens only. */
+@theme {
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --font-*: initial;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  /* System fonts only: nothing to download on weak mobile data. */
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-ground: var(--c-ground);
+  --color-ground-2: var(--c-ground-2);
+  --color-ink: var(--c-ink);
+  --color-ink-muted: var(--c-ink-muted);
+  --color-rule: var(--c-rule);
+  --color-rule-soft: var(--c-rule-soft);
+  --color-hull: var(--c-hull);
+  --color-on-hull: var(--c-on-hull);
+  --color-stripe: var(--c-stripe);
+  --color-action: var(--c-action);
+  --color-action-hover: var(--c-action-hover);
+  --color-on-action: var(--c-on-action);
+  --color-data: var(--c-data);
+  --color-track: var(--c-track);
+  --color-white: #ffffff;
+
+  /* System fonts read the body: nothing to download. One small display face paints names and numbers. */
+  --font-sans:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-paint: var(--font-big-shoulders), "Arial Narrow", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+
+  /* Type scale: ratio ~1.2 from a 17px body; every step multiplies by --type-scale. */
+  --text-xs: calc(0.875rem * var(--type-scale));
+  --text-xs--line-height: 1.45;
+  --text-sm: calc(0.9375rem * var(--type-scale));
+  --text-sm--line-height: 1.5;
+  --text-base: calc(1.0625rem * var(--type-scale));
+  --text-base--line-height: 1.55;
+  --text-lg: calc(1.25rem * var(--type-scale));
+  --text-lg--line-height: 1.45;
+  --text-xl: calc(1.5rem * var(--type-scale));
+  --text-xl--line-height: 1.3;
+  --text-2xl: calc(1.8125rem * var(--type-scale));
+  --text-2xl--line-height: 1.2;
+  --text-3xl: calc(2.1875rem * var(--type-scale));
+  --text-3xl--line-height: 1.1;
+  --text-4xl: calc(2.625rem * var(--type-scale));
+  --text-4xl--line-height: 1;
+  --text-5xl: calc(3.125rem * var(--type-scale));
+  --text-5xl--line-height: 0.95;
+
+  /* Painted corners stay nearly square. Spacing keeps Tailwind's 4px module. */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+
+  /* One soft lift for things that float over the page (sticky bars, open menus). */
+  --shadow-lift: 0 1px 2px rgb(16 20 24 / 0.08), 0 6px 16px -4px rgb(16 20 24 / 0.14);
+  /* The same lift for bars fixed to the bottom edge: the shadow falls upward. */
+  --shadow-lift-up: 0 -1px 2px rgb(16 20 24 / 0.08), 0 -6px 16px -4px rgb(16 20 24 / 0.14);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
-  line-height: 1.5;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--c-ground);
+    color: var(--c-ink);
+    font-family: var(--font-sans);
+    font-size: calc(1.0625rem * var(--type-scale));
+    line-height: 1.55;
+    font-variant-numeric: lining-nums;
+    caret-color: var(--c-action);
+  }
+
+  ::selection {
+    background: var(--c-stripe);
+    color: var(--c-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--c-action);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1.5px;
+  }
+
+  details > summary {
+    list-style: none;
+  }
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  /* Sign-painted lettering: names, registration codes, big numbers. Never body text. */
+  .paint {
+    font-family: var(--font-paint);
+    font-weight: 800;
+    text-transform: var(--paint-case);
+    letter-spacing: var(--paint-tracking);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* The gunwale band: hull colour with a pinstripe below, all on the 4px module. */
+  .band {
+    background: var(--c-hull);
+    color: var(--c-on-hull);
+    position: relative;
+    margin-bottom: 8px;
+  }
+  .band::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 8px;
+    background: linear-gradient(180deg, var(--band-stripe));
+    pointer-events: none;
+  }
+  .band :focus-visible {
+    outline-color: var(--c-stripe);
+  }
+
+  /* Tables stack into ruled cards when their container is narrow. */
+  .stack-table-wrap {
+    container-type: inline-size;
+  }
+  @container (width < 36rem) {
+    .stack-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .stack-table,
+    .stack-table tbody,
+    .stack-table tr,
+    .stack-table td {
+      display: block;
+    }
+    .stack-table tr {
+      border: 2px solid var(--c-rule-soft);
+      border-radius: var(--radius-md);
+      padding: 0.25rem 0.75rem;
+      margin-bottom: 0.75rem;
+      background: var(--c-ground);
+    }
+    .stack-table td {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.5rem 0;
+      text-align: right;
+      border: 0;
+    }
+    .stack-table td + td {
+      border-top: 1px solid var(--c-rule-soft);
+    }
+    .stack-table td::before {
+      content: attr(data-label);
+      text-align: left;
+      font-weight: 600;
+      color: var(--c-ink-muted);
+    }
+    .stack-table td[data-label=""]::before {
+      content: none;
+    }
+  }
+
+  /* Emergency banner: black and white hazard bands, readable in any light. */
+  .hazard-edge {
+    background: repeating-linear-gradient(-45deg, #ffffff 0 8px, #101418 8px 16px);
+    height: 8px;
+  }
 }

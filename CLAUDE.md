@@ -79,9 +79,13 @@ Next.js 16 with no `src/` folder; the `@/*` import alias points at the repo root
 
 ```
 app/                     routes (App Router); app/api/health = Render health check
-components/ui/           design-system components (Prompt 1.2)
+components/ui/           design-system components ("Painted boat"); import from "@/components/ui"
+app/design/              dev-only specimen of every token and component (404 in production)
+app/fonts/               the one self-hosted face (Big Shoulders Display, painted lettering only)
 lib/                     server and shared logic; *.test.ts unit tests sit beside the code
   db.ts                  Prisma client (pg adapter, server-only)
+  design/                colour tokens as data (contrast-tested against globals.css), statuses, big-text boot
+  progress.ts, money.ts, dates.ts   milestone progress, EC$ cents formatting, Dominica-time dates
   supabase/              Supabase clients: server.ts (cookies, RLS) and client.ts (browser)
   generated/prisma/      generated Prisma client (gitignored)
 prisma/                  schema.prisma, migrations/ (incl. raw SQL rules), seed.ts
@@ -112,4 +116,4 @@ _Fill this in after Prompt 2.2._
 
 ## Design context
 
-Product and design context for the Impeccable skill: `PRODUCT.md` (users, purpose, brand commitments, open decisions). The visual system will live in `DESIGN.md` after Prompt 1.2.
+Product and design context for the Impeccable skill: `PRODUCT.md` (users, purpose, brand commitments, open decisions). Visual system ("Painted boat"): `DESIGN.md`; live specimen at `/design` in dev.

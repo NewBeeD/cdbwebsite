@@ -52,3 +52,7 @@ next-env.d.ts
 /test-results/
 /blob-report/
 /playwright/.cache/
+
+# impeccable review captures (large, regenerated)
+/.impeccable/review/
+/.impeccable/hook.cache.json

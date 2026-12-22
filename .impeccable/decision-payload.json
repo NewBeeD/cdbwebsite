@@ -1,0 +1,63 @@
+{
+  "title": "Pick a look for Danphil Daniel's site",
+  "question": "One look for the whole site (the Fund gets its own colours inside it). Keep the first card, take another, or ask for more.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Painted boat",
+      "kicker": "THE ROLL",
+      "lineage": "hand-painted fishing pirogues on the Colihaut and Bioche bays: hull colours, gunwale stripes, bow names and registration numbers",
+      "thesis": "Like the name, number and stripes painted on a Colihaut fishing boat.",
+      "palette": ["#FBFAF6", "#163D6B", "#BFD9EC", "#101418"],
+      "materials": ["sign-painted lettering", "gunwale stripe bands", "white hull paint"],
+      "viewport": "Phone: a marine-blue gunwale band carries the name and slogan; each project wears a painted registration code (BIO-01) above a calm white reading column with a striped progress band.",
+      "risk": "Can tip into nautical costume if anchors or rope appear; the boat lends only its paint, stripes and lettering.",
+      "raised": [
+        { "from": "operate-c-depot-blind-courses", "raise": "Staleness shows as material: the Last updated stamp visibly weathers when a page goes quiet." },
+        { "from": "operate-a-cutting-bench-select-rail", "raise": "Status is a painted mark, not a hue: each of the 7 statuses has its own mark shape that reads in greyscale." },
+        { "from": "architecture-inhabitable-space-daylight-section", "raise": "Every progress band carries its explanation pinned beside it, opened by tap." },
+        { "from": "textiles-weave-drape-fashion-drawcord-transforming-cape", "raise": "The action paint is reserved for things you can press; nothing decorative wears it." },
+        { "from": "studio-dumbar-identity", "raise": "All stripes and bands lock to one 4px module, so the system stays recognisable however it is cut." },
+        { "from": "emigre-bitmap-specimen", "raise": "Big-text mode steps the whole type scale by one fixed ratio, never piece by piece." }
+      ],
+      "html": ".impeccable/mocks/decision/assigned.html",
+      "htmlFrame": "390x844"
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "Exercise book",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "the ruled school exercise book every generation in the villages has written in",
+      "thesis": "Like a school exercise book: ruled lines, a margin, and the working shown.",
+      "palette": ["#FFFFFF", "#9DB9D6", "#1E3A5F", "#7A5C2E"],
+      "materials": ["feint ruled lines", "margin rule", "manila cover"],
+      "viewport": "Phone: a manila cover strip with the name and slogan, then ruled pages where each project's sums are worked in the margin.",
+      "risk": "Familiar, and can read as childish or as schoolwork rather than a public record.",
+      "html": ".impeccable/mocks/decision/model-pick.html",
+      "htmlFrame": "390x844"
+    },
+    { "id": "challenger-depot", "kind": "challenger", "catalogId": "operate-c-depot-blind-courses", "label": "Bus blind", "verdict": "declined", "lineage": "depot destination blinds", "thesis": "Content on stepping cloth courses.", "palette": ["#1F4D2E", "#E3B021", "#F2EEE3"], "materials": ["dyed duck cloth"], "viewport": "Stacked courses under one window.", "case": "Fuses poorly: drenched green collides with party colours and snapping courses fight reading.", "risk": "Foreign to the villages.", "kept": "Staleness wears as material: the Last updated stamp weathers." },
+    { "id": "challenger-bench", "kind": "challenger", "catalogId": "operate-a-cutting-bench-select-rail", "label": "Film bench", "verdict": "declined", "lineage": "film cutting bench", "thesis": "Steps as punched frames on a rail.", "palette": ["#0B0B0B", "#F26B1D", "#FFFFFF"], "materials": ["film grain"], "viewport": "A perforated rail across the sheet.", "case": "Fuses poorly: a film-editing world means nothing to the audience; black ground fails in sun.", "risk": "Costume.", "kept": "Status is a mark, not a hue." },
+    { "id": "challenger-daylight", "kind": "challenger", "catalogId": "architecture-inhabitable-space-daylight-section", "label": "Daylight section", "verdict": "declined", "lineage": "architectural daylight section", "thesis": "Rooms read through the moving sunbeam.", "palette": ["#F4F1EA", "#2B2B2E", "#E2B54A", "#5C7393"], "materials": ["limewash", "poche"], "viewport": "One long ruled section.", "case": "Fuses poorly: sun angles carry no ledger and no project.", "risk": "Abstract.", "kept": "Explanations pinned beside each bar." },
+    { "id": "challenger-cape", "kind": "challenger", "catalogId": "textiles-weave-drape-fashion-drawcord-transforming-cape", "label": "Drawcord cape", "verdict": "declined", "lineage": "transforming silk cape", "thesis": "One cord pulls the plane into shape.", "palette": ["#111111", "#C9A23A", "#3E4650"], "materials": ["matte silk"], "viewport": "A black semicircle.", "case": "Fuses poorly: fashion luxury reads slick, the opposite of the brief.", "risk": "Slick.", "kept": "Accent reserved for the control." },
+    { "id": "challenger-dumbar", "kind": "challenger", "catalogId": "studio-dumbar-identity", "label": "Colour bars", "verdict": "declined", "lineage": "Studio Dumbar identity", "thesis": "Loud colour bars over photos.", "palette": ["#00A3E0", "#E6007E", "#FFDD00", "#4CB848"], "materials": ["flat vector bars"], "viewport": "Bars stacked over a tilted photo.", "case": "Fuses poorly: primaries include party greens and yellows; noisy on weak phones.", "risk": "Loud.", "kept": "Bands lock to one module." },
+    { "id": "challenger-emigre", "kind": "challenger", "catalogId": "emigre-bitmap-specimen", "label": "Bitmap type", "verdict": "declined", "lineage": "Emigre bitmap specimens", "thesis": "Pixel letters at poster scale.", "palette": ["#FFFFFF", "#000000", "#FF4F00"], "materials": ["dot matrix"], "viewport": "A pixel headline over dense columns.", "case": "Fuses poorly: low-res display type hurts elders' reading.", "risk": "Hard to read.", "kept": "Big text steps by one fixed ratio." }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "buildPath": { "value": "code" },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The usual",
+    "thesis": "A standard campaign site: big candidate photo, coloured header, cards.",
+    "palette": ["#FFFFFF", "#1F2937", "#1D4ED8"],
+    "materials": ["candidate photo hero", "card grid"],
+    "viewport": "Phone: header bar, full-width candidate photo with slogan, Donate button, then a grid of project cards.",
+    "risk": "Looks like every political site, so the proof mechanisms read as one more claim.",
+    "html": ".impeccable/mocks/decision/canon.html",
+    "htmlFrame": "390x844"
+  },
+  "steer": true
+}

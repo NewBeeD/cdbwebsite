@@ -1,0 +1,1014 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T00:32:38.494Z",
+  "title": "Design System: Danphil Daniel, Colihaut Constituency",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Hull White",
+        "canonical": "#fbfaf6",
+        "oklch": "oklch(98.5% 0.0054 95.1)",
+        "brand": "campaign",
+        "tonalRamp": [
+          "oklch(15% 0.0019 95.1)",
+          "oklch(26% 0.0029 95.1)",
+          "oklch(37% 0.0048 95.1)",
+          "oklch(48% 0.0054 95.1)",
+          "oklch(59% 0.0054 95.1)",
+          "oklch(70% 0.0054 95.1)",
+          "oklch(82% 0.0032 95.1)",
+          "oklch(95% 0.0019 95.1)"
+        ]
+      },
+      "ground-2": {
+        "role": "neutral",
+        "displayName": "Sun-Bleached",
+        "canonical": "#efede6",
+        "oklch": "oklch(94.6% 0.0096 93.6)",
+        "brand": "campaign",
+        "tonalRamp": [
+          "oklch(15% 0.0033 93.6)",
+          "oklch(26% 0.0051 93.6)",
+          "oklch(37% 0.0086 93.6)",
+          "oklch(48% 0.0096 93.6)",
+          "oklch(59% 0.0096 93.6)",
+          "oklch(70% 0.0096 93.6)",
+          "oklch(82% 0.0057 93.6)",
+          "oklch(95% 0.0033 93.6)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#101418",
+        "oklch": "oklch(18.9% 0.0103 248.4)",
+        "brand": "campaign",
+        "tonalRamp": [
+          "oklch(15% 0.0036 248.4)",
+          "oklch(26% 0.0055 248.4)",
+          "oklch(37% 0.0093 248.4)",
+          "oklch(48% 0.0103 248.4)",
+          "oklch(59% 0.0103 248.4)",
+          "oklch(70% 0.0103 248.4)",
+          "oklch(82% 0.0062 248.4)",
+          "oklch(95% 0.0036 248.4)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#3d4a56",
+        "oklch": "oklch(40.2% 0.0263 246.4)",
+        "brand": "campaign",
+        "tonalRamp": [
+          "oklch(15% 0.0092 246.4)",
+          "oklch(26% 0.014 246.4)",
+          "oklch(37% 0.0236 246.4)",
+          "oklch(48% 0.0263 246.4)",
+          "oklch(59% 0.0263 246.4)",
+          "oklch(70% 0.0263 246.4)",
+          "oklch(82% 0.0158 246.4)",
+          "oklch(95% 0.0092 246.4)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#75828e",
+        "oklch": "oklch(60% 0.0239 246.1)",
+        "brand": "campaign",
+        "tonalRamp": [
+          "oklch(15% 0.0084 246.1)",
+          "oklch(26% 0.0127 246.1)",
+          "oklch(37% 0.0215 246.1)",
+          "oklch(48% 0.0239 246.1)",
+          "oklch(59% 0.0239 246.1)",
+          "oklch(70% 0.0239 246.1)",
+          "oklch(82% 0.0143 246.1)",
+          "oklch(95% 0.0084 246.1)"
+        ]
+      },
+      "rule-soft": {
+        "role": "neutral",
+        "displayName": "Soft Rule",
+        "canonical": "#d5dbe0",
+        "oklch": "oklch(88.8% 0.0095 242.9)",
+        "brand": "campaign",
+        "tonalRamp": [
+          "oklch(15% 0.0033 242.9)",
+          "oklch(26% 0.0051 242.9)",
+          "oklch(37% 0.0085 242.9)",
+          "oklch(48% 0.0095 242.9)",
+          "oklch(59% 0.0095 242.9)",
+          "oklch(70% 0.0095 242.9)",
+          "oklch(82% 0.0057 242.9)",
+          "oklch(95% 0.0033 242.9)"
+        ]
+      },
+      "hull": {
+        "role": "primary",
+        "displayName": "Night Hull",
+        "canonical": "#0f2a47",
+        "oklch": "oklch(28.1% 0.063 252.4)",
+        "brand": "campaign",
+        "tonalRamp": [
+          "oklch(15% 0.022 252.4)",
+          "oklch(26% 0.0336 252.4)",
+          "oklch(37% 0.0567 252.4)",
+          "oklch(48% 0.063 252.4)",
+          "oklch(59% 0.063 252.4)",
+          "oklch(70% 0.063 252.4)",
+          "oklch(82% 0.0378 252.4)",
+          "oklch(95% 0.022 252.4)"
+        ]
+      },
+      "on-hull": {
+        "role": "neutral",
+        "displayName": "On Hull",
+        "canonical": "#fbfaf6",
+        "oklch": "oklch(98.5% 0.0054 95.1)",
+        "brand": "campaign",
+        "tonalRamp": [
+          "oklch(15% 0.0019 95.1)",
+          "oklch(26% 0.0029 95.1)",
+          "oklch(37% 0.0048 95.1)",
+          "oklch(48% 0.0054 95.1)",
+          "oklch(59% 0.0054 95.1)",
+          "oklch(70% 0.0054 95.1)",
+          "oklch(82% 0.0032 95.1)",
+          "oklch(95% 0.0019 95.1)"
+        ]
+      },
+      "stripe": {
+        "role": "secondary",
+        "displayName": "Sky Pinstripe",
+        "canonical": "#bfd9ec",
+        "oklch": "oklch(87.2% 0.0383 239.7)",
+        "brand": "campaign",
+        "tonalRamp": [
+          "oklch(15% 0.0134 239.7)",
+          "oklch(26% 0.0204 239.7)",
+          "oklch(37% 0.0345 239.7)",
+          "oklch(48% 0.0383 239.7)",
+          "oklch(59% 0.0383 239.7)",
+          "oklch(70% 0.0383 239.7)",
+          "oklch(82% 0.023 239.7)",
+          "oklch(95% 0.0134 239.7)"
+        ]
+      },
+      "action": {
+        "role": "primary",
+        "displayName": "Harbour Blue",
+        "canonical": "#1a4e8c",
+        "oklch": "oklch(42.5% 0.1164 255.2)",
+        "brand": "campaign",
+        "tonalRamp": [
+          "oklch(15% 0.0407 255.2)",
+          "oklch(26% 0.0621 255.2)",
+          "oklch(37% 0.1047 255.2)",
+          "oklch(48% 0.1164 255.2)",
+          "oklch(59% 0.1164 255.2)",
+          "oklch(70% 0.1164 255.2)",
+          "oklch(82% 0.0698 255.2)",
+          "oklch(95% 0.0407 255.2)"
+        ]
+      },
+      "action-hover": {
+        "role": "primary",
+        "displayName": "Deep Harbour",
+        "canonical": "#123a6a",
+        "oklch": "oklch(34.9% 0.0947 255.2)",
+        "brand": "campaign",
+        "tonalRamp": [
+          "oklch(15% 0.0331 255.2)",
+          "oklch(26% 0.0505 255.2)",
+          "oklch(37% 0.0852 255.2)",
+          "oklch(48% 0.0947 255.2)",
+          "oklch(59% 0.0947 255.2)",
+          "oklch(70% 0.0947 255.2)",
+          "oklch(82% 0.0568 255.2)",
+          "oklch(95% 0.0331 255.2)"
+        ]
+      },
+      "on-action": {
+        "role": "primary",
+        "displayName": "On Action",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100% 0 89.9)",
+        "brand": "campaign",
+        "tonalRamp": [
+          "oklch(15% 0 89.9)",
+          "oklch(26% 0 89.9)",
+          "oklch(37% 0 89.9)",
+          "oklch(48% 0 89.9)",
+          "oklch(59% 0 89.9)",
+          "oklch(70% 0 89.9)",
+          "oklch(82% 0 89.9)",
+          "oklch(95% 0 89.9)"
+        ]
+      },
+      "data": {
+        "role": "primary",
+        "displayName": "Data (Night Hull)",
+        "canonical": "#0f2a47",
+        "oklch": "oklch(28.1% 0.063 252.4)",
+        "brand": "campaign",
+        "tonalRamp": [
+          "oklch(15% 0.022 252.4)",
+          "oklch(26% 0.0336 252.4)",
+          "oklch(37% 0.0567 252.4)",
+          "oklch(48% 0.063 252.4)",
+          "oklch(59% 0.063 252.4)",
+          "oklch(70% 0.063 252.4)",
+          "oklch(82% 0.0378 252.4)",
+          "oklch(95% 0.022 252.4)"
+        ]
+      },
+      "track": {
+        "role": "secondary",
+        "displayName": "Track",
+        "canonical": "#e1e8ef",
+        "oklch": "oklch(92.8% 0.0121 248)",
+        "brand": "campaign",
+        "tonalRamp": [
+          "oklch(15% 0.0042 248)",
+          "oklch(26% 0.0065 248)",
+          "oklch(37% 0.0109 248)",
+          "oklch(48% 0.0121 248)",
+          "oklch(59% 0.0121 248)",
+          "oklch(70% 0.0121 248)",
+          "oklch(82% 0.0073 248)",
+          "oklch(95% 0.0042 248)"
+        ]
+      },
+      "fund-ground": {
+        "role": "neutral",
+        "displayName": "Fund Hull White",
+        "canonical": "#faf8f5",
+        "oklch": "oklch(98% 0.0045 78.3)",
+        "brand": "fund",
+        "tonalRamp": [
+          "oklch(15% 0.0016 78.3)",
+          "oklch(26% 0.0024 78.3)",
+          "oklch(37% 0.0041 78.3)",
+          "oklch(48% 0.0045 78.3)",
+          "oklch(59% 0.0045 78.3)",
+          "oklch(70% 0.0045 78.3)",
+          "oklch(82% 0.0027 78.3)",
+          "oklch(95% 0.0016 78.3)"
+        ]
+      },
+      "fund-ground-2": {
+        "role": "neutral",
+        "displayName": "Fund Sun-Bleached",
+        "canonical": "#eeeaef",
+        "oklch": "oklch(94.2% 0.0079 319.4)",
+        "brand": "fund",
+        "tonalRamp": [
+          "oklch(15% 0.0028 319.4)",
+          "oklch(26% 0.0042 319.4)",
+          "oklch(37% 0.0071 319.4)",
+          "oklch(48% 0.0079 319.4)",
+          "oklch(59% 0.0079 319.4)",
+          "oklch(70% 0.0079 319.4)",
+          "oklch(82% 0.0047 319.4)",
+          "oklch(95% 0.0028 319.4)"
+        ]
+      },
+      "fund-ink": {
+        "role": "neutral",
+        "displayName": "Fund Ink",
+        "canonical": "#16121a",
+        "oklch": "oklch(19.1% 0.017 307.5)",
+        "brand": "fund",
+        "tonalRamp": [
+          "oklch(15% 0.006 307.5)",
+          "oklch(26% 0.0091 307.5)",
+          "oklch(37% 0.0153 307.5)",
+          "oklch(48% 0.017 307.5)",
+          "oklch(59% 0.017 307.5)",
+          "oklch(70% 0.017 307.5)",
+          "oklch(82% 0.0102 307.5)",
+          "oklch(95% 0.006 307.5)"
+        ]
+      },
+      "fund-ink-muted": {
+        "role": "neutral",
+        "displayName": "Fund Muted Ink",
+        "canonical": "#4a4253",
+        "oklch": "oklch(39.4% 0.03 306.3)",
+        "brand": "fund",
+        "tonalRamp": [
+          "oklch(15% 0.0105 306.3)",
+          "oklch(26% 0.016 306.3)",
+          "oklch(37% 0.027 306.3)",
+          "oklch(48% 0.03 306.3)",
+          "oklch(59% 0.03 306.3)",
+          "oklch(70% 0.03 306.3)",
+          "oklch(82% 0.018 306.3)",
+          "oklch(95% 0.0105 306.3)"
+        ]
+      },
+      "fund-rule": {
+        "role": "neutral",
+        "displayName": "Fund Rule",
+        "canonical": "#857b8d",
+        "oklch": "oklch(59.8% 0.0293 310.2)",
+        "brand": "fund",
+        "tonalRamp": [
+          "oklch(15% 0.0103 310.2)",
+          "oklch(26% 0.0156 310.2)",
+          "oklch(37% 0.0264 310.2)",
+          "oklch(48% 0.0293 310.2)",
+          "oklch(59% 0.0293 310.2)",
+          "oklch(70% 0.0293 310.2)",
+          "oklch(82% 0.0176 310.2)",
+          "oklch(95% 0.0103 310.2)"
+        ]
+      },
+      "fund-rule-soft": {
+        "role": "neutral",
+        "displayName": "Fund Soft Rule",
+        "canonical": "#dcd5df",
+        "oklch": "oklch(88.2% 0.0155 316)",
+        "brand": "fund",
+        "tonalRamp": [
+          "oklch(15% 0.0054 316)",
+          "oklch(26% 0.0083 316)",
+          "oklch(37% 0.0139 316)",
+          "oklch(48% 0.0155 316)",
+          "oklch(59% 0.0155 316)",
+          "oklch(70% 0.0155 316)",
+          "oklch(82% 0.0093 316)",
+          "oklch(95% 0.0054 316)"
+        ]
+      },
+      "fund-hull": {
+        "role": "primary",
+        "displayName": "Fund Aubergine",
+        "canonical": "#3a2244",
+        "oklch": "oklch(29.9% 0.0667 315.4)",
+        "brand": "fund",
+        "tonalRamp": [
+          "oklch(15% 0.0234 315.4)",
+          "oklch(26% 0.0356 315.4)",
+          "oklch(37% 0.06 315.4)",
+          "oklch(48% 0.0667 315.4)",
+          "oklch(59% 0.0667 315.4)",
+          "oklch(70% 0.0667 315.4)",
+          "oklch(82% 0.04 315.4)",
+          "oklch(95% 0.0234 315.4)"
+        ]
+      },
+      "fund-on-hull": {
+        "role": "neutral",
+        "displayName": "Fund On Hull",
+        "canonical": "#faf8f5",
+        "oklch": "oklch(98% 0.0045 78.3)",
+        "brand": "fund",
+        "tonalRamp": [
+          "oklch(15% 0.0016 78.3)",
+          "oklch(26% 0.0024 78.3)",
+          "oklch(37% 0.0041 78.3)",
+          "oklch(48% 0.0045 78.3)",
+          "oklch(59% 0.0045 78.3)",
+          "oklch(70% 0.0045 78.3)",
+          "oklch(82% 0.0027 78.3)",
+          "oklch(95% 0.0016 78.3)"
+        ]
+      },
+      "fund-stripe": {
+        "role": "secondary",
+        "displayName": "Lilac Pinstripe",
+        "canonical": "#e3d2e8",
+        "oklch": "oklch(88.4% 0.0349 318.5)",
+        "brand": "fund",
+        "tonalRamp": [
+          "oklch(15% 0.0122 318.5)",
+          "oklch(26% 0.0186 318.5)",
+          "oklch(37% 0.0314 318.5)",
+          "oklch(48% 0.0349 318.5)",
+          "oklch(59% 0.0349 318.5)",
+          "oklch(70% 0.0349 318.5)",
+          "oklch(82% 0.021 318.5)",
+          "oklch(95% 0.0122 318.5)"
+        ]
+      },
+      "fund-action": {
+        "role": "primary",
+        "displayName": "Fund Plum",
+        "canonical": "#5e3570",
+        "oklch": "oklch(40.6% 0.1053 314.7)",
+        "brand": "fund",
+        "tonalRamp": [
+          "oklch(15% 0.0369 314.7)",
+          "oklch(26% 0.0562 314.7)",
+          "oklch(37% 0.0948 314.7)",
+          "oklch(48% 0.1053 314.7)",
+          "oklch(59% 0.1053 314.7)",
+          "oklch(70% 0.1053 314.7)",
+          "oklch(82% 0.0632 314.7)",
+          "oklch(95% 0.0369 314.7)"
+        ]
+      },
+      "fund-action-hover": {
+        "role": "primary",
+        "displayName": "Fund Deep Plum",
+        "canonical": "#47285a",
+        "oklch": "oklch(34% 0.0909 311.1)",
+        "brand": "fund",
+        "tonalRamp": [
+          "oklch(15% 0.0318 311.1)",
+          "oklch(26% 0.0485 311.1)",
+          "oklch(37% 0.0818 311.1)",
+          "oklch(48% 0.0909 311.1)",
+          "oklch(59% 0.0909 311.1)",
+          "oklch(70% 0.0909 311.1)",
+          "oklch(82% 0.0545 311.1)",
+          "oklch(95% 0.0318 311.1)"
+        ]
+      },
+      "fund-on-action": {
+        "role": "primary",
+        "displayName": "Fund On Action",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100% 0 89.9)",
+        "brand": "fund",
+        "tonalRamp": [
+          "oklch(15% 0 89.9)",
+          "oklch(26% 0 89.9)",
+          "oklch(37% 0 89.9)",
+          "oklch(48% 0 89.9)",
+          "oklch(59% 0 89.9)",
+          "oklch(70% 0 89.9)",
+          "oklch(82% 0 89.9)",
+          "oklch(95% 0 89.9)"
+        ]
+      },
+      "fund-data": {
+        "role": "primary",
+        "displayName": "Fund Data (Aubergine)",
+        "canonical": "#3a2244",
+        "oklch": "oklch(29.9% 0.0667 315.4)",
+        "brand": "fund",
+        "tonalRamp": [
+          "oklch(15% 0.0234 315.4)",
+          "oklch(26% 0.0356 315.4)",
+          "oklch(37% 0.06 315.4)",
+          "oklch(48% 0.0667 315.4)",
+          "oklch(59% 0.0667 315.4)",
+          "oklch(70% 0.0667 315.4)",
+          "oklch(82% 0.04 315.4)",
+          "oklch(95% 0.0234 315.4)"
+        ]
+      },
+      "fund-track": {
+        "role": "secondary",
+        "displayName": "Fund Track",
+        "canonical": "#ece4ef",
+        "oklch": "oklch(92.8% 0.017 316.9)",
+        "brand": "fund",
+        "tonalRamp": [
+          "oklch(15% 0.0059 316.9)",
+          "oklch(26% 0.0091 316.9)",
+          "oklch(37% 0.0153 316.9)",
+          "oklch(48% 0.017 316.9)",
+          "oklch(59% 0.017 316.9)",
+          "oklch(70% 0.017 316.9)",
+          "oklch(82% 0.0102 316.9)",
+          "oklch(95% 0.0059 316.9)"
+        ]
+      },
+      "status-idea": {
+        "role": "status",
+        "displayName": "Status Idea",
+        "canonical": "#59636c",
+        "oklch": "oklch(49.4% 0.019 245.3)",
+        "brand": "shared",
+        "tonalRamp": [
+          "oklch(15% 0.0066 245.3)",
+          "oklch(26% 0.0101 245.3)",
+          "oklch(37% 0.0171 245.3)",
+          "oklch(48% 0.019 245.3)",
+          "oklch(59% 0.019 245.3)",
+          "oklch(70% 0.019 245.3)",
+          "oklch(82% 0.0114 245.3)",
+          "oklch(95% 0.0066 245.3)"
+        ]
+      },
+      "status-planning": {
+        "role": "status",
+        "displayName": "Status Planning",
+        "canonical": "#3d4a56",
+        "oklch": "oklch(40.2% 0.0263 246.4)",
+        "brand": "shared",
+        "tonalRamp": [
+          "oklch(15% 0.0092 246.4)",
+          "oklch(26% 0.014 246.4)",
+          "oklch(37% 0.0236 246.4)",
+          "oklch(48% 0.0263 246.4)",
+          "oklch(59% 0.0263 246.4)",
+          "oklch(70% 0.0263 246.4)",
+          "oklch(82% 0.0158 246.4)",
+          "oklch(95% 0.0092 246.4)"
+        ]
+      },
+      "status-seeking-funds": {
+        "role": "status",
+        "displayName": "Status Seeking Funds",
+        "canonical": "#6a4312",
+        "oklch": "oklch(41.9% 0.0819 67.4)",
+        "brand": "shared",
+        "tonalRamp": [
+          "oklch(15% 0.0287 67.4)",
+          "oklch(26% 0.0437 67.4)",
+          "oklch(37% 0.0737 67.4)",
+          "oklch(48% 0.0819 67.4)",
+          "oklch(59% 0.0819 67.4)",
+          "oklch(70% 0.0819 67.4)",
+          "oklch(82% 0.0491 67.4)",
+          "oklch(95% 0.0287 67.4)"
+        ]
+      },
+      "status-in-progress": {
+        "role": "status",
+        "displayName": "Status In Progress",
+        "canonical": "#1f4a54",
+        "oklch": "oklch(38.3% 0.0502 215.2)",
+        "brand": "shared",
+        "tonalRamp": [
+          "oklch(15% 0.0176 215.2)",
+          "oklch(26% 0.0268 215.2)",
+          "oklch(37% 0.0452 215.2)",
+          "oklch(48% 0.0502 215.2)",
+          "oklch(59% 0.0502 215.2)",
+          "oklch(70% 0.0502 215.2)",
+          "oklch(82% 0.0301 215.2)",
+          "oklch(95% 0.0176 215.2)"
+        ]
+      },
+      "status-completed": {
+        "role": "status",
+        "displayName": "Status Completed",
+        "canonical": "#101418",
+        "oklch": "oklch(18.9% 0.0103 248.4)",
+        "brand": "shared",
+        "tonalRamp": [
+          "oklch(15% 0.0036 248.4)",
+          "oklch(26% 0.0055 248.4)",
+          "oklch(37% 0.0093 248.4)",
+          "oklch(48% 0.0103 248.4)",
+          "oklch(59% 0.0103 248.4)",
+          "oklch(70% 0.0103 248.4)",
+          "oklch(82% 0.0062 248.4)",
+          "oklch(95% 0.0036 248.4)"
+        ]
+      },
+      "status-on-hold": {
+        "role": "status",
+        "displayName": "Status On Hold",
+        "canonical": "#6b3b2a",
+        "oklch": "oklch(40.8% 0.0733 40.1)",
+        "brand": "shared",
+        "tonalRamp": [
+          "oklch(15% 0.0257 40.1)",
+          "oklch(26% 0.0391 40.1)",
+          "oklch(37% 0.066 40.1)",
+          "oklch(48% 0.0733 40.1)",
+          "oklch(59% 0.0733 40.1)",
+          "oklch(70% 0.0733 40.1)",
+          "oklch(82% 0.044 40.1)",
+          "oklch(95% 0.0257 40.1)"
+        ]
+      },
+      "status-advocating": {
+        "role": "status",
+        "displayName": "Status Advocating",
+        "canonical": "#101418",
+        "oklch": "oklch(18.9% 0.0103 248.4)",
+        "brand": "shared",
+        "tonalRamp": [
+          "oklch(15% 0.0036 248.4)",
+          "oklch(26% 0.0055 248.4)",
+          "oklch(37% 0.0093 248.4)",
+          "oklch(48% 0.0103 248.4)",
+          "oklch(59% 0.0103 248.4)",
+          "oklch(70% 0.0103 248.4)",
+          "oklch(82% 0.0062 248.4)",
+          "oklch(95% 0.0036 248.4)"
+        ]
+      },
+      "warning-bg": {
+        "role": "feedback",
+        "displayName": "Warning Bg",
+        "canonical": "#f4e9da",
+        "oklch": "oklch(93.9% 0.0233 75.9)",
+        "brand": "shared",
+        "tonalRamp": [
+          "oklch(15% 0.0081 75.9)",
+          "oklch(26% 0.0124 75.9)",
+          "oklch(37% 0.0209 75.9)",
+          "oklch(48% 0.0233 75.9)",
+          "oklch(59% 0.0233 75.9)",
+          "oklch(70% 0.0233 75.9)",
+          "oklch(82% 0.014 75.9)",
+          "oklch(95% 0.0081 75.9)"
+        ]
+      },
+      "warning-fg": {
+        "role": "feedback",
+        "displayName": "Warning Fg",
+        "canonical": "#5e3a0d",
+        "oklch": "oklch(38.3% 0.0764 66.8)",
+        "brand": "shared",
+        "tonalRamp": [
+          "oklch(15% 0.0267 66.8)",
+          "oklch(26% 0.0407 66.8)",
+          "oklch(37% 0.0687 66.8)",
+          "oklch(48% 0.0764 66.8)",
+          "oklch(59% 0.0764 66.8)",
+          "oklch(70% 0.0764 66.8)",
+          "oklch(82% 0.0458 66.8)",
+          "oklch(95% 0.0267 66.8)"
+        ]
+      },
+      "warning-rule": {
+        "role": "feedback",
+        "displayName": "Warning Rule",
+        "canonical": "#a87a3c",
+        "oklch": "oklch(61.3% 0.0976 72.3)",
+        "brand": "shared",
+        "tonalRamp": [
+          "oklch(15% 0.0342 72.3)",
+          "oklch(26% 0.052 72.3)",
+          "oklch(37% 0.0878 72.3)",
+          "oklch(48% 0.0976 72.3)",
+          "oklch(59% 0.0976 72.3)",
+          "oklch(70% 0.0976 72.3)",
+          "oklch(82% 0.0585 72.3)",
+          "oklch(95% 0.0342 72.3)"
+        ]
+      },
+      "error-bg": {
+        "role": "feedback",
+        "displayName": "Error Bg",
+        "canonical": "#f6e4e1",
+        "oklch": "oklch(93.2% 0.0202 28.9)",
+        "brand": "shared",
+        "tonalRamp": [
+          "oklch(15% 0.0071 28.9)",
+          "oklch(26% 0.0108 28.9)",
+          "oklch(37% 0.0182 28.9)",
+          "oklch(48% 0.0202 28.9)",
+          "oklch(59% 0.0202 28.9)",
+          "oklch(70% 0.0202 28.9)",
+          "oklch(82% 0.0121 28.9)",
+          "oklch(95% 0.0071 28.9)"
+        ]
+      },
+      "error-fg": {
+        "role": "feedback",
+        "displayName": "Error Fg",
+        "canonical": "#7e2416",
+        "oklch": "oklch(40.1% 0.1266 31.6)",
+        "brand": "shared",
+        "tonalRamp": [
+          "oklch(15% 0.0443 31.6)",
+          "oklch(26% 0.0675 31.6)",
+          "oklch(37% 0.1139 31.6)",
+          "oklch(48% 0.1266 31.6)",
+          "oklch(59% 0.1266 31.6)",
+          "oklch(70% 0.1266 31.6)",
+          "oklch(82% 0.076 31.6)",
+          "oklch(95% 0.0443 31.6)"
+        ]
+      },
+      "error-rule": {
+        "role": "feedback",
+        "displayName": "Error Rule",
+        "canonical": "#b4604f",
+        "oklch": "oklch(58.3% 0.1125 32.6)",
+        "brand": "shared",
+        "tonalRamp": [
+          "oklch(15% 0.0394 32.6)",
+          "oklch(26% 0.06 32.6)",
+          "oklch(37% 0.1013 32.6)",
+          "oklch(48% 0.1125 32.6)",
+          "oklch(59% 0.1125 32.6)",
+          "oklch(70% 0.1125 32.6)",
+          "oklch(82% 0.0675 32.6)",
+          "oklch(95% 0.0394 32.6)"
+        ]
+      },
+      "emergency-bg": {
+        "role": "feedback",
+        "displayName": "Emergency Bg",
+        "canonical": "#101418",
+        "oklch": "oklch(18.9% 0.0103 248.4)",
+        "brand": "shared",
+        "tonalRamp": [
+          "oklch(15% 0.0036 248.4)",
+          "oklch(26% 0.0055 248.4)",
+          "oklch(37% 0.0093 248.4)",
+          "oklch(48% 0.0103 248.4)",
+          "oklch(59% 0.0103 248.4)",
+          "oklch(70% 0.0103 248.4)",
+          "oklch(82% 0.0062 248.4)",
+          "oklch(95% 0.0036 248.4)"
+        ]
+      },
+      "emergency-fg": {
+        "role": "feedback",
+        "displayName": "Emergency Fg",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100% 0 89.9)",
+        "brand": "shared",
+        "tonalRamp": [
+          "oklch(15% 0 89.9)",
+          "oklch(26% 0 89.9)",
+          "oklch(37% 0 89.9)",
+          "oklch(48% 0 89.9)",
+          "oklch(59% 0 89.9)",
+          "oklch(70% 0 89.9)",
+          "oklch(82% 0 89.9)",
+          "oklch(95% 0 89.9)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Painted Display",
+        "purpose": "Big painted percentage and action count."
+      },
+      "headline": {
+        "displayName": "Painted Code",
+        "purpose": "Registration codes and page titles in the band."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project and page headings in system sans."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Card and empty-state headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text, 65ch measure."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Breadcrumbs, chips, status labels, money labels, help text."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "SAMPLE tag and smallest notes."
+      }
+    },
+    "brands": {
+      "selector": "data-brand",
+      "campaign": {
+        "paintCase": "uppercase",
+        "paintTracking": "0.01em",
+        "bandStripe": "var(--c-stripe) 0 4px, var(--c-hull) 4px 8px"
+      },
+      "fund": {
+        "paintCase": "none",
+        "paintTracking": "0",
+        "bandStripe": "var(--c-stripe) 0 2px, var(--c-hull) 2px 4px, var(--c-stripe) 4px 6px, var(--c-hull) 6px 8px",
+        "tagline": "Independent of any party or government"
+      }
+    },
+    "typeScale": {
+      "variable": "--type-scale",
+      "normal": 1,
+      "big": 1.25,
+      "bigSelector": "[data-text=\"big\"]",
+      "ratio": "~1.2 from 17px",
+      "steps": {
+        "xs": "0.875rem",
+        "sm": "0.9375rem",
+        "base": "1.0625rem",
+        "lg": "1.25rem",
+        "xl": "1.5rem",
+        "2xl": "1.8125rem",
+        "3xl": "2.1875rem",
+        "4xl": "2.625rem",
+        "5xl": "3.125rem"
+      }
+    },
+    "shadows": [
+      {
+        "name": "lift",
+        "value": "0 1px 2px rgb(16 20 24 / 0.08), 0 6px 16px -4px rgb(16 20 24 / 0.14)",
+        "purpose": "Things that float over the page, such as open menus."
+      },
+      {
+        "name": "lift-up",
+        "value": "0 -1px 2px rgb(16 20 24 / 0.08), 0 -6px 16px -4px rgb(16 20 24 / 0.14)",
+        "purpose": "Bars fixed to the bottom edge (sticky foot); the shadow falls upward."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The only easing: exponential ease-out for state changes."
+      },
+      {
+        "name": "dur-fast",
+        "value": "150ms",
+        "purpose": "Colour and border changes on buttons, links, chips, tabs."
+      },
+      {
+        "name": "dur-base",
+        "value": "200ms",
+        "purpose": "Disclosure chevron rotation."
+      },
+      {
+        "name": "dur-slow",
+        "value": "250ms",
+        "purpose": "Ceiling for any transition."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "All durations under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "table-stack (container)",
+        "value": "36rem"
+      }
+    ],
+    "focus": {
+      "value": "3px solid var(--c-action)",
+      "offset": "2px",
+      "onBand": "3px solid var(--c-stripe)"
+    },
+    "hatching": {
+      "track": "repeating-linear-gradient(90deg, var(--c-track) 0 4px, transparent 4px 8px)",
+      "hazard": "repeating-linear-gradient(-45deg, #ffffff 0 8px, #101418 8px 16px)"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Action paint for the main thing to press on a view.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Share on WhatsApp</button>",
+      "css": ".ds-btn{--c-ground:#fbfaf6;--c-ground-2:#efede6;--c-ink:#101418;--c-ink-muted:#3d4a56;--c-rule:#75828e;--c-rule-soft:#d5dbe0;--c-hull:#0f2a47;--c-on-hull:#fbfaf6;--c-stripe:#bfd9ec;--c-action:#1a4e8c;--c-action-hover:#123a6a;--c-on-action:#ffffff;--c-data:#0f2a47;--c-track:#e1e8ef;--dur-fast:150ms;--dur-base:200ms;--ease-out:cubic-bezier(0.16,1,0.3,1);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 20px;border:2px solid var(--c-action);border-radius:4px;font:600 17px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;text-decoration:none;cursor:pointer;transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out);} .ds-btn-primary{background:var(--c-action);color:var(--c-on-action);} .ds-btn-primary:hover{background:var(--c-action-hover);border-color:var(--c-action-hover);} .ds-btn:active{transform:translateY(1px);} .ds-btn:focus-visible{outline:3px solid var(--c-action);outline-offset:2px;}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined action for a second choice.",
+      "html": "<button class=\"ds-btn2\">See all projects</button>",
+      "css": ".ds-btn2{--c-ground:#fbfaf6;--c-ground-2:#efede6;--c-ink:#101418;--c-ink-muted:#3d4a56;--c-rule:#75828e;--c-rule-soft:#d5dbe0;--c-hull:#0f2a47;--c-on-hull:#fbfaf6;--c-stripe:#bfd9ec;--c-action:#1a4e8c;--c-action-hover:#123a6a;--c-on-action:#ffffff;--c-data:#0f2a47;--c-track:#e1e8ef;--dur-fast:150ms;--dur-base:200ms;--ease-out:cubic-bezier(0.16,1,0.3,1);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 20px;border:2px solid var(--c-action);border-radius:4px;font:600 17px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;text-decoration:none;cursor:pointer;transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out);background:var(--c-ground);color:var(--c-action);} .ds-btn2:hover{background:var(--c-ground-2);} .ds-btn2:active{transform:translateY(1px);} .ds-btn2:focus-visible{outline:3px solid var(--c-action);outline-offset:2px;}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Underlined action text with no plank, for low-weight actions.",
+      "html": "<button class=\"ds-btn3\">Show less</button>",
+      "css": ".ds-btn3{--c-ground:#fbfaf6;--c-ground-2:#efede6;--c-ink:#101418;--c-ink-muted:#3d4a56;--c-rule:#75828e;--c-rule-soft:#d5dbe0;--c-hull:#0f2a47;--c-on-hull:#fbfaf6;--c-stripe:#bfd9ec;--c-action:#1a4e8c;--c-action-hover:#123a6a;--c-on-action:#ffffff;--c-data:#0f2a47;--c-track:#e1e8ef;--dur-fast:150ms;--dur-base:200ms;--ease-out:cubic-bezier(0.16,1,0.3,1);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 20px;border:2px solid var(--c-action);border-radius:4px;font:600 17px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;text-decoration:none;cursor:pointer;transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out);border-color:transparent;background:transparent;color:var(--c-action);text-decoration:underline;} .ds-btn3:hover{background:var(--c-ground-2);} .ds-btn3:active{transform:translateY(1px);} .ds-btn3:focus-visible{outline:3px solid var(--c-action);outline-offset:2px;}"
+    },
+    {
+      "name": "Filter Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Filters as links; selected is filled with a tick.",
+      "html": "<div class=\"ds-chips\"><a href=\"#\" class=\"ds-chip ds-chip-on\" aria-current=\"true\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg>Bioche</a><a href=\"#\" class=\"ds-chip\">Colihaut <span class=\"ds-n\">(4)</span></a><a href=\"#\" class=\"ds-chip\">Dublanc</a></div>",
+      "css": ".ds-chips{--c-ground:#fbfaf6;--c-ground-2:#efede6;--c-ink:#101418;--c-ink-muted:#3d4a56;--c-rule:#75828e;--c-rule-soft:#d5dbe0;--c-hull:#0f2a47;--c-on-hull:#fbfaf6;--c-stripe:#bfd9ec;--c-action:#1a4e8c;--c-action-hover:#123a6a;--c-on-action:#ffffff;--c-data:#0f2a47;--c-track:#e1e8ef;--dur-fast:150ms;--dur-base:200ms;--ease-out:cubic-bezier(0.16,1,0.3,1);display:flex;flex-wrap:wrap;gap:8px;} .ds-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:2px solid var(--c-rule);border-radius:4px;background:var(--c-ground);color:var(--c-ink);font:600 15px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;text-decoration:none;transition:color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out);} .ds-chip:hover{border-color:var(--c-action);color:var(--c-action);} .ds-chip-on{border-color:var(--c-action);background:var(--c-action);color:var(--c-on-action);} .ds-chip-on:hover{background:var(--c-action-hover);color:var(--c-on-action);} .ds-chip:focus-visible{outline:3px solid var(--c-action);outline-offset:2px;} .ds-n{font-weight:400;}"
+    },
+    {
+      "name": "Tabs",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Tabs as links; the current tab has a 4px hull underline.",
+      "html": "<nav class=\"ds-tabs\"><a href=\"#\" class=\"ds-tab ds-tab-on\" aria-current=\"page\">Campaign</a><a href=\"#\" class=\"ds-tab\">Fund</a><a href=\"#\" class=\"ds-tab\">Restricted</a></nav>",
+      "css": ".ds-tabs{--c-ground:#fbfaf6;--c-ground-2:#efede6;--c-ink:#101418;--c-ink-muted:#3d4a56;--c-rule:#75828e;--c-rule-soft:#d5dbe0;--c-hull:#0f2a47;--c-on-hull:#fbfaf6;--c-stripe:#bfd9ec;--c-action:#1a4e8c;--c-action-hover:#123a6a;--c-on-action:#ffffff;--c-data:#0f2a47;--c-track:#e1e8ef;--dur-fast:150ms;--dur-base:200ms;--ease-out:cubic-bezier(0.16,1,0.3,1);display:flex;gap:4px;border-bottom:2px solid var(--c-rule-soft);} .ds-tab{display:inline-flex;align-items:center;min-height:48px;margin-bottom:-2px;padding:0 12px;border-bottom:4px solid transparent;color:var(--c-ink-muted);font:500 17px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;text-decoration:none;transition:color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out);} .ds-tab:hover{border-color:var(--c-rule);color:var(--c-ink);} .ds-tab-on{border-color:var(--c-hull);color:var(--c-ink);font-weight:700;} .ds-tab:focus-visible{outline:3px solid var(--c-action);outline-offset:2px;}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "A ruled panel with an optional painted registration code; no shadow.",
+      "html": "<article class=\"ds-card\"><span class=\"ds-code\">BIO-01</span><p class=\"ds-card-t\">Basketball court rehab</p><p class=\"ds-card-b\">Resurface the court and replace the hoops.</p></article>",
+      "css": ".ds-card{--c-ground:#fbfaf6;--c-ground-2:#efede6;--c-ink:#101418;--c-ink-muted:#3d4a56;--c-rule:#75828e;--c-rule-soft:#d5dbe0;--c-hull:#0f2a47;--c-on-hull:#fbfaf6;--c-stripe:#bfd9ec;--c-action:#1a4e8c;--c-action-hover:#123a6a;--c-on-action:#ffffff;--c-data:#0f2a47;--c-track:#e1e8ef;--dur-fast:150ms;--dur-base:200ms;--ease-out:cubic-bezier(0.16,1,0.3,1);padding:16px;border:2px solid var(--c-rule-soft);border-radius:4px;background:var(--c-ground);color:var(--c-ink);font:400 17px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;} .ds-code{display:inline-block;margin-bottom:8px;border-bottom:4px solid var(--c-data);color:var(--c-data);font:800 24px/0.9 'Big Shoulders Display', 'Arial Narrow', system-ui, sans-serif;text-transform:uppercase;letter-spacing:0.01em;} .ds-card-t{margin:0;font-weight:700;font-size:20px;} .ds-card-b{margin:4px 0 0;color:var(--c-ink-muted);}"
+    },
+    {
+      "name": "Status Mark",
+      "kind": "custom",
+      "refersTo": "status-plate",
+      "description": "Painted plate whose shape carries the stage, then the label in ink.",
+      "html": "<span class=\"ds-status\"><span class=\"ds-plate ds-plate-filled\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M4 12h12M12 6l6 6-6 6\"/></svg></span>In progress</span> <span class=\"ds-status\"><span class=\"ds-plate ds-plate-dashed\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"10\" r=\"5\"/><path d=\"M10 19h4\"/></svg></span>Idea</span>",
+      "css": ".ds-status{display:inline-flex;align-items:center;gap:8px;margin-right:16px;color:#101418;font:700 15px/1.25 system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;} .ds-plate{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;box-sizing:border-box;border-radius:2px;border:2px solid;} .ds-plate-filled{border-color:#1f4a54;background:#1f4a54;color:#fff;} .ds-plate-dashed{border-style:dashed;border-color:#59636c;color:#59636c;}"
+    },
+    {
+      "name": "Progress Bar",
+      "kind": "custom",
+      "refersTo": "progress-track",
+      "description": "Milestone segments, painted when done, hatched when not, with a tap-to-explain row.",
+      "html": "<div class=\"ds-prog\"><div class=\"ds-prog-top\"><span class=\"ds-pct\">60%</span><span class=\"ds-done\">3 of 5 done</span></div><div class=\"ds-track\" role=\"meter\" aria-valuenow=\"60\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"Progress\"><span class=\"ds-seg ds-on\"></span><span class=\"ds-seg ds-on\"></span><span class=\"ds-seg ds-on\"></span><span class=\"ds-seg\"></span><span class=\"ds-seg\"></span></div><details class=\"ds-why\"><summary>Why 60%? <span>Tap to see each step</span></summary><p>3 of 5 milestones done.</p></details></div>",
+      "css": ".ds-prog{--c-ground:#fbfaf6;--c-ground-2:#efede6;--c-ink:#101418;--c-ink-muted:#3d4a56;--c-rule:#75828e;--c-rule-soft:#d5dbe0;--c-hull:#0f2a47;--c-on-hull:#fbfaf6;--c-stripe:#bfd9ec;--c-action:#1a4e8c;--c-action-hover:#123a6a;--c-on-action:#ffffff;--c-data:#0f2a47;--c-track:#e1e8ef;--dur-fast:150ms;--dur-base:200ms;--ease-out:cubic-bezier(0.16,1,0.3,1);font:400 17px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;color:var(--c-ink);} .ds-prog-top{display:flex;align-items:baseline;justify-content:space-between;} .ds-pct{font:800 50px/0.95 'Big Shoulders Display', 'Arial Narrow', system-ui, sans-serif;color:var(--c-data);} .ds-done{font-size:15px;color:var(--c-ink-muted);} .ds-track{display:flex;gap:2px;height:28px;box-sizing:border-box;margin-top:8px;padding:2px;border:2px solid var(--c-data);border-radius:2px;background:var(--c-ground);} .ds-seg{flex:1;background:repeating-linear-gradient(90deg,var(--c-track) 0 4px,transparent 4px 8px);} .ds-on{background:var(--c-data);} .ds-why{margin-top:8px;border-top:1px solid var(--c-rule-soft);border-bottom:1px solid var(--c-rule-soft);} .ds-why summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--c-action);font-weight:600;list-style:none;} .ds-why summary:hover{color:var(--c-action-hover);} .ds-why summary:focus-visible{outline:3px solid var(--c-action);outline-offset:2px;} .ds-why summary span{margin-left:6px;font-weight:400;color:var(--c-ink-muted);} .ds-why p{margin:0 0 12px;font-size:15px;color:var(--c-ink-muted);}"
+    },
+    {
+      "name": "Painted Band",
+      "kind": "nav",
+      "refersTo": "painted-band",
+      "description": "Masthead: hull band with painted name, slogan in stripe colour, 8px pinstripe below.",
+      "html": "<header class=\"ds-band\"><div><p class=\"ds-name\">Danphil Daniel</p><p class=\"ds-slogan\">Less talk. More service.</p></div><button class=\"ds-menu\" aria-label=\"Menu\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M4 7h16M4 12h16M4 17h16\"/></svg></button></header>",
+      "css": ".ds-band{--c-ground:#fbfaf6;--c-ground-2:#efede6;--c-ink:#101418;--c-ink-muted:#3d4a56;--c-rule:#75828e;--c-rule-soft:#d5dbe0;--c-hull:#0f2a47;--c-on-hull:#fbfaf6;--c-stripe:#bfd9ec;--c-action:#1a4e8c;--c-action-hover:#123a6a;--c-on-action:#ffffff;--c-data:#0f2a47;--c-track:#e1e8ef;--dur-fast:150ms;--dur-base:200ms;--ease-out:cubic-bezier(0.16,1,0.3,1);--band-stripe:var(--c-stripe) 0 4px,var(--c-hull) 4px 8px;position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;padding:12px 16px;background:var(--c-hull);color:var(--c-on-hull);} .ds-band::after{content:\"\";position:absolute;inset:100% 0 auto;height:8px;background:linear-gradient(180deg,var(--band-stripe));} .ds-name{margin:0;font:800 35px/1 'Big Shoulders Display', 'Arial Narrow', system-ui, sans-serif;text-transform:uppercase;letter-spacing:0.01em;} .ds-slogan{margin:4px 0 0;font:800 17px/1.2 'Big Shoulders Display', 'Arial Narrow', system-ui, sans-serif;text-transform:uppercase;letter-spacing:0.01em;color:var(--c-stripe);} .ds-menu{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border:2px solid var(--c-on-hull);border-radius:4px;background:transparent;color:var(--c-on-hull);cursor:pointer;} .ds-menu:hover{background:rgba(255,255,255,0.08);} .ds-menu:focus-visible{outline:3px solid var(--c-stripe);outline-offset:2px;}"
+    },
+    {
+      "name": "Warning Notice",
+      "kind": "custom",
+      "refersTo": "banner-warning",
+      "description": "Shared warning tint with icon and spoken kind.",
+      "html": "<div class=\"ds-note\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v5M12 18h0\"/></svg><div><p class=\"ds-note-t\">Waiting on the land title</p><p class=\"ds-note-b\">Work is paused until the title is registered.</p></div></div>",
+      "css": ".ds-note{display:flex;gap:12px;padding:12px 16px;border:2px solid #a87a3c;border-radius:4px;background:#f4e9da;color:#5e3a0d;font:400 17px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;} .ds-note svg{flex-shrink:0;margin-top:2px;} .ds-note-t{margin:0;font-weight:700;} .ds-note-b{margin:4px 0 0;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Painted Boat",
+    "overview": "Every page is painted like a Colihaut fishing boat pulled up on the beach: a hull-white ground, a deep gunwale band carrying the owner's name, a pale pinstripe under it, and a registration code painted on the bow of every project. The reader should know whose page it is from the band alone, read the code and the status mark, and see the money and the milestones without hunting. Nothing here is a poster; the paint labels, it does not shout.\n\nThe system serves people reading on cheap Android phones, often outdoors in bright sun and on weak data, many of them elders. That is why it is light only, why the only downloaded face is one small condensed display font, why every press target is at least 44px, and why big text multiplies the whole scale by one ratio rather than enlarging a few pieces. It refuses the campaign-poster default: no candidate-photo hero, no party-colour header, no grid of soft rounded cards with drop shadows.\n\nTwo owners share one set of components and must never blur. The campaign paints a night-navy hull with a single thick sky pinstripe and capital lettering. The Constituency Development Fund paints an aubergine hull with a double hairline lilac stripe and mixed-case lettering, and always carries the line \"Independent of any party or government\". The `data-brand` attribute swaps the whole palette and the lettering style; the components do not change.",
+    "keyCharacteristics": [
+      "Hull-white ground with a deep painted band (masthead and section openers only) and an 8px pinstripe beneath it.",
+      "Sign-painted condensed lettering (Big Shoulders Display, weight 800) for names, project codes and big numbers only; the phone's system sans for everything you read.",
+      "2px painted rules and nearly square corners (2px and 4px); flat, with one soft lift reserved for things that float.",
+      "Status reads in greyscale: a small plate whose shape (dashed, outlined, filled, hatched, round) carries the stage.",
+      "Striped tracks whose segments are milestones; every percentage explains itself on tap without JavaScript.",
+      "Light theme only; no party colours (no red, green or yellow brand paint) until UWP permission is confirmed."
+    ],
+    "rules": [
+      {
+        "name": "The Action Paint Rule",
+        "body": "Action paint (Harbour Blue, Fund Plum) goes only on things you can press: buttons, links, selected chips, summaries. Nothing static is ever painted in it.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Party Paint Rule",
+        "body": "No red, green or yellow brand paint anywhere until UWP permission is confirmed. Swap brand values in both `app/globals.css` and `lib/design/tokens.ts`; the token test fails if they drift or a pair drops below WCAG AA.",
+        "section": "colors"
+      },
+      {
+        "name": "The Separate Hulls Rule",
+        "body": "The campaign and the Fund never share a brand colour. Info and success notices take the page's own brand paint, so the Fund never shows campaign blue; only status marks and warning, error and emergency notices are shared.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paint Is Not For Reading Rule",
+        "body": "The display face letters names, registration codes and big numbers only. Never a paragraph, a label, a button or a link.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Ratio Rule",
+        "body": "Big text multiplies every step by 1.25 through `--type-scale`. Never size a single element up for big text, and never set a type size outside the scale.",
+        "section": "typography"
+      },
+      {
+        "name": "The Only Floaters Lift Rule",
+        "body": "A shadow means \"this is above the page\". Only sticky bars and open menus get one; a card never does.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** set every colour through the tokens (`bg-ground`, `text-action`, `var(--c-hull)`) and let `data-brand=\"campaign\"` or `data-brand=\"fund\"` choose the palette.",
+      "**Do** keep every press target at least 44px tall (buttons 48px, small buttons, chips and breadcrumbs 44px), also in big text.",
+      "**Do** pair every status with an icon plate and a text label, and every notice with a spoken kind.",
+      "**Do** build progress only from milestones, and give every bar its \"Why N%?\" disclosure.",
+      "**Do** make tabs and filter chips plain links, so each view is a shareable URL that works without JavaScript.",
+      "**Do** keep motion short and state-only: 150ms for colour changes, 200ms for the disclosure chevron, 250ms at most, with the exponential ease-out (cubic-bezier(0.16, 1, 0.3, 1)); all durations drop to near zero under reduced motion.",
+      "**Do** keep every new text and background pair in `contrastPairs()` so the WCAG AA test covers it."
+    ],
+    "donts": [
+      "**Don't** use red, green or yellow as brand paint, or any colour tied to a party, until UWP permission is confirmed.",
+      "**Don't** let the Fund show campaign navy or blue, or the campaign show aubergine; only status marks and warning, error and emergency notices are shared.",
+      "**Don't** add a dark theme; the site is light only for now.",
+      "**Don't** set body text, labels, buttons or links in the display face.",
+      "**Don't** put a shadow on a card, notice or table; only sticky bars and open menus lift.",
+      "**Don't** use the painted band as decoration around ordinary content.",
+      "**Don't** type a percentage by hand or draw a bar that is not computed from milestones.",
+      "**Don't** round corners past 8px, except the Advocating plate.",
+      "**Don't** download a second font."
+    ]
+  }
+}
