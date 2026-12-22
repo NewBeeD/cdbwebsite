@@ -79,3 +79,12 @@ export function whatsAppChannelUrl(): string | null {
 export function facebookUrl(): string | null {
   return cleanUrl(process.env.NEXT_PUBLIC_FACEBOOK_URL);
 }
+
+/**
+ * The printable manifesto and brochure, served from public/docs.
+ * TODO: replace the placeholder PDFs with the final files (keep these names, or update here).
+ */
+export const MANIFESTO_DOWNLOADS: readonly { href: string; label: string; note: string }[] = [
+  { href: "/docs/manifesto.pdf", label: "The full manifesto", note: "PDF, placeholder" },
+  { href: "/docs/brochure.pdf", label: "The brochure", note: "PDF, placeholder" },
+];

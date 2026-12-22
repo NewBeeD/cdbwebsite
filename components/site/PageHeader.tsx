@@ -1,0 +1,30 @@
+import type { ReactNode } from "react";
+import { Breadcrumbs, type Crumb } from "@/components/ui";
+
+/**
+ * The top of an inner page: where you are, the page's one h1, a short line on what the
+ * page is, and an optional small line above the title (a Kwéyòl touch or a label).
+ */
+export function PageHeader({
+  crumbs,
+  kicker,
+  title,
+  lead,
+  children,
+}: {
+  crumbs: readonly Crumb[];
+  kicker?: ReactNode;
+  title: ReactNode;
+  lead?: ReactNode;
+  children?: ReactNode;
+}) {
+  return (
+    <header className="mb-8">
+      <Breadcrumbs items={crumbs} className="mb-3" />
+      {kicker ? <p className="text-lg font-semibold text-ink-muted">{kicker}</p> : null}
+      <h1 className="mt-1 text-4xl leading-[1.05] font-bold text-balance">{title}</h1>
+      {lead ? <p className="mt-3 max-w-[55ch] text-xl text-pretty">{lead}</p> : null}
+      {children}
+    </header>
+  );
+}

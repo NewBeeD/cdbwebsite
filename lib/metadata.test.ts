@@ -18,7 +18,7 @@ describe("pageMetadata", () => {
     });
   });
 
-  it("uses the slogan on the home page and a page's own image when given", () => {
+  it("uses the slogan on the home page and leaves a page's own image to its files", () => {
     const home = pageMetadata({ path: "/" });
     expect(home.title).toBeUndefined();
     expect(home.openGraph?.title).toBe("Danphil Daniel: Less talk. More service.");
@@ -26,8 +26,12 @@ describe("pageMetadata", () => {
     const project = pageMetadata({
       title: "Court",
       path: "/projects/x",
-      imageBase: "/projects/x/",
+      ownImage: true,
     });
-    expect(project.openGraph?.images).toMatchObject([{ url: "/projects/x/opengraph-image" }]);
+    // Next.js fills these in from the route's own opengraph-image / twitter-image files
+    // only when the page leaves the key out entirely.
+    expect(project.openGraph).not.toHaveProperty("images");
+    expect(project.twitter).not.toHaveProperty("images");
+    expect(project.openGraph?.title).toBe("Court | Danphil Daniel");
   });
 });

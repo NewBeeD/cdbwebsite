@@ -1,3 +1,4 @@
+import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -24,4 +25,14 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// Written content (the manifesto, About, later the policies) is MDX in content/, imported
+// by the pages that show it, never routed directly. YAML frontmatter becomes a named
+// `frontmatter` export, checked by lib/content/*.ts. Plugins are named by string so
+// Turbopack can load them.
+const withMDX = createMDX({
+  options: {
+    remarkPlugins: ["remark-frontmatter", "remark-mdx-frontmatter"],
+  },
+});
+
+export default withMDX(nextConfig);

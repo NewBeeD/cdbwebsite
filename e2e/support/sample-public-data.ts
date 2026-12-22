@@ -127,6 +127,17 @@ export async function seedPublicSample(db: PGlite): Promise<void> {
       "SAMPLE text. Just an idea so far.",
       "campaign",
     ]);
+    // Link some projects to manifesto plans, for the plans' "Linked projects" lists.
+    await tx.query(
+      `UPDATE projects SET plan_slug = CASE slug
+         WHEN 'sample-e2e-court' THEN 'youth-and-sport'
+         WHEN 'sample-e2e-electricity' THEN 'roads-water-and-power'
+         WHEN 'sample-e2e-paused' THEN 'roads-water-and-power'
+         WHEN 'sample-e2e-fund' THEN 'constituency-development-fund'
+       END
+       WHERE slug IN ('sample-e2e-court', 'sample-e2e-electricity', 'sample-e2e-paused',
+                      'sample-e2e-fund')`,
+    );
     return { court, fund };
   });
 

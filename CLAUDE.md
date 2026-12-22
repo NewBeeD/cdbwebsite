@@ -83,6 +83,11 @@ components/ui/           design-system components ("Painted boat"); import from 
 components/site/         public frame: PublicFrame (header, menu, footer, emergency banner), PageFoot, Kweyol
 components/home/         home page sections (each DB part streams in its own Suspense)
 components/projects/     ProjectCard (status, place, milestone bar or action tally)
+components/plan/         plan tiles, linked projects, change history, PDF downloads
+components/content/      Todo / Confirm / MediaPlaceholder marks for MDX, SampleNotice
+content/                 written pages as MDX + YAML frontmatter: about.mdx, manifesto/<slug>.mdx (+ index.ts registry)
+mdx-components.tsx       how MDX elements look (required by @next/mdx)
+public/docs/             manifesto.pdf, brochure.pdf (placeholders; scripts/make-placeholder-pdf.mjs)
 app/(site)/              public pages, all inside PublicFrame (app/(site)/layout.tsx)
 app/opengraph-image.tsx  default link-preview image (and twitter-image.tsx); app/not-found.tsx
 app/design/              dev-only specimen of every token and component (404 in production)
@@ -102,6 +107,9 @@ lib/                     server and shared logic; *.test.ts unit tests sit besid
   public-data.ts         PUBLIC_DATA_TAG, the cache tag for public page data
   site-settings.ts       cached site_settings read (emergency mode)
   kweyol.ts              every Kwéyòl phrase in one place (TODO-CONFIRM by a speaker)
+  content.ts, manifesto.ts  MDX frontmatter checks; PLAN_SLUGS (the seven plans, = projects.plan_slug)
+  village-promises.ts    promises by village, exactly as the plan lists them
+  plan.server.ts         a plan's linked projects (cached)
   auth/                  roles.ts (who sees what), staff.ts (requireStaff: the one gate), forms.ts
   supabase/              Supabase clients: server.ts (cookies, RLS), client.ts (browser), admin.ts (secret key)
   generated/prisma/      generated Prisma client (gitignored)
@@ -132,10 +140,12 @@ PRODUCT.md               product/design context for the Impeccable skill
 
 - Every public page lives under `app/(site)/`, so it gets the header, menu, footer and emergency banner.
 - Every content page sets `metadata = pageMetadata({ title, description, path })` (or returns it from `generateMetadata`) and ends with `<PageFoot path shareText sources contentUpdated />`: the sticky "Last updated" stamp plus Share on WhatsApp. `sources` names the database data the page shows (`lib/last-updated.ts`); `contentUpdated` is when the page's own words last changed (update it when you edit the copy).
-- A page with its own preview picture adds `opengraph-image.tsx` and `twitter-image.tsx` that call `renderShareImage()`, and passes `imageBase` to `pageMetadata`.
+- A page with its own preview picture adds `opengraph-image.tsx` and `twitter-image.tsx` that call `renderShareImage()`, and passes `ownImage: true` to `pageMetadata`, which leaves the image URLs for Next.js to fill in (inside the `(site)` group their paths get a hash suffix, so never write them by hand).
 - The emergency banner, "Last updated" dates and public page data are cached for about a minute. Admin changes must call `revalidateTag("site-settings")` / `revalidateTag("last-updated")` / `revalidateTag("public-data")` (`PUBLIC_DATA_TAG`).
 - Database `DATE` columns arrive as UTC midnight, which is the evening before in Dominica. Pass `dbDay(date)` (a "YYYY-MM-DD" string) to the date formatters and components, never the raw Date.
 - Home money summary: campaign + restricted only, approved only, labelled as such; the Fund is never added in. Fees count as spending; in-kind gifts are shown beside the totals, never in them.
+- Written pages are MDX in `content/`, imported by their page (never routed). Frontmatter is checked by `lib/content.ts` / `lib/manifesto.ts` (bad YAML fails build and tests; quote values containing ": "). A plan's `last_updated` must equal its newest `changes` entry, so every change is recorded. Use `<Todo>` for missing detail and `<Confirm>` around unchecked facts.
+- `notFound()` on a public page renders `app/(site)/not-found.tsx` inside the frame. With Cache Components a request-time `notFound()` may return HTTP 200 + noindex (documented Next behaviour).
 - Menu and footer paths are fixed in `lib/site.ts` (`/plan`, `/projects`, `/every-dollar`, `/events`, `/about`, `/donate`, `/contact`, `/policies/*`, `/fund`). Build later pages at exactly these paths.
 
 ## Schema notes
