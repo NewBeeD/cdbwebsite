@@ -124,6 +124,31 @@ enum AdvocacyType {
   @@map("advocacy_type")
 }
 
+/// Who a project works with. Partners are organisations and groups, named in public.
+/// Individual people give through `donors` (named only with consent) or volunteer.
+enum PartnerKind {
+  business
+  diaspora
+  ngo
+  village_council
+  cooperative
+  church
+  school
+  government
+  other
+
+  @@map("partner_kind")
+}
+
+/// When a project photo was taken, for the before / during / after gallery.
+enum PhotoStage {
+  before
+  during
+  after
+
+  @@map("photo_stage")
+}
+
 enum ConsentPurpose {
   name
   photo
@@ -236,12 +261,16 @@ model Project {
   createdAt        DateTime      @default(now()) @map("created_at") @db.Timestamptz
   updatedAt        DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
 
-  lead            User?            @relation("ProjectLead", fields: [leadId], references: [id])
+  lead            User?              @relation("ProjectLead", fields: [leadId], references: [id])
   milestones      Milestone[]
   advocacyActions AdvocacyAction[]
   transactions    Transaction[]
   updates         Update[]
   documents       Document[]
+  partners        ProjectPartner[]
+  volunteerDays   VolunteerSession[]
+  volunteerThanks VolunteerThanks[]
+  problems        ProjectProblem[]
 
   @@index([status])
   @@map("projects")
@@ -286,6 +315,82 @@ model AdvocacyAction {
 
   @@index([projectId, takenOn])
   @@map("advocacy_actions")
+}
+
+/// Businesses, diaspora groups, NGOs, village councils and cooperatives helping a project.
+model ProjectPartner {
+  id           String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  projectId    String      @map("project_id") @db.Uuid
+  position     Int
+  name         String
+  kind         PartnerKind
+  /// What they give, e.g. "Cement at cost" or "Hoops and nets".
+  contribution String?
+  isSample     Boolean     @default(false) @map("is_sample")
+  createdAt    DateTime    @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt    DateTime    @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, position])
+  @@map("project_partners")
+}
+
+/// One day (or session) of volunteer work: counts only, never who came.
+model VolunteerSession {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  projectId   String   @map("project_id") @db.Uuid
+  workedOn    DateTime @map("worked_on") @db.Date
+  peopleCount Int      @map("people_count")
+  /// Total volunteer hours for the session (people x hours each).
+  hours       Decimal  @db.Decimal(6, 1)
+  activity    String
+  isSample    Boolean  @default(false) @map("is_sample")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, workedOn])
+  @@map("volunteer_sessions")
+}
+
+/// A thank-you by name. The name comes from a `name` consent and shows only while it stands.
+model VolunteerThanks {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  projectId String   @map("project_id") @db.Uuid
+  consentId String   @map("consent_id") @db.Uuid
+  /// What we're thanking them for, e.g. "Mixed cement all day".
+  note      String?
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  consent Consent @relation(fields: [consentId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, consentId])
+  @@map("volunteer_thanks")
+}
+
+/// Problems and delays, stated honestly. Resolved ones stay on the page with what happened.
+model ProjectProblem {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  projectId  String    @map("project_id") @db.Uuid
+  notedOn    DateTime  @map("noted_on") @db.Date
+  summary    String
+  /// What it means for the project, e.g. "Floor work moves to February".
+  impact     String?
+  /// Set together with `resolution` (database check).
+  resolvedOn DateTime? @map("resolved_on") @db.Date
+  resolution String?
+  isSample   Boolean   @default(false) @map("is_sample")
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt  DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, notedOn])
+  @@map("project_problems")
 }
 
 // ---------------------------------------------------------------------------
@@ -416,9 +521,11 @@ model Consent {
   recordedById   String         @map("recorded_by") @db.Uuid
   createdAt      DateTime       @default(now()) @map("created_at") @db.Timestamptz
 
-  donor      Donor?    @relation(fields: [donorId], references: [id], onDelete: Cascade)
-  evidence   Document? @relation("ConsentEvidence", fields: [evidenceId], references: [id])
-  recordedBy User      @relation(fields: [recordedById], references: [id], onDelete: Restrict)
+  donor           Donor?            @relation(fields: [donorId], references: [id], onDelete: Cascade)
+  evidence        Document?         @relation("ConsentEvidence", fields: [evidenceId], references: [id])
+  recordedBy      User              @relation(fields: [recordedById], references: [id], onDelete: Restrict)
+  volunteerThanks VolunteerThanks[]
+  photos          Document[]        @relation("PhotoConsent")
 
   @@index([donorId, purpose])
   @@map("consents")
@@ -492,6 +599,12 @@ model Document {
   transactionId  String?      @map("transaction_id") @db.Uuid
   projectId      String?      @map("project_id") @db.Uuid
   takenOn        DateTime?    @map("taken_on") @db.Date
+  /// Project photos only: before, during or after the work.
+  photoStage     PhotoStage?  @map("photo_stage")
+  caption        String?
+  /// A photo with people in it goes public only with a `photo` consent (database check).
+  showsPeople    Boolean      @default(false) @map("shows_people")
+  photoConsentId String?      @map("photo_consent_id") @db.Uuid
   uploadedById   String       @map("uploaded_by") @db.Uuid
   approvedById   String?      @map("approved_by") @db.Uuid
   approvedAt     DateTime?    @map("approved_at") @db.Timestamptz
@@ -508,6 +621,7 @@ model Document {
   advocacy        AdvocacyAction[] @relation("AdvocacyAttachment")
   reconciliations Reconciliation[] @relation("RecStatement")
   consents        Consent[]        @relation("ConsentEvidence")
+  photoConsent    Consent?         @relation("PhotoConsent", fields: [photoConsentId], references: [id], onDelete: Restrict)
 
   @@index([transactionId])
   @@map("documents")

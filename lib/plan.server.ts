@@ -5,18 +5,8 @@ import { dbDay } from "./dates";
 import { getDb } from "./db";
 import type { PlanSlug } from "./manifesto";
 import type { DbProjectStatus } from "./places";
+import { STATUS_ORDER } from "./projects";
 import { PUBLIC_DATA_TAG } from "./public-data";
-
-/** Live work first, then what is still being prepared, then what is finished. */
-const STATUS_ORDER: readonly DbProjectStatus[] = [
-  "in_progress",
-  "advocating",
-  "seeking_funds",
-  "planning",
-  "on_hold",
-  "idea",
-  "completed",
-];
 
 export type LinkedProject = ProjectCardData & {
   /** "fund" projects keep their money in the Fund's own books. */

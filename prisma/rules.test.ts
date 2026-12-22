@@ -464,3 +464,102 @@ describe("privacy rules", () => {
     ).rejects.toThrow(/projects_on_hold_has_reason/);
   });
 });
+
+describe("project page details", () => {
+  async function consent(purpose: "name" | "photo", withdrawn = false): Promise<string> {
+    const row = await one<{ id: string }>(
+      `INSERT INTO consents (purpose, subject_name, given_by, given_on, withdrawn_on, recorded_by)
+       VALUES ($1, 'SAMPLE Volunteer', 'SAMPLE Volunteer', current_date - 7,
+               CASE WHEN $2 THEN current_date ELSE NULL END, $3)
+       RETURNING id`,
+      [purpose, withdrawn, U.editor],
+    );
+    return row.id;
+  }
+
+  it("counts volunteers but never takes an empty or negative session", async () => {
+    const insert = (people: number, hours: string) =>
+      db.query(
+        `INSERT INTO volunteer_sessions (project_id, worked_on, people_count, hours, activity,
+           updated_at)
+         VALUES ($1, '2026-11-14', $2, $3, 'SAMPLE floor clean-up', now())`,
+        [projectId, people, hours],
+      );
+    await expect(insert(12, "36")).resolves.toBeTruthy();
+    await expect(insert(0, "4")).rejects.toThrow(/volunteer_sessions_people_positive/);
+    await expect(insert(3, "0")).rejects.toThrow(/volunteer_sessions_hours_positive/);
+  });
+
+  it("thanks a volunteer by name only with an active name consent", async () => {
+    const insert = (consentId: string) =>
+      db.query(
+        `INSERT INTO volunteer_thanks (project_id, consent_id, updated_at) VALUES ($1, $2, now())`,
+        [projectId, consentId],
+      );
+    await expect(insert(await consent("photo"))).rejects.toThrow(/active name consent/);
+    await expect(insert(await consent("name", true))).rejects.toThrow(/active name consent/);
+    await expect(insert(await consent("name"))).resolves.toBeTruthy();
+  });
+
+  it("resolves a problem only with a resolution, and never before it was noted", async () => {
+    const insert = (resolvedOn: string | null, resolution: string | null) =>
+      db.query(
+        `INSERT INTO project_problems (project_id, noted_on, summary, resolved_on, resolution,
+           updated_at)
+         VALUES ($1, '2026-11-20', 'SAMPLE cement late', $2, $3, now())`,
+        [projectId, resolvedOn, resolution],
+      );
+    await expect(insert(null, null)).resolves.toBeTruthy();
+    await expect(insert("2026-11-25", null)).rejects.toThrow(/resolution_together/);
+    await expect(insert(null, "SAMPLE arrived")).rejects.toThrow(/resolution_together/);
+    await expect(insert("2026-11-01", "SAMPLE arrived")).rejects.toThrow(/resolved_after_noted/);
+    await expect(insert("2026-11-25", "SAMPLE arrived")).resolves.toBeTruthy();
+  });
+
+  it("publishes a photo of people only with an active photo consent", async () => {
+    let n = 0;
+    const insert = (showsPeople: boolean, consentId: string | null, isPublic = true) =>
+      db.query(
+        `INSERT INTO documents (kind, title, storage_path, mime_type, project_id, photo_stage,
+           shows_people, photo_consent_id, is_public, uploaded_by, approved_by, approved_at,
+           updated_at)
+         VALUES ('photo', 'SAMPLE', $1, 'image/jpeg', $2, 'during', $3, $4, $5, $6, $7,
+           CASE WHEN $5 THEN now() END, now())`,
+        [
+          `p/${n++}.jpg`,
+          projectId,
+          showsPeople,
+          consentId,
+          isPublic,
+          U.editor,
+          isPublic ? U.reviewer : null,
+        ],
+      );
+    await expect(insert(false, null)).resolves.toBeTruthy();
+    await expect(insert(true, null)).rejects.toThrow(/documents_people_photos_need_consent/);
+    await expect(insert(true, await consent("name"))).rejects.toThrow(/photo consent/);
+    await expect(insert(true, await consent("photo", true))).rejects.toThrow(/photo consent/);
+    await expect(insert(true, await consent("photo"))).resolves.toBeTruthy();
+    // A stage is for photos only.
+    await expect(
+      db.query(
+        `INSERT INTO documents (kind, title, storage_path, mime_type, photo_stage, uploaded_by,
+           updated_at)
+         VALUES ('letter', 'SAMPLE', 'l/1.pdf', 'application/pdf', 'before', $1, now())`,
+        [U.editor],
+      ),
+    ).rejects.toThrow(/documents_stage_only_for_photos/);
+  });
+
+  it("keeps thank-yous (names from consents) away from the browser", async () => {
+    await db.exec(`SET ROLE anon`);
+    try {
+      await expect(db.query(`SELECT * FROM volunteer_thanks`)).rejects.toThrow(/permission denied/);
+      await expect(db.query(`SELECT * FROM volunteer_sessions`)).resolves.toBeTruthy();
+      await expect(db.query(`SELECT * FROM project_partners`)).resolves.toBeTruthy();
+      await expect(db.query(`SELECT * FROM project_problems`)).resolves.toBeTruthy();
+    } finally {
+      await db.exec(`RESET ROLE`);
+    }
+  });
+});

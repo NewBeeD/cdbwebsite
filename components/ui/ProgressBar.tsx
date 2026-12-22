@@ -1,6 +1,11 @@
 import { cx } from "@/lib/cx";
 import { formatDate, formatShortDate, toDate } from "@/lib/dates";
-import { computeProgress, summariseProgress, type Milestone } from "@/lib/progress";
+import {
+  computeProgress,
+  explainProgress,
+  summariseProgress,
+  type Milestone,
+} from "@/lib/progress";
 import { ChevronRightIcon, CompletedIcon } from "./icons";
 
 type ProgressBarProps = {
@@ -45,7 +50,7 @@ export function ProgressBar({ milestones, label, size = "lg", className }: Progr
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={p.percent}
-        aria-valuetext={`${p.percent}%: ${summary}`}
+        aria-valuetext={`${p.percent}%: ${explainProgress(milestones)}`}
         className={cx(
           "mt-2 flex w-full gap-0.5 rounded-sm border-2 border-data bg-ground p-0.5",
           size === "lg" ? "h-7" : "h-4",
@@ -148,7 +153,7 @@ export function ActionTally({ actions, size = "lg", className }: ActionTallyProp
       <p className={cx("flex flex-wrap items-baseline", size === "lg" ? "gap-x-3" : "gap-x-1.5")}>
         <span className={size === "lg" ? "paint text-5xl text-data" : "font-bold text-data"}>
           {count}
-        </span>
+        </span>{" "}
         <span className={size === "lg" ? "text-base" : "text-sm"}>
           {count === 1 ? "action" : "actions"} taken
           {last ? (

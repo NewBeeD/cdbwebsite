@@ -57,3 +57,20 @@ export function summariseProgress(p: Progress): string {
   const base = `${p.done} of ${p.total} ${noun} done`;
   return p.weighted ? `${base}, weighted by size of each step` : base;
 }
+
+/**
+ * The bar explained in one line, naming every step in order:
+ * "3 of 5 milestones done: Fencing ✓, Floor ✓, Hoops ✓, Lights (not yet), Opening (not yet)".
+ * Weighted bars add each step's share: "Fencing ✓ (30%)". For tooltips, link previews
+ * and screen readers.
+ */
+export function explainProgress(milestones: readonly Milestone[]): string {
+  const p = computeProgress(milestones);
+  if (p.total === 0) return summariseProgress(p);
+  const steps = milestones.map((m, i) => {
+    const mark = m.done ? `${m.title} \u2713` : `${m.title} (not yet)`;
+    return p.weighted ? `${mark} (${Math.round(p.shares[i])}%)` : mark;
+  });
+  const head = `${p.done} of ${p.total} ${p.total === 1 ? "milestone" : "milestones"} done`;
+  return `${head}: ${steps.join(", ")}`;
+}

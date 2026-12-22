@@ -111,6 +111,59 @@ async function main() {
             { position: 4, title: "Official opening" },
           ],
         },
+        partners: {
+          create: [
+            {
+              position: 0,
+              name: "SAMPLE Bioche Sports Club",
+              kind: "other",
+              contribution: "SAMPLE text. Organising the day of service.",
+              isSample: true,
+            },
+            {
+              position: 1,
+              name: "SAMPLE Hardware Supplier",
+              kind: "business",
+              contribution: "SAMPLE text. Fencing wire at cost.",
+              isSample: true,
+            },
+          ],
+        },
+        volunteerDays: {
+          create: [
+            {
+              workedOn: day("2026-09-19"),
+              peopleCount: 9,
+              hours: 36,
+              activity: "SAMPLE text. Cleared the old fence and dug post holes.",
+              isSample: true,
+            },
+            {
+              workedOn: day("2026-09-26"),
+              peopleCount: 7,
+              hours: 28,
+              activity: "SAMPLE text. Put up the new fence.",
+              isSample: true,
+            },
+          ],
+        },
+        problems: {
+          create: [
+            {
+              notedOn: day("2026-10-05"),
+              summary: "SAMPLE text. The floor needs more cement than first costed.",
+              impact: "SAMPLE text. Floor work waits until the extra money is raised.",
+              isSample: true,
+            },
+            {
+              notedOn: day("2026-09-12"),
+              summary: "SAMPLE text. Fence posts arrived a week late.",
+              resolvedOn: day("2026-09-19"),
+              resolution: "SAMPLE text. Arrived, and the fence went up the next weekend.",
+              isSample: true,
+            },
+          ],
+        },
       },
     });
 
@@ -251,6 +304,23 @@ async function main() {
       });
     }
     return { named, anonymous, club, hardware };
+  });
+
+  // --- Volunteer thank-you by name (only with a name consent) ---------------
+  await as(U.editor, async (tx) => {
+    const consent = await tx.consent.create({
+      data: {
+        purpose: "name",
+        subjectName: "SAMPLE Volunteer Name",
+        givenBy: "SAMPLE Volunteer Name",
+        givenOn: day("2026-09-26"),
+        notes: "SAMPLE consent record: happy to be thanked by name on the court page.",
+        recordedById: U.editor,
+      },
+    });
+    await tx.volunteerThanks.create({
+      data: { projectId: court.id, consentId: consent.id, note: "SAMPLE text. Both fence days." },
+    });
   });
 
   // --- Money (SAMPLE) --------------------------------------------------------

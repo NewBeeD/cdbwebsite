@@ -6,6 +6,9 @@ export default defineConfig({
   plugins: [tsconfigPaths()],
   test: {
     environment: "node",
+    // Tests that build an in-memory Postgres (test/pglite.ts) apply every migration in
+    // beforeAll, which takes well over 10s when several run in parallel on a slow machine.
+    hookTimeout: 60_000,
     include: ["**/*.test.ts", "**/*.test.tsx"],
     exclude: ["node_modules/**", ".next/**", "e2e/**", "lib/generated/**"],
     // "server-only" throws outside a React Server environment; stub it in unit tests.

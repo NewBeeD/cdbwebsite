@@ -35,6 +35,11 @@ export const SAMPLE_NAMES = {
   eventSlug: "sample-e2e-day-of-service",
   hiddenEvent: "SAMPLE: Not approved yet",
   update: "SAMPLE: The court fence is up",
+  partner: "SAMPLE Hardware Supplier",
+  problem: "SAMPLE: The floor needs more cement than costed",
+  thanked: "SAMPLE Thanked Volunteer",
+  /** Agreed to be thanked by name, then withdrew: must never show. */
+  withdrawn: "SAMPLE Withdrawn Volunteer",
 } as const;
 
 async function as(tx: Transaction, userId: string) {
@@ -197,5 +202,43 @@ export async function seedPublicSample(db: PGlite): Promise<void> {
                'published', '2026-09-27T12:00:00Z', $2, '{bioche}', $3, true)`,
       [SAMPLE_NAMES.update, projectIds.court, editor],
     );
+
+    // The court's page: budget, a partner, a volunteer day, an open problem, thank-yous.
+    await tx.query(
+      `UPDATE projects SET budget_cents = 500000, start_on = '2026-09-01',
+                      expected_finish_on = '2027-03-31' WHERE id = $1`,
+      [projectIds.court],
+    );
+    await tx.query(
+      `INSERT INTO project_partners (project_id, position, name, kind, contribution, is_sample)
+       VALUES ($1, 0, $2, 'business', 'SAMPLE text. Fencing wire at cost.', true)`,
+      [projectIds.court, SAMPLE_NAMES.partner],
+    );
+    await tx.query(
+      `INSERT INTO volunteer_sessions (project_id, worked_on, people_count, hours, activity,
+                                      is_sample)
+       VALUES ($1, '2026-09-19', 9, 36, 'SAMPLE text. Put up the fence.', true),
+              ($1, '2026-09-26', 3, 7.5, 'SAMPLE text. Painted the posts.', true)`,
+      [projectIds.court],
+    );
+    await tx.query(
+      `INSERT INTO project_problems (project_id, noted_on, summary, impact, is_sample)
+       VALUES ($1, '2026-10-05', $2, 'SAMPLE text. Floor work waits for the money.', true)`,
+      [projectIds.court, SAMPLE_NAMES.problem],
+    );
+    for (const name of [SAMPLE_NAMES.thanked, SAMPLE_NAMES.withdrawn]) {
+      const { rows } = await tx.query<{ id: string }>(
+        `INSERT INTO consents (purpose, subject_name, given_by, given_on, recorded_by)
+         VALUES ('name', $1, $1, '2026-09-01', $2) RETURNING id`,
+        [name, editor],
+      );
+      await tx.query(`INSERT INTO volunteer_thanks (project_id, consent_id) VALUES ($1, $2)`, [
+        projectIds.court,
+        rows[0].id,
+      ]);
+    }
+    await tx.query(`UPDATE consents SET withdrawn_on = '2026-10-01' WHERE subject_name = $1`, [
+      SAMPLE_NAMES.withdrawn,
+    ]);
   });
 }
