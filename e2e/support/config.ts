@@ -14,6 +14,7 @@ export const E2E_BUILD_ENV = {
   NEXT_PUBLIC_SUPABASE_URL: FAKE_AUTH_URL,
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "e2e-publishable-key",
   NEXT_PUBLIC_SITE_URL: `http://localhost:${E2E_PORT}`,
+  NEXT_PUBLIC_WHATSAPP_CHANNEL_URL: "https://whatsapp.com/channel/SAMPLE-e2e",
 };
 
 /** Given to the e2e server at run time. */

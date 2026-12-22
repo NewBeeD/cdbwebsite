@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { BIG_TEXT_BOOT_SCRIPT } from "@/lib/design/big-text";
+import { pageMetadata } from "@/lib/metadata";
+import { SITE, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 /*
@@ -15,13 +17,17 @@ const paintFont = localFont({
   display: "swap",
 });
 
+// Defaults for every page. No canonical here: each content page sets its own through
+// pageMetadata(), so a page that forgets can never claim to be the home page.
+const defaults = { ...pageMetadata({ path: "/" }), alternates: undefined };
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl()),
+  ...defaults,
   title: {
-    default: "Danphil Daniel: Less talk. More service.",
-    template: "%s | Danphil Daniel",
+    default: `${SITE.name}: ${SITE.slogan}`,
+    template: `%s | ${SITE.name}`,
   },
-  description:
-    "Every project, the plan, and every dollar raised and spent, for Colihaut, Dublanc (including Syndicate) and Bioche.",
 };
 
 export const viewport: Viewport = {

@@ -1,0 +1,98 @@
+import type { ReactNode } from "react";
+import { Link } from "@/components/ui";
+import { KWEYOL } from "@/lib/kweyol";
+import { facebookUrl, FUND_HREF, POLICY_LINKS, SITE, whatsAppChannelUrl } from "@/lib/site";
+import { Kweyol } from "./Kweyol";
+
+// Footer links are rarely followed: no prefetching, so they cost no data until tapped.
+const linkClass = "min-h-11 items-center";
+
+function FooterSection({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section aria-label={title}>
+      <h2 className="mb-1 text-base font-bold">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+/**
+ * Who runs the site, how to reach them, the policies, and a clear pointer that the
+ * Fund is separate. The Fund box wears the Fund's own paint (data-brand="fund"), so
+ * even here the two never blur.
+ */
+export function SiteFooter() {
+  const channel = whatsAppChannelUrl();
+  const facebook = facebookUrl();
+
+  return (
+    <footer className="mt-auto border-t-2 border-hull bg-ground-2">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 sm:grid-cols-2 lg:grid-cols-3">
+        <FooterSection title="Contact">
+          <ul>
+            <li>
+              <Link href="/contact" prefetch={false} className={linkClass}>
+                Send a message
+              </Link>
+            </li>
+            {channel ? (
+              <li>
+                <Link href={channel} external className={linkClass}>
+                  WhatsApp updates channel
+                </Link>
+              </li>
+            ) : null}
+            {facebook ? (
+              <li>
+                <Link href={facebook} external className={linkClass}>
+                  Facebook page
+                </Link>
+              </li>
+            ) : null}
+          </ul>
+        </FooterSection>
+
+        <FooterSection title="Policies">
+          <ul>
+            {POLICY_LINKS.map((p) => (
+              <li key={p.href}>
+                <Link href={p.href} prefetch={false} className={linkClass}>
+                  {p.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </FooterSection>
+
+        <FooterSection title="Who runs this site">
+          <p className="max-w-[65ch]">
+            This site is run by {SITE.name}, {SITE.title}. {SITE.secondaryLine}
+          </p>
+          <div
+            data-brand="fund"
+            className="mt-4 rounded-md border-2 border-rule-soft bg-ground p-4 text-ink"
+          >
+            <p>
+              <span className="font-bold">The {SITE.fundName} is separate.</span> It is independent
+              of any party or government, with its own books.
+            </p>
+            <Link href={FUND_HREF} prefetch={false} className={linkClass}>
+              Visit the Fund
+            </Link>
+          </div>
+        </FooterSection>
+      </div>
+      <div className="border-t-2 border-rule-soft">
+        <p className="mx-auto max-w-6xl px-4 py-4 text-sm text-ink-muted">
+          <Kweyol
+            phrase={KWEYOL.thanks}
+            className="font-semibold"
+            englishClassName="font-semibold"
+          />{" "}
+          for checking the work.
+          <span className="block">Colihaut · Dublanc (including Syndicate) · Bioche</span>
+        </p>
+      </div>
+    </footer>
+  );
+}

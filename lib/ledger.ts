@@ -38,3 +38,56 @@ export function bookBalanceCents(
 export function monthEnd(firstOfMonth: Date): Date {
   return new Date(Date.UTC(firstOfMonth.getUTCFullYear(), firstOfMonth.getUTCMonth() + 1, 0));
 }
+
+/** Approved money summed per direction and kind, as the database groups it. */
+export type MoneyGroup = {
+  direction: "in" | "out";
+  method: string;
+  amountCents: number;
+  feesCents: number;
+};
+
+export type MoneySummary = {
+  /** Money received (not in-kind gifts), before fees. */
+  raisedCents: number;
+  /** Money paid out plus every bank or payment fee. */
+  spentCents: number;
+  /** Of `spentCents`, how much was fees. */
+  feesCents: number;
+  /** raised - spent: what should be in the bank. */
+  balanceCents: number;
+  /** Gifts of goods or time at their estimated value. Never part of the balance. */
+  inKindCents: number;
+  /** Any approved entries at all (zero totals can still mean "nothing yet"). */
+  hasEntries: boolean;
+};
+
+/**
+ * Raised, Spent and Balance from approved entries, so that Raised - Spent = Balance exactly
+ * and Balance matches the bank (bankEffectCents): fees count as spending, and in-kind gifts
+ * are reported beside the totals, never inside them. Corrections are signed, so they net out.
+ */
+export function summariseMoney(groups: readonly MoneyGroup[]): MoneySummary {
+  let raised = 0;
+  let paidOut = 0;
+  let fees = 0;
+  let inKind = 0;
+  for (const g of groups) {
+    if (g.method === "in_kind") {
+      if (g.direction === "in") inKind += g.amountCents;
+      continue;
+    }
+    fees += g.feesCents;
+    if (g.direction === "in") raised += g.amountCents;
+    else paidOut += g.amountCents;
+  }
+  const spent = paidOut + fees;
+  return {
+    raisedCents: raised,
+    spentCents: spent,
+    feesCents: fees,
+    balanceCents: raised - spent,
+    inKindCents: inKind,
+    hasEntries: groups.length > 0,
+  };
+}

@@ -80,18 +80,34 @@ Next.js 16 with no `src/` folder; the `@/*` import alias points at the repo root
 ```
 app/                     routes (App Router); app/api/health = Render health check
 components/ui/           design-system components ("Painted boat"); import from "@/components/ui"
+components/site/         public frame: PublicFrame (header, menu, footer, emergency banner), PageFoot, Kweyol
+components/home/         home page sections (each DB part streams in its own Suspense)
+components/projects/     ProjectCard (status, place, milestone bar or action tally)
+app/(site)/              public pages, all inside PublicFrame (app/(site)/layout.tsx)
+app/opengraph-image.tsx  default link-preview image (and twitter-image.tsx); app/not-found.tsx
 app/design/              dev-only specimen of every token and component (404 in production)
 app/fonts/               the one self-hosted face (Big Shoulders Display, painted lettering only)
 lib/                     server and shared logic; *.test.ts unit tests sit beside the code
   db.ts                  Prisma client (pg adapter, server-only)
   design/                colour tokens as data (contrast-tested against globals.css), statuses, big-text boot
   progress.ts, money.ts, dates.ts   milestone progress, EC$ cents formatting, Dominica-time dates
+  site.ts                name, slogan, menu, policy links, siteUrl/absoluteUrl, env links (WhatsApp, Facebook)
+  metadata.ts            pageMetadata(): title, canonical, Open Graph + Twitter tags for a content page
+  og/                    renderShareImage() for opengraph-image files (+ the .woff that Satori needs)
+  last-updated*.ts       "Last updated" = newest public change across named data sources
+  home.ts, home.server.ts  home page choices (pure) and its cached reads
+  ledger.ts              bank effect, book balance, summariseMoney (Raised - Spent = Balance)
+  ics.ts                 "Add to calendar" .ics files
+  places.ts              village labels, placeLabel(), DB status -> design status
+  public-data.ts         PUBLIC_DATA_TAG, the cache tag for public page data
+  site-settings.ts       cached site_settings read (emergency mode)
+  kweyol.ts              every Kwéyòl phrase in one place (TODO-CONFIRM by a speaker)
   auth/                  roles.ts (who sees what), staff.ts (requireStaff: the one gate), forms.ts
   supabase/              Supabase clients: server.ts (cookies, RLS), client.ts (browser), admin.ts (secret key)
   generated/prisma/      generated Prisma client (gitignored)
 prisma/                  schema.prisma, migrations/ (incl. raw SQL rules), seed.ts
 prisma.config.ts         Prisma CLI config (uses DIRECT_URL for migrations)
-e2e/                     Playwright tests (phone 360x740 + desktop); e2e/support = fake Auth + test DB
+e2e/                     Playwright tests (phone 360x740 + desktop); e2e/support = fake Auth + test DB (with SAMPLE public data: sample-public-data.ts)
 proxy.ts                 session refresh + signed-out redirect for /admin
 scripts/                 build helpers (copy-standalone-assets.mjs)
 test/                    test helpers and stubs
@@ -111,6 +127,16 @@ PRODUCT.md               product/design context for the Impeccable skill
 - Database migrations: `npm run db:migrate` (dev), `npm run db:deploy` (production)
 - Seed SAMPLE data: `npm run db:seed`
 - Prisma is pinned to 7.x (`prisma-client` generator + `@prisma/adapter-pg`). Don't move to 8 without a deliberate upgrade.
+
+## Public pages
+
+- Every public page lives under `app/(site)/`, so it gets the header, menu, footer and emergency banner.
+- Every content page sets `metadata = pageMetadata({ title, description, path })` (or returns it from `generateMetadata`) and ends with `<PageFoot path shareText sources contentUpdated />`: the sticky "Last updated" stamp plus Share on WhatsApp. `sources` names the database data the page shows (`lib/last-updated.ts`); `contentUpdated` is when the page's own words last changed (update it when you edit the copy).
+- A page with its own preview picture adds `opengraph-image.tsx` and `twitter-image.tsx` that call `renderShareImage()`, and passes `imageBase` to `pageMetadata`.
+- The emergency banner, "Last updated" dates and public page data are cached for about a minute. Admin changes must call `revalidateTag("site-settings")` / `revalidateTag("last-updated")` / `revalidateTag("public-data")` (`PUBLIC_DATA_TAG`).
+- Database `DATE` columns arrive as UTC midnight, which is the evening before in Dominica. Pass `dbDay(date)` (a "YYYY-MM-DD" string) to the date formatters and components, never the raw Date.
+- Home money summary: campaign + restricted only, approved only, labelled as such; the Fund is never added in. Fees count as spending; in-kind gifts are shown beside the totals, never in them.
+- Menu and footer paths are fixed in `lib/site.ts` (`/plan`, `/projects`, `/every-dollar`, `/events`, `/about`, `/donate`, `/contact`, `/policies/*`, `/fund`). Build later pages at exactly these paths.
 
 ## Schema notes
 

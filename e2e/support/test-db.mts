@@ -1,11 +1,13 @@
 // (.mts: an ES module, for top-level await.)
 // An in-memory Postgres for the e2e tests: PGlite with every migration applied (the same
-// rules as production), the SAMPLE staff logins added, served over the Postgres wire
-// protocol so the app connects to it with its normal DATABASE_URL. Gone when stopped.
+// rules as production), the SAMPLE staff logins and SAMPLE public data added, served over
+// the Postgres wire protocol so the app connects to it with its normal DATABASE_URL. Gone
+// when stopped.
 
 import { PGLiteSocketServer } from "@electric-sql/pglite-socket";
 import { createMigratedDb } from "../../test/pglite";
 import { E2E_USERS, TEST_DB_PORT } from "./config";
+import { seedPublicSample } from "./sample-public-data";
 
 const db = await createMigratedDb();
 
@@ -16,6 +18,8 @@ for (const user of Object.values(E2E_USERS)) {
     [user.id, user.email, user.displayName, `{${user.roles.join(",")}}`],
   );
 }
+
+await seedPublicSample(db);
 
 const server = new PGLiteSocketServer({
   db,

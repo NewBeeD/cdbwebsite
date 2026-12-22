@@ -1,0 +1,224 @@
+import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
+import { dbDay } from "./dates";
+import { getDb } from "./db";
+import { HOME_STATUS_ORDER, pickHomeProjects } from "./home";
+import { summariseMoney, type MoneySummary } from "./ledger";
+import { newestDate } from "./last-updated";
+import { PUBLIC_DATA_TAG } from "./public-data";
+import type { DbProjectStatus, Village } from "./places";
+
+// The home page's reads. Each is cached for about a minute and dropped at once by
+// revalidateTag(PUBLIC_DATA_TAG), so a rush of WhatsApp visitors doesn't each hit the
+// database. Only public data: approved money, approved events, published updates.
+// Call these only after `await connection()`: they must never run at build time.
+
+export type HomeProject = {
+  slug: string;
+  name: string;
+  villages: Village[];
+  place: string | null;
+  status: DbProjectStatus;
+  holdReason: string | null;
+  summary: string;
+  isSample: boolean;
+  /** Dates as "YYYY-MM-DD" (see dbDay). */
+  milestones: { title: string; done: boolean; weight: number | null; doneOn: string | null }[];
+  actions: { title: string; date: string }[];
+};
+
+export async function getHomeProjects(): Promise<HomeProject[]> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag(PUBLIC_DATA_TAG);
+  const rows = await getDb().project.findMany({
+    where: { status: { in: [...HOME_STATUS_ORDER] }, bucket: { not: "fund" } },
+    select: {
+      slug: true,
+      name: true,
+      villages: true,
+      place: true,
+      status: true,
+      holdReason: true,
+      summary: true,
+      bucket: true,
+      isSample: true,
+      updatedAt: true,
+      milestones: {
+        orderBy: { position: "asc" },
+        select: { title: true, done: true, weight: true, doneOn: true, updatedAt: true },
+      },
+      advocacyActions: {
+        orderBy: { takenOn: "desc" },
+        select: { summary: true, takenOn: true, createdAt: true },
+      },
+    },
+  });
+
+  const withActivity = rows.map((r) => ({
+    ...r,
+    lastActivity:
+      newestDate(
+        r.updatedAt,
+        ...r.milestones.map((m) => m.updatedAt),
+        ...r.advocacyActions.map((a) => a.createdAt),
+      ) ?? r.updatedAt,
+  }));
+
+  return pickHomeProjects(withActivity).map((r) => ({
+    slug: r.slug,
+    name: r.name,
+    villages: r.villages,
+    place: r.place,
+    status: r.status,
+    holdReason: r.holdReason,
+    summary: r.summary,
+    isSample: r.isSample,
+    milestones: r.milestones.map(({ title, done, weight, doneOn }) => ({
+      title,
+      done,
+      weight,
+      doneOn: doneOn ? dbDay(doneOn) : null,
+    })),
+    actions: r.advocacyActions.map((a) => ({ title: a.summary, date: dbDay(a.takenOn) })),
+  }));
+}
+
+export type HomeMoney = MoneySummary & {
+  /** Newest month checked against the bank, per account shown on the home page. */
+  reconciled: { bucket: "campaign" | "restricted"; month: Date }[];
+  hasSample: boolean;
+};
+
+/**
+ * Raised, Spent and Balance for the campaign's books: campaign money plus gifts given for
+ * named projects. The Fund is left out on purpose; it keeps its own books and page.
+ */
+export async function getHomeMoney(): Promise<HomeMoney> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag(PUBLIC_DATA_TAG);
+  const db = getDb();
+  const buckets = ["campaign", "restricted"] as const;
+  const [groups, sample, reconciled] = await Promise.all([
+    db.transaction.groupBy({
+      by: ["direction", "method"],
+      where: { status: "approved", bucket: { in: [...buckets] } },
+      _sum: { amountCents: true, feesCents: true },
+    }),
+    db.transaction.count({
+      where: { status: "approved", bucket: { in: [...buckets] }, isSample: true },
+    }),
+    Promise.all(
+      buckets.map((bucket) =>
+        db.reconciliation.findFirst({
+          where: { bucket },
+          orderBy: { month: "desc" },
+          select: { bucket: true, month: true },
+        }),
+      ),
+    ),
+  ]);
+
+  return {
+    ...summariseMoney(
+      groups.map((g) => ({
+        direction: g.direction,
+        method: g.method,
+        amountCents: g._sum.amountCents ?? 0,
+        feesCents: g._sum.feesCents ?? 0,
+      })),
+    ),
+    reconciled: reconciled.flatMap((r) =>
+      r ? [{ bucket: r.bucket as "campaign" | "restricted", month: r.month }] : [],
+    ),
+    hasSample: sample > 0,
+  };
+}
+
+export type HomeEvent = {
+  slug: string;
+  title: string;
+  description: string | null;
+  startsAt: Date;
+  endsAt: Date | null;
+  place: string;
+  village: Village | null;
+  audience: string | null;
+  isFree: boolean;
+  isSample: boolean;
+};
+
+/** The next few approved events (the page picks the first one still ahead). */
+export async function getUpcomingEvents(): Promise<HomeEvent[]> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag(PUBLIC_DATA_TAG);
+  return getDb().event.findMany({
+    where: { approved: true, startsAt: { gte: new Date() } },
+    orderBy: { startsAt: "asc" },
+    take: 3,
+    select: {
+      slug: true,
+      title: true,
+      description: true,
+      startsAt: true,
+      endsAt: true,
+      place: true,
+      village: true,
+      audience: true,
+      isFree: true,
+      isSample: true,
+    },
+  });
+}
+
+export type HomeUpdate = {
+  slug: string;
+  title: string;
+  body: string;
+  publishedAt: Date;
+  isSample: boolean;
+  project: { slug: string; name: string } | null;
+};
+
+export async function getLatestUpdate(): Promise<HomeUpdate | null> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag(PUBLIC_DATA_TAG);
+  const row = await getDb().update.findFirst({
+    where: { status: "published", publishedAt: { not: null } },
+    orderBy: { publishedAt: "desc" },
+    select: {
+      slug: true,
+      title: true,
+      body: true,
+      publishedAt: true,
+      isSample: true,
+      project: { select: { slug: true, name: true } },
+    },
+  });
+  return row?.publishedAt ? { ...row, publishedAt: row.publishedAt } : null;
+}
+
+/** One approved event by its slug, for "Add to calendar". */
+export async function getPublicEvent(slug: string): Promise<HomeEvent | null> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag(PUBLIC_DATA_TAG);
+  return getDb().event.findFirst({
+    where: { slug, approved: true },
+    select: {
+      slug: true,
+      title: true,
+      description: true,
+      startsAt: true,
+      endsAt: true,
+      place: true,
+      village: true,
+      audience: true,
+      isFree: true,
+      isSample: true,
+    },
+  });
+}

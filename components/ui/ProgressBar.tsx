@@ -24,7 +24,7 @@ export function ProgressBar({ milestones, label, size = "lg", className }: Progr
 
   return (
     <div className={cx("w-full", className)}>
-      <div className="flex items-baseline justify-between gap-3">
+      <div className={cx("flex items-baseline justify-between gap-3", p.total === 0 && "hidden")}>
         {size === "lg" ? (
           <span className="paint text-5xl text-data" aria-hidden="true">
             {p.percent}%
@@ -129,6 +129,8 @@ export function ProgressBar({ milestones, label, size = "lg", className }: Progr
 type ActionTallyProps = {
   /** Each action taken (letters, meetings, petitions). Newest last or first; order doesn't matter. */
   actions: readonly { title: string; date: Date | string }[];
+  /** "lg" paints the count; "sm" matches a small progress bar in lists. */
+  size?: "lg" | "sm";
   className?: string;
 };
 
@@ -136,16 +138,18 @@ type ActionTallyProps = {
  * Advocating projects can only be delivered by government, so they show
  * the actions taken instead of a progress bar.
  */
-export function ActionTally({ actions, className }: ActionTallyProps) {
+export function ActionTally({ actions, size = "lg", className }: ActionTallyProps) {
   const sorted = [...actions].sort((a, b) => toDate(b.date).getTime() - toDate(a.date).getTime());
   const last = sorted[0];
   const count = sorted.length;
 
   return (
     <div className={cx("w-full", className)}>
-      <p className="flex flex-wrap items-baseline gap-x-3">
-        <span className="paint text-5xl text-data">{count}</span>
-        <span className="text-base">
+      <p className={cx("flex flex-wrap items-baseline", size === "lg" ? "gap-x-3" : "gap-x-1.5")}>
+        <span className={size === "lg" ? "paint text-5xl text-data" : "font-bold text-data"}>
+          {count}
+        </span>
+        <span className={size === "lg" ? "text-base" : "text-sm"}>
           {count === 1 ? "action" : "actions"} taken
           {last ? (
             <>

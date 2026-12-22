@@ -2,8 +2,8 @@ import { expect, test } from "@playwright/test";
 
 test("home page loads with the slogan", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Danphil Daniel");
-  await expect(page.getByText("Less talk. More service.")).toBeVisible();
+  await expect(page.locator("header").getByRole("link", { name: "Danphil Daniel" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Less talk. More service.");
 });
 
 test("home page has no sideways scrolling", async ({ page }) => {
