@@ -86,11 +86,13 @@ lib/                     server and shared logic; *.test.ts unit tests sit besid
   db.ts                  Prisma client (pg adapter, server-only)
   design/                colour tokens as data (contrast-tested against globals.css), statuses, big-text boot
   progress.ts, money.ts, dates.ts   milestone progress, EC$ cents formatting, Dominica-time dates
-  supabase/              Supabase clients: server.ts (cookies, RLS) and client.ts (browser)
+  auth/                  roles.ts (who sees what), staff.ts (requireStaff: the one gate), forms.ts
+  supabase/              Supabase clients: server.ts (cookies, RLS), client.ts (browser), admin.ts (secret key)
   generated/prisma/      generated Prisma client (gitignored)
 prisma/                  schema.prisma, migrations/ (incl. raw SQL rules), seed.ts
 prisma.config.ts         Prisma CLI config (uses DIRECT_URL for migrations)
-e2e/                     Playwright tests (phone 360x740 + desktop)
+e2e/                     Playwright tests (phone 360x740 + desktop); e2e/support = fake Auth + test DB
+proxy.ts                 session refresh + signed-out redirect for /admin
 scripts/                 build helpers (copy-standalone-assets.mjs)
 test/                    test helpers and stubs
 .github/workflows/ci.yml lint, typecheck, unit tests, build
@@ -104,7 +106,7 @@ PRODUCT.md               product/design context for the Impeccable skill
 - Dev server: `npm run dev` (http://localhost:3000)
 - Lint / format / typecheck: `npm run lint`, `npm run format`, `npm run typecheck`
 - Unit tests (Vitest): `npm test`
-- E2E tests (Playwright): `npm run test:e2e` builds, then starts the standalone server on port 3100. First time: `npx playwright install chromium`.
+- E2E tests (Playwright): `npm run test:e2e` builds with a fake Supabase Auth baked in (`scripts/build-e2e.ts`), then starts an in-memory Postgres (PGlite, all migrations), the fake Auth and the standalone server on port 3100 (`e2e/support/`). It never touches the real project. Run `npm run build` again afterwards before `npm start`. First time: `npx playwright install chromium`.
 - Production build: `npm run build` (also copies `public/` and `.next/static/` into `.next/standalone/`), then `npm start` runs `node .next/standalone/server.js`, the same as Render.
 - Database migrations: `npm run db:migrate` (dev), `npm run db:deploy` (production)
 - Seed SAMPLE data: `npm run db:seed`
@@ -122,6 +124,15 @@ PRODUCT.md               product/design context for the Impeccable skill
 - RLS is on for every table. Browser roles (`anon`, `authenticated`) can only read projects, milestones, advocacy actions, site settings, published updates and approved events (minus private columns). Everything else is server-only. New tables start closed.
 - Rule tests: `prisma/rules.test.ts` applies all migrations to in-memory Postgres (PGlite, `test/pglite.ts`), no DB needed. Ledger maths (`lib/ledger.ts`): fees reduce the bank balance, in-kind never touches it.
 - Seed is SAMPLE-only and runs once per database (money can't be deleted). Reset a dev DB with `npx prisma migrate reset`, never production.
+
+## Logins and roles
+
+- Supabase Auth, email + password, **no public sign-up** (turn off "Allow new users to sign up" in the Supabase dashboard). The admin invites people from `/admin/users`; the first admin comes from `npm run admin:create -- email@example.com "Name"`.
+- Supabase email templates must link to `{{ .SiteURL }}/admin/auth/confirm?token_hash={{ .TokenHash }}&type=invite&next=/admin/set-password` (Invite) and the same with `type=recovery` (Reset password). Set the Site URL. Supabase's built-in email sender is heavily rate-limited, so set up custom SMTP before inviting the team.
+- Roles live in `users.roles`. `lib/auth/roles.ts` holds the pure rules: which roles see which `/admin` section, and which need two-factor (admin, treasurer, reviewer, board_member). `lib/auth/staff.ts` `requireStaff(section)` is **the one gate**: every admin page, Server Action and Route Handler calls it. It redirects to sign-in, to `/admin/two-factor` (TOTP set-up or code entry, needs session `aal2`), or to `/admin?denied=<section>`.
+- `proxy.ts` (only on `/admin/*`) refreshes the Supabase session cookies and bounces signed-out visitors. It is a fast first check, not the authorisation.
+- Switching a login off sets `users.active = false` and bans it in Supabase Auth. Admins can't remove their own admin role or switch themselves off.
+- Admin routes: `app/admin/(auth)/` (sign-in, forgot/set password, two-factor; no staff check) and `app/admin/(staff)/` (dashboard and sections, behind `requireStaff`).
 
 ## Design context
 

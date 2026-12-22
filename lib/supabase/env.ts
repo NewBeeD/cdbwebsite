@@ -12,3 +12,10 @@ export function supabaseKey(): string {
   if (!value) throw new Error("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY is not set.");
   return value;
 }
+
+/** The public address of this site, for links in emails (invites, password resets). */
+export function siteUrl(): string {
+  const value = process.env.NEXT_PUBLIC_SITE_URL;
+  if (!value) throw new Error("NEXT_PUBLIC_SITE_URL is not set.");
+  return value.replace(/\/+$/, "");
+}

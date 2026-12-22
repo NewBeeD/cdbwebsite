@@ -20,7 +20,7 @@ export async function createSupabaseServerClient() {
           }
         } catch {
           // Called from a Server Component, where cookies are read-only.
-          // Session refresh is handled by the auth proxy (Prompt 2.3).
+          // proxy.ts refreshes the session before /admin requests, so this is safe to skip.
         }
       },
     },

@@ -1,0 +1,156 @@
+// Who may do what in /admin. Pure data and functions, safe to import anywhere and unit-tested.
+// The database enforces the money rules on its own (triggers); this decides what each
+// role is shown and which pages and actions it may reach.
+
+export const ROLES = [
+  "admin",
+  "treasurer",
+  "editor",
+  "project_lead",
+  "reviewer",
+  "board_member",
+] as const;
+
+export type Role = (typeof ROLES)[number];
+
+export const ROLE_LABELS: Record<Role, string> = {
+  admin: "Admin",
+  treasurer: "Treasurer",
+  editor: "Editor",
+  project_lead: "Project lead",
+  reviewer: "Reviewer",
+  board_member: "Fund Board member",
+};
+
+export const ROLE_DESCRIPTIONS: Record<Role, string> = {
+  admin: "Everything, including staff logins and site settings.",
+  treasurer: "Adds money entries and reconciles the bank.",
+  editor: "Posts news and events, and keeps projects up to date.",
+  project_lead: "Updates milestones and news for their own projects.",
+  reviewer: "Approves money entries (the second sign-off).",
+  board_member: "Approves Fund money and checks Fund reconciliations.",
+};
+
+/** Roles that must use two-factor login (an authenticator app code) on every sign-in. */
+export const TWO_FACTOR_ROLES: readonly Role[] = ["admin", "treasurer", "reviewer", "board_member"];
+
+/** Roles the database lets approve a money entry (never their own). */
+export const MONEY_APPROVER_ROLES: readonly Role[] = [
+  "admin",
+  "treasurer",
+  "reviewer",
+  "board_member",
+];
+
+export type Section =
+  "dashboard" | "money" | "reports" | "projects" | "content" | "settings" | "users";
+
+type SectionInfo = {
+  href: string;
+  label: string;
+  description: string;
+  roles: readonly Role[];
+};
+
+/** The admin menu, in order. A section is shown only to the roles listed. */
+export const SECTIONS: Record<Section, SectionInfo> = {
+  dashboard: {
+    href: "/admin",
+    label: "Dashboard",
+    description: "What is waiting for you.",
+    roles: ROLES,
+  },
+  money: {
+    href: "/admin/money",
+    label: "Money",
+    description: "Money in and out, approvals and bank reconciliation.",
+    roles: ["admin", "treasurer", "reviewer", "board_member"],
+  },
+  reports: {
+    href: "/admin/reports",
+    label: "Reports",
+    description: "Monthly reports and the one-page notice-board summary.",
+    roles: ["admin", "treasurer", "reviewer", "board_member"],
+  },
+  projects: {
+    href: "/admin/projects",
+    label: "Projects",
+    description: "Projects, milestones and advocacy actions.",
+    roles: ["admin", "editor", "project_lead"],
+  },
+  content: {
+    href: "/admin/content",
+    label: "News and events",
+    description: "Updates, events and documents.",
+    roles: ["admin", "editor", "project_lead"],
+  },
+  settings: {
+    href: "/admin/settings",
+    label: "Site settings",
+    description: "Emergency mode and the WhatsApp link.",
+    roles: ["admin"],
+  },
+  users: {
+    href: "/admin/users",
+    label: "Staff logins",
+    description: "Invite people and choose their roles.",
+    roles: ["admin"],
+  },
+};
+
+export const SECTION_ORDER: readonly Section[] = [
+  "dashboard",
+  "money",
+  "reports",
+  "projects",
+  "content",
+  "settings",
+  "users",
+];
+
+export function isRole(value: unknown): value is Role {
+  return typeof value === "string" && (ROLES as readonly string[]).includes(value);
+}
+
+export function isSection(value: unknown): value is Section {
+  return typeof value === "string" && Object.hasOwn(SECTIONS, value);
+}
+
+export function hasAnyRole(roles: readonly Role[], wanted: readonly Role[]): boolean {
+  return roles.some((role) => wanted.includes(role));
+}
+
+export function canAccess(roles: readonly Role[], section: Section): boolean {
+  // Every active staff login has a dashboard, even before a role is given.
+  if (section === "dashboard") return true;
+  return hasAnyRole(roles, SECTIONS[section].roles);
+}
+
+/** The menu for these roles, in order. */
+export function sectionsFor(roles: readonly Role[]): Section[] {
+  return SECTION_ORDER.filter((section) => canAccess(roles, section));
+}
+
+export function requiresTwoFactor(roles: readonly Role[]): boolean {
+  return hasAnyRole(roles, TWO_FACTOR_ROLES);
+}
+
+/** Whether this person may approve a pending entry in this bucket (never their own). */
+export function canApproveEntry(
+  approver: { id: string; roles: readonly Role[] },
+  entry: { createdById: string; bucket: "campaign" | "fund" | "restricted" },
+): boolean {
+  if (approver.id === entry.createdById) return false;
+  if (entry.bucket === "fund") return approver.roles.includes("board_member");
+  return hasAnyRole(approver.roles, MONEY_APPROVER_ROLES);
+}
+
+/** Roles in a fixed, readable order, without repeats. */
+export function sortRoles(roles: readonly Role[]): Role[] {
+  return ROLES.filter((role) => roles.includes(role));
+}
+
+export function describeRoles(roles: readonly Role[]): string {
+  const sorted = sortRoles(roles);
+  return sorted.length ? sorted.map((role) => ROLE_LABELS[role]).join(", ") : "No role yet";
+}
