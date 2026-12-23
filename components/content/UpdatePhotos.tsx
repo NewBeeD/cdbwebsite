@@ -1,0 +1,29 @@
+import type { PublicPhoto } from "@/lib/public-photos";
+
+/** A news post's public photos: small, lazy, each one a link to the full size. */
+export function UpdatePhotos({ photos }: { photos: readonly PublicPhoto[] }) {
+  if (!photos.length) return null;
+  return (
+    <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+      {photos.map((p) => (
+        <li key={p.id}>
+          <figure className="flex flex-col gap-1">
+            <a href={`/files/${p.id}`} className="block">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`/files/${p.id}`}
+                alt={p.caption ?? "Photo from this update"}
+                loading="lazy"
+                decoding="async"
+                className="aspect-[4/3] w-full rounded-sm bg-track object-cover"
+              />
+            </a>
+            {p.caption ? (
+              <figcaption className="text-sm text-ink-muted">{p.caption}</figcaption>
+            ) : null}
+          </figure>
+        </li>
+      ))}
+    </ul>
+  );
+}

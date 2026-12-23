@@ -3,6 +3,11 @@ import { E2E_PORT, E2E_RUNTIME_ENV, FAKE_AUTH_URL, TEST_DB_PORT } from "./e2e/su
 
 const baseURL = `http://localhost:${E2E_PORT}`;
 
+const PHONE = { ...devices["Pixel 5"], viewport: { width: 360, height: 740 } };
+const DESKTOP = { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } };
+/** Specs that change public data other specs count. */
+const WRITES = ["**/content-admin.spec.ts"];
+
 // Tests run against the production build (the same standalone server Render runs), built by
 // `npm run test:e2e` with the fake Supabase Auth baked in (scripts/build-e2e.ts).
 // Logins and data never touch the real Supabase project: see e2e/support/.
@@ -24,14 +29,31 @@ export default defineConfig({
     {
       // A cheap Android phone opening a WhatsApp link.
       name: "phone",
-      use: {
-        ...devices["Pixel 5"],
-        viewport: { width: 360, height: 740 },
-      },
+      testIgnore: WRITES,
+      use: PHONE,
     },
     {
       name: "desktop",
-      use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } },
+      testIgnore: WRITES,
+      use: DESKTOP,
+    },
+    // Specs that add public content (new projects, published posts) run once the others are
+    // done, so the counts and "latest" items those check never change under them. One test
+    // at a time: they sign several people in and out, and under heavy parallel load the fake
+    // Auth server's slow answers read as "signed out" in proxy.ts.
+    {
+      name: "phone-writes",
+      testMatch: WRITES,
+      dependencies: ["phone", "desktop"],
+      fullyParallel: false,
+      use: PHONE,
+    },
+    {
+      name: "desktop-writes",
+      testMatch: WRITES,
+      dependencies: ["phone-writes"],
+      fullyParallel: false,
+      use: DESKTOP,
     },
   ],
   webServer: [

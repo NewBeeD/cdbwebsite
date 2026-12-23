@@ -1,3 +1,5 @@
+import { RichText } from "@/components/content/RichText";
+import { UpdatePhotos } from "@/components/content/UpdatePhotos";
 import type { ReactNode } from "react";
 import { ButtonLink, EmptyState, Link, MoneyAmount, SampleTag, Tag } from "@/components/ui";
 import { CameraIcon, CompletedIcon, ExternalIcon } from "@/components/ui/icons";
@@ -445,7 +447,10 @@ export function UpdatesLog({ project }: { project: ProjectPage }) {
                 {u.isSample ? <SampleTag /> : null}
               </p>
               <h3 className="mt-0.5 text-lg font-bold text-balance">{u.title}</h3>
-              <p className="mt-1 text-pretty whitespace-pre-line">{u.body}</p>
+              <RichText text={u.body} className="mt-1" />
+              <div className="mt-2">
+                <UpdatePhotos photos={u.photos} />
+              </div>
             </li>
           ))}
         </ol>

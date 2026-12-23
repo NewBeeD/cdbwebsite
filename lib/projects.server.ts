@@ -8,6 +8,7 @@ import type { MoneyGroup } from "./ledger";
 import type { DbProjectStatus, Village } from "./places";
 import { byStatusThenName, projectMoney, type ProjectMoney } from "./projects";
 import { PUBLIC_DATA_TAG } from "./public-data";
+import { publicPhotoWhere, type PublicPhoto } from "./public-photos";
 
 // The project tracker's reads (plan, section 4). Public data only: approved money,
 // published updates, approved public photos whose people agreed, thank-yous by name only
@@ -178,7 +179,14 @@ export type ProjectPage = ProjectCardData & {
     stage: "before" | "during" | "after" | null;
     takenOn: string | null;
   }[];
-  updates: { slug: string; title: string; body: string; publishedAt: Date; isSample: boolean }[];
+  updates: {
+    slug: string;
+    title: string;
+    body: string;
+    publishedAt: Date;
+    isSample: boolean;
+    photos: PublicPhoto[];
+  }[];
   /** The newest public change to anything on this project's page. */
   lastChanged: Date;
 };
@@ -276,6 +284,11 @@ export async function getProjectPage(slug: string): Promise<ProjectPage | null> 
           publishedAt: true,
           isSample: true,
           updatedAt: true,
+          photos: {
+            where: publicPhotoWhere(),
+            orderBy: { createdAt: "asc" },
+            select: { id: true, caption: true, updatedAt: true },
+          },
         },
       },
     },
@@ -305,7 +318,7 @@ export async function getProjectPage(slug: string): Promise<ProjectPage | null> 
       ...row.volunteerThanks.map((t) => t.updatedAt),
       ...row.problems.map((p) => p.updatedAt),
       ...row.documents.map((d) => d.updatedAt),
-      ...row.updates.map((u) => u.updatedAt),
+      ...row.updates.flatMap((u) => [u.updatedAt, ...u.photos.map((p) => p.updatedAt)]),
       money._max.approvedAt,
     ) ?? row.updatedAt;
 
@@ -382,6 +395,7 @@ export async function getProjectPage(slug: string): Promise<ProjectPage | null> 
               body: u.body,
               publishedAt: u.publishedAt,
               isSample: u.isSample,
+              photos: u.photos.map((p) => ({ id: p.id, caption: p.caption })),
             },
           ]
         : [],

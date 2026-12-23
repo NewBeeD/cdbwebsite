@@ -1,5 +1,7 @@
 import { connection } from "next/server";
 import { Suspense } from "react";
+import { RichText } from "@/components/content/RichText";
+import { UpdatePhotos } from "@/components/content/UpdatePhotos";
 import { EmptyState, Link, SampleTag } from "@/components/ui";
 import { formatDate } from "@/lib/dates";
 import { getLatestUpdate } from "@/lib/home.server";
@@ -44,7 +46,8 @@ async function UpdateBox() {
         Posted{" "}
         <time dateTime={update.publishedAt.toISOString()}>{formatDate(update.publishedAt)}</time>
       </p>
-      <p className="max-w-[65ch] text-pretty whitespace-pre-line">{update.body}</p>
+      <RichText text={update.body} />
+      <UpdatePhotos photos={update.photos} />
       {update.project ? (
         <p className="mt-auto pt-1">
           <Link href={`/projects/${update.project.slug}`} className="min-h-11 items-center">

@@ -1,7 +1,9 @@
-import type { ReactNode } from "react";
+import { connection } from "next/server";
+import { Suspense, type ReactNode } from "react";
 import { Link } from "@/components/ui";
 import { KWEYOL } from "@/lib/kweyol";
-import { facebookUrl, FUND_HREF, POLICY_LINKS, SITE, whatsAppChannelUrl } from "@/lib/site";
+import { facebookUrl, FUND_HREF, POLICY_LINKS, SITE } from "@/lib/site";
+import { getWhatsAppChannelUrl } from "@/lib/site-settings";
 import { Kweyol } from "./Kweyol";
 
 // Footer links are rarely followed: no prefetching, so they cost no data until tapped.
@@ -22,7 +24,6 @@ function FooterSection({ title, children }: { title: string; children: ReactNode
  * even here the two never blur.
  */
 export function SiteFooter() {
-  const channel = whatsAppChannelUrl();
   const facebook = facebookUrl();
 
   return (
@@ -35,13 +36,10 @@ export function SiteFooter() {
                 Send a message
               </Link>
             </li>
-            {channel ? (
-              <li>
-                <Link href={channel} external className={linkClass}>
-                  WhatsApp updates channel
-                </Link>
-              </li>
-            ) : null}
+            {/* The link is set in the admin (site settings): it streams in after the page. */}
+            <Suspense fallback={null}>
+              <WhatsAppChannelItem />
+            </Suspense>
             {facebook ? (
               <li>
                 <Link href={facebook} external className={linkClass}>
@@ -94,5 +92,18 @@ export function SiteFooter() {
         </p>
       </div>
     </footer>
+  );
+}
+
+async function WhatsAppChannelItem() {
+  await connection();
+  const channel = await getWhatsAppChannelUrl();
+  if (!channel) return null;
+  return (
+    <li>
+      <Link href={channel} external className={linkClass}>
+        WhatsApp updates channel
+      </Link>
+    </li>
   );
 }

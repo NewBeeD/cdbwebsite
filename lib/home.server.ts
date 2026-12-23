@@ -7,6 +7,7 @@ import { summariseMoney, type MoneySummary } from "./ledger";
 import { newestDate } from "./last-updated";
 import { PUBLIC_DATA_TAG } from "./public-data";
 import type { DbProjectStatus, Village } from "./places";
+import { publicPhotoWhere, type PublicPhoto } from "./public-photos";
 
 // The home page's reads. Each is cached for about a minute and dropped at once by
 // revalidateTag(PUBLIC_DATA_TAG), so a rush of WhatsApp visitors doesn't each hit the
@@ -180,6 +181,7 @@ export type HomeUpdate = {
   publishedAt: Date;
   isSample: boolean;
   project: { slug: string; name: string } | null;
+  photos: PublicPhoto[];
 };
 
 export async function getLatestUpdate(): Promise<HomeUpdate | null> {
@@ -196,6 +198,11 @@ export async function getLatestUpdate(): Promise<HomeUpdate | null> {
       publishedAt: true,
       isSample: true,
       project: { select: { slug: true, name: true } },
+      photos: {
+        where: publicPhotoWhere(),
+        orderBy: { createdAt: "asc" },
+        select: { id: true, caption: true },
+      },
     },
   });
   return row?.publishedAt ? { ...row, publishedAt: row.publishedAt } : null;

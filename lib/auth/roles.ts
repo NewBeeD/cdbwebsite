@@ -46,7 +46,15 @@ export const MONEY_APPROVER_ROLES: readonly Role[] = [
 ];
 
 export type Section =
-  "dashboard" | "money" | "reports" | "projects" | "content" | "messages" | "settings" | "users";
+  | "dashboard"
+  | "money"
+  | "reports"
+  | "projects"
+  | "content"
+  | "messages"
+  | "settings"
+  | "users"
+  | "audit";
 
 type SectionInfo = {
   href: string;
@@ -84,7 +92,7 @@ export const SECTIONS: Record<Section, SectionInfo> = {
   content: {
     href: "/admin/content",
     label: "News and events",
-    description: "Updates, events and documents.",
+    description: "News posts, events and documents.",
     roles: ["admin", "editor", "project_lead"],
   },
   messages: {
@@ -105,6 +113,12 @@ export const SECTIONS: Record<Section, SectionInfo> = {
     description: "Invite people and choose their roles.",
     roles: ["admin"],
   },
+  audit: {
+    href: "/admin/audit",
+    label: "Audit log",
+    description: "Every change to the data: who, what and when. Read only.",
+    roles: ["admin"],
+  },
 };
 
 export const SECTION_ORDER: readonly Section[] = [
@@ -116,6 +130,7 @@ export const SECTION_ORDER: readonly Section[] = [
   "messages",
   "settings",
   "users",
+  "audit",
 ];
 
 export function isRole(value: unknown): value is Role {
@@ -169,6 +184,27 @@ export function canCheckReconciliation(
   draft: { preparedById: string; bucket: "campaign" | "fund" | "restricted" },
 ): boolean {
   return canApproveEntry(checker, { createdById: draft.preparedById, bucket: draft.bucket });
+}
+
+/** Roles the database lets change any project, advocacy action, event, post or document. */
+export const CONTENT_EDITOR_ROLES: readonly Role[] = ["admin", "editor"];
+
+/** Admin or editor: every project, advocacy action, event, news post and document. */
+export function canManageContent(roles: readonly Role[]): boolean {
+  return hasAnyRole(roles, CONTENT_EDITOR_ROLES);
+}
+
+/**
+ * Whether this person may change a project's milestones, news posts and photos: content
+ * editors for every project, a project lead only for a project they lead. (The database
+ * checks the same: actor_may_edit_content().)
+ */
+export function canEditProjectWork(
+  person: { id: string; roles: readonly Role[] },
+  project: { leadId: string | null } | null,
+): boolean {
+  if (canManageContent(person.roles)) return true;
+  return person.roles.includes("project_lead") && project !== null && project.leadId === person.id;
 }
 
 /** Roles in a fixed, readable order, without repeats. */

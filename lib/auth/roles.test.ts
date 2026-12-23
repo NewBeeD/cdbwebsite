@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   canAccess,
   canApproveEntry,
+  canEditProjectWork,
+  canManageContent,
   describeRoles,
   requiresTwoFactor,
   sectionsFor,
@@ -43,7 +45,21 @@ describe("sections by role", () => {
       "messages",
       "settings",
       "users",
+      "audit",
     ]);
+  });
+
+  it("keeps the audit log for the admin only", () => {
+    for (const role of [
+      "treasurer",
+      "editor",
+      "project_lead",
+      "reviewer",
+      "board_member",
+    ] as Role[]) {
+      expect(canAccess([role], "audit")).toBe(false);
+    }
+    expect(canAccess(["admin"], "audit")).toBe(true);
   });
 
   it("combines several roles", () => {
@@ -58,6 +74,31 @@ describe("sections by role", () => {
 
   it("shows only the dashboard to someone with no role", () => {
     expect(sectionsFor([])).toEqual(["dashboard"]);
+  });
+});
+
+describe("content permissions", () => {
+  const lead = { id: "lead-1", roles: ["project_lead"] as Role[] };
+
+  it("lets admins and editors change everything", () => {
+    expect(canManageContent(["admin"])).toBe(true);
+    expect(canManageContent(["editor"])).toBe(true);
+    expect(canManageContent(["project_lead"])).toBe(false);
+    expect(canManageContent(["treasurer"])).toBe(false);
+    expect(canEditProjectWork({ id: "e", roles: ["editor"] }, { leadId: "someone" })).toBe(true);
+    expect(canEditProjectWork({ id: "e", roles: ["editor"] }, null)).toBe(true);
+  });
+
+  it("lets a project lead change only the projects they lead", () => {
+    expect(canEditProjectWork(lead, { leadId: "lead-1" })).toBe(true);
+    expect(canEditProjectWork(lead, { leadId: "lead-2" })).toBe(false);
+    expect(canEditProjectWork(lead, { leadId: null })).toBe(false);
+    // A post that isn't about a project belongs to the editors.
+    expect(canEditProjectWork(lead, null)).toBe(false);
+  });
+
+  it("gives other roles no project work", () => {
+    expect(canEditProjectWork({ id: "t", roles: ["treasurer"] }, { leadId: "t" })).toBe(false);
   });
 });
 

@@ -1,12 +1,13 @@
+import { connection } from "next/server";
+import { Suspense } from "react";
 import { Kweyol } from "@/components/site";
 import { ButtonLink, buttonClasses } from "@/components/ui";
 import { ExternalIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { KWEYOL } from "@/lib/kweyol";
-import { whatsAppChannelUrl } from "@/lib/site";
+import { getWhatsAppChannelUrl } from "@/lib/site-settings";
 
 /** Get involved, Donate, Join WhatsApp updates: the three ways in. */
 export function GetInvolved() {
-  const channel = whatsAppChannelUrl();
   return (
     <section aria-labelledby="involved-title">
       <h2 id="involved-title" className="text-2xl font-bold">
@@ -24,15 +25,25 @@ export function GetInvolved() {
         <ButtonLink href="/donate" variant="secondary">
           Donate
         </ButtonLink>
-        {channel ? (
-          <a href={channel} rel="noopener noreferrer" className={buttonClasses("secondary")}>
-            <WhatsAppIcon />
-            Join WhatsApp updates
-            <ExternalIcon size={14} />
-            <span className="sr-only"> (opens WhatsApp)</span>
-          </a>
-        ) : null}
+        {/* The link is set in the admin (site settings), so it streams in after the page. */}
+        <Suspense fallback={null}>
+          <JoinWhatsApp />
+        </Suspense>
       </div>
     </section>
+  );
+}
+
+async function JoinWhatsApp() {
+  await connection();
+  const channel = await getWhatsAppChannelUrl();
+  if (!channel) return null;
+  return (
+    <a href={channel} rel="noopener noreferrer" className={buttonClasses("secondary")}>
+      <WhatsAppIcon />
+      Join WhatsApp updates
+      <ExternalIcon size={14} />
+      <span className="sr-only"> (opens WhatsApp)</span>
+    </a>
   );
 }

@@ -74,6 +74,24 @@ export const E2E_USERS = {
     staff: true,
     twoFactor: true,
   },
+  /** The admin (two-factor, like every admin). */
+  admin: {
+    id: "e2e00000-0000-4000-8000-000000000006",
+    email: "admin@e2e.test",
+    displayName: "SAMPLE Admin",
+    roles: ["admin"],
+    staff: true,
+    twoFactor: true,
+  },
+  /** A project lead: their own projects' milestones, photos and posts only. */
+  lead: {
+    id: "e2e00000-0000-4000-8000-000000000007",
+    email: "lead@e2e.test",
+    displayName: "SAMPLE Project lead",
+    roles: ["project_lead"],
+    staff: true,
+    twoFactor: false,
+  },
 } as const;
 
 export type E2EUser = (typeof E2E_USERS)[keyof typeof E2E_USERS];

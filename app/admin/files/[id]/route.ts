@@ -1,16 +1,19 @@
 import { connection, type NextRequest } from "next/server";
+import { canAccess, canEditProjectWork } from "@/lib/auth/roles";
 import { requireStaff } from "@/lib/auth/staff";
 import { getDb } from "@/lib/db";
 import { downloadFile } from "@/lib/files.server";
 
-// Staff-only view of a private money file: an original receipt, its redacted copy, or a
-// bank statement. Streamed through the server (never a link into Storage), not cached, and
-// only for the money roles (the person checking a bank check needs to see the statement).
+// Staff-only view of a private file. Money files (an original receipt, its redacted copy, a
+// bank statement) only for the money roles (the person checking a bank check needs to see
+// the statement). Photos and documents for content staff: editors see all of them, a
+// project lead only their own projects'. Streamed through the server (never a link into
+// Storage) and not cached.
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export async function GET(_req: NextRequest, ctx: RouteContext<"/admin/files/[id]">) {
   await connection();
-  await requireStaff("money");
+  const staff = await requireStaff();
   const { id } = await ctx.params;
   const text = (body: string, status: number) =>
     new Response(body, {
@@ -21,11 +24,21 @@ export async function GET(_req: NextRequest, ctx: RouteContext<"/admin/files/[id
 
   const doc = await getDb().document.findUnique({
     where: { id },
-    select: { kind: true, storagePath: true, mimeType: true },
+    select: {
+      kind: true,
+      storagePath: true,
+      mimeType: true,
+      project: { select: { leadId: true } },
+      update: { select: { project: { select: { leadId: true } } } },
+    },
   });
-  if (!doc || (doc.kind !== "receipt" && doc.kind !== "bank_statement")) {
-    return text("No such file.", 404);
-  }
+  if (!doc) return text("No such file.", 404);
+  const moneyFile = doc.kind === "receipt" || doc.kind === "bank_statement";
+  const allowed = moneyFile
+    ? canAccess(staff.roles, "money")
+    : canEditProjectWork(staff, doc.project ?? doc.update?.project ?? null);
+  // Same answer as a missing file: don't confirm that it exists.
+  if (!allowed) return text("No such file.", 404);
 
   try {
     const data = await downloadFile(doc.storagePath);

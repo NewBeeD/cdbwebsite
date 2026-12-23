@@ -88,7 +88,7 @@ components/plan/         plan tiles, linked projects, change history, PDF downlo
 components/events/       EventList (upcoming with .ics + WhatsApp share, past with recaps)
 components/contact/      ContactForm (client; Server Action in app/(site)/contact/actions.ts)
 components/donate/       Donate steps (choose campaign/project, bank/cash/abroad/online), OnlineGiftForm
-components/content/      Todo / Confirm / MediaPlaceholder marks for MDX, SampleNotice
+components/content/      Todo / Confirm / MediaPlaceholder marks for MDX, SampleNotice, RichText (news post text), UpdatePhotos
 content/                 written pages as MDX + YAML frontmatter: about.mdx, plan-overview.mdx, manifesto/<slug>.mdx (+ index.ts registry). Words come from "Draft Manifesto Colihaut Constituency.pdf" (`draft: true`)
 mdx-components.tsx       how MDX elements look (required by @next/mdx)
 public/docs/             manifesto.pdf, brochure.pdf (placeholders; scripts/make-placeholder-pdf.mjs)
@@ -109,19 +109,21 @@ lib/                     server and shared logic; *.test.ts unit tests sit besid
   ics.ts                 "Add to calendar" .ics files
   places.ts              village labels, placeLabel(), DB status -> design status
   public-data.ts         PUBLIC_DATA_TAG, the cache tag for public page data
-  site-settings.ts       cached site_settings read (emergency mode)
+  site-settings.ts       cached site_settings read (emergency mode, WhatsApp link); getWhatsAppChannelUrl() (admin setting, else env)
   kweyol.ts              every Kwéyòl phrase in one place (TODO-CONFIRM by a speaker)
   content.ts, manifesto.ts  MDX frontmatter checks; PLAN_SLUGS (the eight plans of the Draft Manifesto, 25 Nov 2026; = projects.plan_slug)
   village-promises.ts    promises by village, exactly as the plan lists them
   every-dollar.ts        Every Dollar rules: ?books=/?project= views, PUBLIC_LEDGER_SQL (approved only; tested on PGlite), sums, admin share, CSV
   every-dollar.server.ts cached ledger + reconciliation reads
-<<<<<<< HEAD
   money-entry.ts         admin money rules (pure): parseEntry (form + CSV rows), parseCorrection, exact cents and rates, labels
   money-import.ts        spreadsheet import: CSV parser, column map, previewImport (rows become PENDING entries)
   money-admin.server.ts  admin money reads/writes: entries, corrections, receipts + redaction, approvals, bank checks; refusalMessage()
   redaction.ts, upload-images.ts  redaction boxes (pure); sharp: cleanImage (strips EXIF/GPS, re-encodes), burnBoxes, cleanStatement
-=======
->>>>>>> 1de65e2762b33b95afa4bc54b3478da1e45d2f90
+  upload-pdf.ts          cleanPdf(): checks a PDF and saves it again without its hidden details (pdf-lib)
+  content-admin.ts       content admin rules (pure): parseProject/Milestone/Advocacy/Photo (consent check)/Update/Event/FileUpload/Settings, audit filters + field diff
+  content-admin.server.ts content admin reads/writes (withActor): projects, milestones, advocacy, photos + consents, posts, events, files, settings, audit page
+  rich-text.ts           news post text: paragraphs, ## headings, - lists, **bold**, [links](https://…); data only, never HTML
+  public-photos.ts       publicPhotoWhere(): public, and no people or a photo consent in force today
   plan.server.ts         a plan's linked projects (cached)
   projects.ts            tracker rules: URL filters (?village=&plan=&status=), status order, project money, volunteer totals
   projects.server.ts     tracker list and one project's page (cached; public data only, consent checked on read)
@@ -153,7 +155,7 @@ PRODUCT.md               product/design context for the Impeccable skill
 - Dev server: `npm run dev` (http://localhost:3000)
 - Lint / format / typecheck: `npm run lint`, `npm run format`, `npm run typecheck`
 - Unit tests (Vitest): `npm test`
-- E2E tests (Playwright): `npm run test:e2e` builds with a fake Supabase Auth baked in (`scripts/build-e2e.ts`), then starts an in-memory Postgres (PGlite, all migrations), the fake Auth and the standalone server on port 3100 (`e2e/support/`). It never touches the real project. The e2e server uses one DB connection (`DATABASE_POOL_MAX=1`: PGlite's socket multiplexer can mix up concurrent queries), so code inside `withActor` must use its `tx`, never `getDb()`. Run `npm run build` again afterwards before `npm start`. First time: `npx playwright install chromium`.
+- E2E tests (Playwright): `npm run test:e2e` builds with a fake Supabase Auth baked in (`scripts/build-e2e.ts`), then starts an in-memory Postgres (PGlite, all migrations), the fake Auth and the standalone server on port 3100 (`e2e/support/`). It never touches the real project. The e2e server uses one DB connection (`DATABASE_POOL_MAX=1`: PGlite's socket multiplexer can mix up concurrent queries), so code inside `withActor` must use its `tx`, never `getDb()`. Run `npm run build` again afterwards before `npm start`. First time: `npx playwright install chromium`. Specs that add public data other specs count (`e2e/content-admin.spec.ts`) run in the `*-writes` projects, after the rest and one at a time (`playwright.config.ts` WRITES).
 - Production build: `npm run build` (also copies `public/` and `.next/static/` into `.next/standalone/`), then `npm start` runs `node .next/standalone/server.js`, the same as Render.
 - Database migrations: `npm run db:migrate` (dev), `npm run db:deploy` (production)
 - Seed SAMPLE data: `npm run db:seed`
@@ -167,6 +169,7 @@ PRODUCT.md               product/design context for the Impeccable skill
 - The emergency banner, "Last updated" dates and public page data are cached for about a minute. Admin changes must call `revalidateTag("site-settings")` / `revalidateTag("last-updated")` / `revalidateTag("public-data")` (`PUBLIC_DATA_TAG`).
 - Database `DATE` columns arrive as UTC midnight, which is the evening before in Dominica. Pass `dbDay(date)` (a "YYYY-MM-DD" string) to the date formatters and components, never the raw Date.
 - Home money summary: campaign + restricted only, approved only, labelled as such; the Fund is never added in. Fees count as spending; in-kind gifts are shown beside the totals, never in them.
+- News post bodies are lib/rich-text.ts text, shown with `<RichText>` (no raw HTML ever). Their public photos come through `publicPhotoWhere()`. The WhatsApp buttons (home, footer) stream in `getWhatsAppChannelUrl()`.
 - Every Dollar reads money only through `PUBLIC_LEDGER_SQL` in `lib/every-dollar.ts` (approved entries, consented donor names, businesses named, workers counted, roles not staff names, redacted receipts only). Extend that query, and its PGlite test, rather than reading transactions another way. The CSV (`/every-dollar/data.csv`) uses the same read. Chart colours are the `money-in` / `money-out` tokens (validated as a colour-blind-safe pair per brand).
 - Written pages are MDX in `content/`, imported by their page (never routed). Frontmatter is checked by `lib/content.ts` / `lib/manifesto.ts` (bad YAML fails build and tests; quote values containing ": "). A plan's `last_updated` must equal its newest `changes` entry, so every change is recorded. Use `<Todo>` for missing detail and `<Confirm>` around unchecked facts.
 - `notFound()` on a public page renders `app/(site)/not-found.tsx` inside the frame. With Cache Components a request-time `notFound()` may return HTTP 200 + noindex (documented Next behaviour).
@@ -184,6 +187,7 @@ PRODUCT.md               product/design context for the Impeccable skill
 - `contact_messages` (`*_contact_messages` migration): private, closed to the browser. Needs a phone or an email; kept as sent (only `notified_at` may be set, once); deletable for a "forget me" request. Stores a rate-limit hash, never the IP. Admin reads them at `/admin/messages` (admin only).
 - Streamed (Suspense) content needs JavaScript to appear. Anything that must work without JS (the contact form) goes in the page's static shell, not behind request data.
 - Project page details (`*_project_details` migration): `project_partners` (organisations, always named), `volunteer_sessions` (counts and hours only, never names), `volunteer_thanks` (a name only through an active `name` consent; server-only), `project_problems` (resolved needs a resolution).
+- Content rules (`*_content_admin` migration): projects, advocacy actions and events need an admin/editor actor; milestones, updates and non-money documents need admin/editor or the project's lead (a post's photos follow the post's project); site settings need an admin. No actor at all (seed, migrations) is allowed. A milestone's proof is a photo of the same project. `site_settings.whatsapp_url` must be https. `documents.update_id` = a news post's photos (photos only).
 - Donor names: use SQL `donor_display_name(id)`, which returns the name only while a `name` consent is active, else "Anonymous donor".
 - Audit: AFTER triggers on every table write `audit_log` (append-only). Actor comes from `app.user_id`, so do admin writes through `withActor(userId, tx => ...)` in `lib/db.ts`. A new table needs the audit trigger (a test fails otherwise).
 - RLS is on for every table. Browser roles (`anon`, `authenticated`) can only read projects, milestones, advocacy actions, site settings, published updates and approved events (minus private columns). Everything else is server-only. New tables start closed.
@@ -198,6 +202,7 @@ PRODUCT.md               product/design context for the Impeccable skill
 - `proxy.ts` (only on `/admin/*`) refreshes the Supabase session cookies and bounces signed-out visitors. It is a fast first check, not the authorisation.
 - Switching a login off sets `users.active = false` and bans it in Supabase Auth. Admins can't remove their own admin role or switch themselves off.
 - Admin routes: `app/admin/(auth)/` (sign-in, forgot/set password, two-factor; no staff check) and `app/admin/(staff)/` (dashboard and sections, behind `requireStaff`).
+- Content admin (Prompt 4.2): `projects/` (list, `new`, `[slug]`: milestones with tick-done + proof photo, advocacy actions, photos, posts, details), `content/` (`updates/`, `events/`, `documents/`), `settings/` (emergency mode + message, WhatsApp link), `audit/` (admin only, read only; filters live in the URL). Admin and editors change everything (`canManageContent`); a project lead only their own projects' milestones, photos and posts (`canEditProjectWork`); the database checks the same (`actor_may_edit_content()`). A photo with people goes public only with a recorded `photo` consent plus the "I have permission…" tick (`parsePhoto`; DB check too). Shared form pieces: `app/admin/(staff)/_components/` (form-bits: PhotoFields, ConsentFields, DeleteForm; photo-admin; action-helpers). An action that removes or swaps its own button redirects back with `?notice=` (`backWithNotice`, `<Notice>`) so its confirmation isn't lost. `/admin/files/<id>` serves money files to money roles and other files to whoever may edit their project.
 - Money admin (`app/admin/(staff)/money/`): overview and approvals queue, `new` (entry form), `entries/[number]` (details, receipts, approve, "Correct this entry"), `entries/[number]/correct`, `receipts/[id]/redact` (draw boxes; the server burns them in), `reconcile`, `import` (+ `template.csv`). No edit or delete anywhere. Adding money, receipts and bank checks needs admin/treasurer (`canEnterMoney`); approving uses `canApproveEntry`. After a public money change call `updateTag(PUBLIC_DATA_TAG)` and `updateTag(LAST_UPDATED_TAG)`. Server Action bodies are capped at 12 MB (`next.config.ts`).
 
 ## Design context
