@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 import { SectionLoading } from "@/components/home/Section";
 import { EveryDollarLedger } from "@/components/money/EveryDollar";
 import { MonthlyReports } from "@/components/money/MonthlyReports";
 import { Kweyol, PageFoot, PageHeader } from "@/components/site";
 import { Link } from "@/components/ui";
-import { InfoIcon } from "@/components/ui/icons";
+import { ChevronRightIcon, InfoIcon } from "@/components/ui/icons";
 import { KWEYOL } from "@/lib/kweyol";
 import { pageMetadata } from "@/lib/metadata";
 import { SITE } from "@/lib/site";
@@ -35,7 +35,7 @@ export default function EveryDollarPage({ searchParams }: PageProps<"/every-doll
         lead="Every dollar raised and every dollar spent, with the receipts. Nothing is hidden, and nothing is ever deleted."
       />
 
-      <div className="mb-10 grid gap-4 lg:grid-cols-2">
+      <div className="mb-8 grid gap-3 lg:grid-cols-2 lg:gap-4">
         <HowToRead />
         <Promises />
       </div>
@@ -66,16 +66,46 @@ export default function EveryDollarPage({ searchParams }: PageProps<"/every-doll
   );
 }
 
+/**
+ * A folded explainer: closed at first, so on a phone the totals are on the first screens,
+ * and one tap (no script) opens the words.
+ */
+function Explainer({
+  id,
+  title,
+  icon,
+  className,
+  children,
+}: {
+  id: string;
+  title: string;
+  icon?: ReactNode;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <details className={`group self-start rounded-md border-2 ${className ?? ""}`}>
+      <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-3 px-4 py-2">
+        <h2 id={id} className="flex items-center gap-2 text-lg font-bold">
+          {icon}
+          {title}
+        </h2>
+        <ChevronRightIcon className="shrink-0 text-action transition-transform duration-[var(--dur-base)] ease-out group-open:rotate-90" />
+      </summary>
+      <div className="px-4 pb-4">{children}</div>
+    </details>
+  );
+}
+
 function HowToRead() {
   return (
-    <section
-      aria-labelledby="how-to-read-title"
-      className="rounded-md border-2 border-l-8 border-hull bg-ground-2 px-4 py-4"
+    <Explainer
+      id="how-to-read-title"
+      title="How to read this page"
+      icon={<InfoIcon size={22} className="shrink-0" />}
+      className="border-hull bg-ground-2"
     >
-      <h2 id="how-to-read-title" className="flex items-center gap-2 text-xl font-bold">
-        <InfoIcon size={22} className="shrink-0" /> How to read this page
-      </h2>
-      <ul className="mt-3 max-w-[60ch] list-disc space-y-2 pl-5">
+      <ul className="mt-1 max-w-[60ch] list-disc space-y-2 pl-5">
         <li>
           <strong>Raised</strong> is money that came in. <strong>Spent</strong> is money that went
           out, bank fees included. <strong>Balance</strong> is raised minus spent: what should be in
@@ -99,20 +129,14 @@ function HowToRead() {
           currency also show the amount sent and the rate used.
         </li>
       </ul>
-    </section>
+    </Explainer>
   );
 }
 
 function Promises() {
   return (
-    <section
-      aria-labelledby="promises-title"
-      className="rounded-md border-2 border-ink bg-ground px-4 py-4"
-    >
-      <h2 id="promises-title" className="text-xl font-bold">
-        Our rules for money
-      </h2>
-      <ul className="mt-3 max-w-[60ch] list-disc space-y-2 pl-5">
+    <Explainer id="promises-title" title="Our rules for money" className="border-ink bg-ground">
+      <ul className="mt-1 max-w-[60ch] list-disc space-y-2 pl-5">
         <li>
           We never delete or change a past entry. Mistakes are fixed with a new correction entry.
         </li>
@@ -134,6 +158,6 @@ function Promises() {
           personal phone numbers and home addresses.
         </li>
       </ul>
-    </section>
+    </Explainer>
   );
 }

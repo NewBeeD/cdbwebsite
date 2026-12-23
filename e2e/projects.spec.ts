@@ -37,7 +37,10 @@ test("/projects lists every project with its status, bar or action count, and mo
 
 test("filters live in the URL, so a filtered list can be shared", async ({ page }) => {
   await page.goto("/projects");
+  // Folded until a filter is chosen, so the projects come first on a phone.
   const village = page.getByRole("group", { name: "Village" });
+  await expect(village).toBeHidden();
+  await page.getByText("Filter projects").click();
   await village.getByRole("link", { name: /^Bioche/ }).click();
   await expect(page).toHaveURL(/\/projects\?village=bioche$/);
   await expect(village.getByRole("link", { name: /^Bioche/ })).toHaveAttribute(

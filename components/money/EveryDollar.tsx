@@ -5,6 +5,7 @@ import {
   buttonClasses,
   EmptyState,
   Link,
+  LINK_CLASSES,
   MoneyAmount,
   SampleTag,
   ShareOnWhatsApp,
@@ -14,6 +15,7 @@ import {
   type TableColumn,
 } from "@/components/ui";
 import { CompletedIcon, DownloadIcon, ExternalIcon, WarningIcon } from "@/components/ui/icons";
+import { cx } from "@/lib/cx";
 import { formatDate } from "@/lib/dates";
 import {
   adminShare,
@@ -358,7 +360,10 @@ function EntryCell({ e, correctedBy }: { e: PublicEntry; correctedBy: Map<number
         #{e.number} {e.isSample ? <SampleTag /> : null}
       </span>
       {e.correctsNumber !== null ? (
-        <a href={`#entry-${e.correctsNumber}`} className="text-sm">
+        <a
+          href={`#entry-${e.correctsNumber}`}
+          className={cx(LINK_CLASSES, "inline-flex min-h-11 items-center self-start text-sm")}
+        >
           Corrects entry #{e.correctsNumber}
         </a>
       ) : null}
@@ -370,7 +375,9 @@ function EntryCell({ e, correctedBy }: { e: PublicEntry; correctedBy: Map<number
             {fixes.map((n, i) => (
               <span key={n}>
                 {i > 0 ? ", " : null}
-                <a href={`#entry-${n}`}>entry #{n}</a>
+                <a href={`#entry-${n}`} className={LINK_CLASSES}>
+                  entry #{n}
+                </a>
               </span>
             ))}
           </span>
@@ -419,7 +426,13 @@ function ProjectCell({ e }: { e: PublicEntry }) {
 
 function Ask({ e }: { e: PublicEntry }) {
   return (
-    <a href={`/contact?ref=${e.number}`} className="text-sm whitespace-nowrap">
+    <a
+      href={`/contact?ref=${e.number}`}
+      className={cx(
+        LINK_CLASSES,
+        "inline-flex min-h-11 items-center self-start text-sm whitespace-nowrap",
+      )}
+    >
       Ask about #{e.number}
     </a>
   );
@@ -439,6 +452,7 @@ function inColumns(correctedBy: Map<number, number[]>): TableColumn<PublicEntry>
     {
       key: "type",
       header: "Type",
+      wide: true,
       render: (e) => (
         <span className="flex flex-col">
           <span>{METHOD_LABELS[e.method]}</span>
@@ -449,6 +463,7 @@ function inColumns(correctedBy: Map<number, number[]>): TableColumn<PublicEntry>
     {
       key: "checked",
       header: "Checked",
+      wide: true,
       render: (e) => (
         <span className="flex flex-col gap-1">
           <Approvals e={e} />
@@ -471,6 +486,7 @@ function outColumns(correctedBy: Map<number, number[]>): TableColumn<PublicEntry
     {
       key: "what",
       header: "What for",
+      wide: true,
       render: (e) => (
         <span className="flex flex-col">
           <span className="break-words">{e.description}</span>
@@ -491,7 +507,10 @@ function outColumns(correctedBy: Map<number, number[]>): TableColumn<PublicEntry
             href={`/files/${e.receiptId}`}
             target="_blank"
             rel="noopener"
-            className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap"
+            className={cx(
+              LINK_CLASSES,
+              "inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap",
+            )}
           >
             See receipt
             <ExternalIcon size={16} />
@@ -504,6 +523,7 @@ function outColumns(correctedBy: Map<number, number[]>): TableColumn<PublicEntry
     {
       key: "checked",
       header: "Checked",
+      wide: true,
       render: (e) => (
         <span className="flex flex-col gap-1">
           <Approvals e={e} />

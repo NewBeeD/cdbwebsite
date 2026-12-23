@@ -208,6 +208,11 @@
     text-decoration-thickness: 1.5px;
   }
 
+  /* A fieldset defaults to min-width: min-content, so a file input pushed forms past 320px. */
+  fieldset {
+    min-width: 0;
+  }
+
   details > summary {
     list-style: none;
   }
@@ -290,6 +295,12 @@
     }
     .stack-table td[data-label=""]::before {
       content: none;
+    }
+    /* Sentences (who checked it, what it was for) read left-aligned under their label. */
+    .stack-table td[data-wide] {
+      flex-direction: column;
+      gap: 0.25rem;
+      text-align: left;
     }
   }
 

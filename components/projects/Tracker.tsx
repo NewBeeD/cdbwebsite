@@ -58,7 +58,7 @@ export async function Tracker({
 
   return (
     <>
-      <Filters projects={projects} filters={filters} />
+      <Filters projects={projects} filters={filters} open={filtered} />
 
       <div className="mt-6 mb-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <p role="status" className="text-lg">
@@ -143,7 +143,19 @@ function describeFilters(f: ProjectFilters): string {
   return parts.join(", ");
 }
 
-function Filters({ projects, filters }: { projects: TrackerProject[]; filters: ProjectFilters }) {
+/**
+ * Folded until a filter is chosen, so on a phone the projects come first; once one is
+ * chosen it stays open, to change or clear it.
+ */
+function Filters({
+  projects,
+  filters,
+  open,
+}: {
+  projects: TrackerProject[];
+  filters: ProjectFilters;
+  open: boolean;
+}) {
   const chips = <K extends FilterKey>(
     key: K,
     options: readonly NonNullable<ProjectFilters[K]>[],
@@ -169,13 +181,13 @@ function Filters({ projects, filters }: { projects: TrackerProject[]; filters: P
   };
 
   return (
-    <details className="group rounded-md border-2 border-rule-soft bg-ground-2" open>
-      <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-2 px-4 py-2 font-semibold">
+    <details className="group rounded-md border-2 border-rule-soft bg-ground-2" open={open}>
+      <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-2 px-4 py-2 font-semibold">
         <span>
-          Filter projects{" "}
+          <span className="text-action">Filter projects</span>{" "}
           <span className="font-normal text-ink-muted">by village, plan or status</span>
         </span>
-        <ChevronRightIcon className="shrink-0 transition-transform duration-[var(--dur-base)] ease-out group-open:rotate-90" />
+        <ChevronRightIcon className="shrink-0 text-action transition-transform duration-[var(--dur-base)] ease-out group-open:rotate-90" />
       </summary>
       <div className="space-y-5 px-4 pt-1 pb-4">
         <FilterChips

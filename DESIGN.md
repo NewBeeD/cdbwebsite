@@ -285,7 +285,9 @@ Mobile first and readable at 320px wide. Spacing keeps Tailwind's 4px module (4,
 
 Page content sits in a centred column up to 72rem with 16px side padding; reading text holds to 65ch. Breakpoints are Tailwind's defaults (640, 768, 1024px), used only to add grid columns. Tables respond to their container, not the viewport: below 36rem wide they stack each row into a ruled card with the column name beside each value.
 
-On a phone, content pages end in a sticky foot that stays within its parent: the "Last updated" stamp and the WhatsApp action, always in reach of a thumb.
+On a phone, content pages end in a sticky foot that stays within its parent: the "Last updated" stamp and the WhatsApp action, always in reach of a thumb. It stays one row even at 320px: the stamp wraps its own words, and under 400px the button reads "Share" beside the WhatsApp mark (still spoken as "Share on WhatsApp").
+
+Explainers that a reader needs once ("How to read this page", "Our rules for money", the project filters) are native disclosures, closed at first, so the page's own figures come first on a phone. Filters open themselves once one is chosen.
 
 ## Elevation & Depth
 
@@ -315,7 +317,7 @@ Solid painted planks you can press. 2px border, 4px corners, semibold system san
 - **ButtonLink** shares the look for navigation; **ShareOnWhatsApp** is a primary button that is a plain `wa.me` link with the page title, no script.
 
 ### Links
-Underlined action text, always: 1.5px underline at 0.2em offset, thickening to 3px on hover. External links add a small arrow icon and a spoken hint.
+Underlined action text, always: 1.5px underline at 0.2em offset, thickening to 3px on hover. External links add a small arrow icon and a spoken hint. A plain `<a>` (a jump to `#entry-12`, a file opening in a new tab) takes `LINK_CLASSES`: the CSS reset otherwise leaves it looking like ordinary text. A link standing on its own line (not inside a sentence) is at least 44px tall (`inline-flex min-h-11 items-center`).
 
 ### Cards
 A ruled panel: 2px soft-rule border, 4px corners, 16px padding, ground or sun-bleached fill, no shadow. May carry a registration code above its content. Never nest one card in another.
@@ -342,7 +344,7 @@ EC$ amounts in tabular figures. Totals are painted (35px, data colour); amounts 
 Every Dollar draws charts as plain HTML bars on the server (no script): thin bars with a 4px rounded end, each value printed at its tip, a key for two series, and a "See these numbers as a table" view. Money in is `money-in` (campaign blue, Fund violet), money out is `money-out` (copper), a pair checked for colour blindness on each brand ground.
 
 ### Tables
-A ledger: 2px ink rule under the head, bold 15px headers, numbers right-aligned in tabular figures. Below 36rem of container width each row stacks into a ruled card.
+A ledger: 2px ink rule under the head, bold 15px headers, numbers right-aligned in tabular figures. Below 36rem of container width each row stacks into a ruled card. A column holding a sentence (who checked it, what it was for) is marked `wide`: stacked, it sits left-aligned under its label instead of squeezed to the right.
 
 ### Notices (banners)
 2px border, 4px corners, 12px by 16px padding, a 22px icon, bold title spoken with its kind ("Warning:", "Problem:") so it never depends on colour or icon. Info and success use sun-bleached with a hull rule (per brand); warning and error use the shared tints. Error is announced as an alert. Emergency is full-bleed black with white text, a painted title, and 8px black and white hazard bands above and below; used only when emergency mode is on.

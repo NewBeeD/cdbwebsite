@@ -25,7 +25,7 @@ export function PageHeader({
       <h1 className="mt-1 text-4xl leading-[1.05] font-bold text-balance break-words hyphens-auto">
         {title}
       </h1>
-      {lead ? <p className="mt-3 max-w-[55ch] text-xl text-pretty">{lead}</p> : null}
+      {lead ? <p className="mt-3 max-w-[55ch] text-lg text-pretty sm:text-xl">{lead}</p> : null}
       {children}
     </header>
   );

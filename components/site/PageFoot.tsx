@@ -75,7 +75,13 @@ function FootFrame({
   return (
     <StickyFoot className="mt-10 lg:static lg:mx-0 lg:border-t-2 lg:px-0 lg:shadow-none">
       {children}
-      <ShareOnWhatsApp url={absoluteUrl(path)} text={shareText} size="sm" />
+      <ShareOnWhatsApp
+        url={absoluteUrl(path)}
+        text={shareText}
+        size="sm"
+        compact
+        className="shrink-0"
+      />
     </StickyFoot>
   );
 }

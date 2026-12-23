@@ -1,6 +1,6 @@
 export { Button, ButtonLink, buttonClasses } from "./Button";
 export type { ButtonSize, ButtonVariant } from "./Button";
-export { Link } from "./Link";
+export { Link, LINK_CLASSES } from "./Link";
 export { Card } from "./Card";
 export { StatusBadge, Tag, SampleTag } from "./Badge";
 export { ProgressBar, ActionTally } from "./ProgressBar";

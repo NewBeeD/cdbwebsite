@@ -49,8 +49,11 @@ const columns: readonly TableColumn<EntrySummary>[] = [
     key: "number",
     header: "Entry",
     render: (e) => (
-      <NextLink href={`/admin/money/entries/${e.number}`} className="font-semibold">
-        #{e.number}
+      <NextLink
+        href={`/admin/money/entries/${e.number}`}
+        className="inline-flex min-h-11 min-w-11 items-center font-semibold"
+      >
+        <span className="sr-only">Open entry </span>#{e.number}
       </NextLink>
     ),
   },
@@ -59,6 +62,7 @@ const columns: readonly TableColumn<EntrySummary>[] = [
   {
     key: "what",
     header: "What",
+    wide: true,
     render: (e) => (
       <>
         {e.direction === "in" ? "In: " : "Out: "}

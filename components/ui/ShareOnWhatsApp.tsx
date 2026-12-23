@@ -9,6 +9,11 @@ type ShareOnWhatsAppProps = {
   text: string;
   variant?: ButtonVariant;
   size?: ButtonSize;
+  /**
+   * On narrow phones (under 400px) the label shows "Share" beside the WhatsApp mark, so
+   * it fits on one row with the date stamp. Screen readers still hear "Share on WhatsApp".
+   */
+  compact?: boolean;
   className?: string;
 };
 
@@ -22,6 +27,7 @@ export function ShareOnWhatsApp({
   text,
   variant = "primary",
   size = "md",
+  compact = false,
   className,
 }: ShareOnWhatsAppProps) {
   return (
@@ -31,7 +37,9 @@ export function ShareOnWhatsApp({
       className={cx(buttonClasses(variant, size), className)}
     >
       <WhatsAppIcon size={22} />
-      Share on WhatsApp
+      <span>
+        Share<span className={compact ? "max-[399px]:sr-only" : undefined}> on WhatsApp</span>
+      </span>
     </a>
   );
 }

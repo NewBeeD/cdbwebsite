@@ -6,6 +6,11 @@ export type TableColumn<Row> = {
   header: string;
   /** Numbers and money align right and use tabular figures. */
   numeric?: boolean;
+  /**
+   * Holds a sentence rather than a short value. When rows stack on a phone, it sits
+   * left-aligned under its label instead of squeezed to the right of it.
+   */
+  wide?: boolean;
   render: (row: Row) => ReactNode;
 };
 
@@ -73,6 +78,7 @@ export function Table<Row>({
                 <td
                   key={c.key}
                   data-label={c.header}
+                  data-wide={c.wide ? "" : undefined}
                   className={cx("px-3 py-2.5 align-top", c.numeric && "text-right tabular-nums")}
                 >
                   {c.render(row)}

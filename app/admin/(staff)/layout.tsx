@@ -31,7 +31,8 @@ async function StaffFrame({ children }: { children: ReactNode }) {
           <span data-testid="staff-roles">{describeRoles(staff.roles)}</span>
         </p>
         <form action={signOut}>
-          <Button type="submit" variant="quiet" size="sm">
+          {/* Pulled left by its padding and border, so on a phone it lines up with the name above. */}
+          <Button type="submit" variant="quiet" size="sm" className="-ml-[18px]">
             Sign out
           </Button>
         </form>
