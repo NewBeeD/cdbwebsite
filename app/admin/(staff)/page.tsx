@@ -11,8 +11,9 @@ import {
 } from "@/components/ui";
 import { formatShortDate } from "@/lib/dates";
 import { getPendingWork, type PendingEntry } from "@/lib/admin/pending";
-import { describeRoles, isSection, SECTIONS, sectionsFor } from "@/lib/auth/roles";
+import { canAccess, describeRoles, isSection, SECTIONS, sectionsFor } from "@/lib/auth/roles";
 import { requireStaff } from "@/lib/auth/staff";
+import { countWaitingChecks } from "@/lib/emergency.server";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
@@ -43,7 +44,11 @@ const entryColumns: readonly TableColumn<PendingEntry>[] = [
 
 export default async function DashboardPage({ searchParams }: PageProps<"/admin">) {
   const staff = await requireStaff("dashboard");
-  const [work, params] = await Promise.all([getPendingWork(staff), searchParams]);
+  const [work, params, checks] = await Promise.all([
+    getPendingWork(staff),
+    searchParams,
+    canAccess(staff.roles, "checks") ? countWaitingChecks() : Promise.resolve(0),
+  ]);
 
   const denied = Array.isArray(params.denied) ? params.denied[0] : params.denied;
   const deniedSection = isSection(denied) ? SECTIONS[denied] : null;
@@ -51,7 +56,11 @@ export default async function DashboardPage({ searchParams }: PageProps<"/admin"
   const firstName = staff.displayName.split(" ")[0];
 
   const nothingWaiting =
-    work.entriesTotal === 0 && !work.receipts && !work.events && work.ownWaiting === 0;
+    work.entriesTotal === 0 &&
+    !work.receipts &&
+    !work.events &&
+    work.ownWaiting === 0 &&
+    checks === 0;
 
   return (
     <main className="flex flex-col gap-8">
@@ -80,6 +89,17 @@ export default async function DashboardPage({ searchParams }: PageProps<"/admin"
           <EmptyState title="Nothing is waiting for you.">
             New money entries, receipts and submitted events that need your sign-off will show here.
           </EmptyState>
+        ) : null}
+
+        {checks > 0 ? (
+          <p className="font-semibold">
+            <NextLink href="/admin/checks">
+              {checks === 1
+                ? "1 “Check on someone” request"
+                : `${checks} “Check on someone” requests`}
+            </NextLink>{" "}
+            waiting for a volunteer.
+          </p>
         ) : null}
 
         {work.entriesTotal > 0 ? (

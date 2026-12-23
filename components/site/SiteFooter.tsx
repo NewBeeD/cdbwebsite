@@ -2,7 +2,7 @@ import { connection } from "next/server";
 import { Suspense, type ReactNode } from "react";
 import { Link } from "@/components/ui";
 import { KWEYOL } from "@/lib/kweyol";
-import { facebookUrl, FUND_HREF, POLICY_LINKS, SITE } from "@/lib/site";
+import { EMERGENCY_HREF, facebookUrl, FUND_HREF, POLICY_LINKS, SITE } from "@/lib/site";
 import { getWhatsAppChannelUrl } from "@/lib/site-settings";
 import { Kweyol } from "./Kweyol";
 
@@ -47,6 +47,15 @@ export function SiteFooter() {
                 </Link>
               </li>
             ) : null}
+            <li>
+              {/* Plain HTML outside the app, so a plain link (a full page load). */}
+              <a
+                href={EMERGENCY_HREF}
+                className="inline-flex min-h-11 items-center font-medium text-action underline decoration-[1.5px] underline-offset-[0.2em] hover:text-action-hover hover:decoration-[3px]"
+              >
+                Emergency information (very light page)
+              </a>
+            </li>
           </ul>
         </FooterSection>
 

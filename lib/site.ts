@@ -16,7 +16,8 @@ export const SITE = {
   fundName: "Constituency Development Fund",
 } as const;
 
-export type NavItem = { href: string; label: string };
+/** `plain`: a full page load (the emergency page is plain HTML, outside the app). */
+export type NavItem = { href: string; label: string; plain?: boolean };
 
 /** The main menu, in this order everywhere. */
 export const MAIN_NAV: readonly NavItem[] = [
@@ -30,6 +31,14 @@ export const MAIN_NAV: readonly NavItem[] = [
   { href: "/donate", label: "Get involved / Donate" },
   { href: "/contact", label: "Contact" },
 ];
+
+/** The very light emergency page (plain HTML, no JavaScript): app/emergency/route.ts. */
+export const EMERGENCY_HREF = "/emergency";
+
+/** The menu: in emergency mode, the emergency page comes first. */
+export function mainNav(emergency: boolean): readonly NavItem[] {
+  return emergency ? [{ href: EMERGENCY_HREF, label: "Emergency", plain: true }, ...MAIN_NAV] : MAIN_NAV;
+}
 
 /** Policy pages (built as MDX in Prompt 3.5). */
 export const POLICY_LINKS: readonly NavItem[] = [

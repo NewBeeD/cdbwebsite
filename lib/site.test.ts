@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { absoluteUrl, isCurrentNav, MAIN_NAV, whatsAppChannelUrl } from "./site";
+import { absoluteUrl, isCurrentNav, MAIN_NAV, mainNav, whatsAppChannelUrl } from "./site";
 
 afterEach(() => vi.unstubAllEnvs());
 
@@ -44,4 +44,11 @@ it("the menu has the eight sections in order", () => {
     "Get involved / Donate",
     "Contact",
   ]);
+});
+
+it("puts the emergency page first in emergency mode, as a plain link", () => {
+  expect(mainNav(false)).toBe(MAIN_NAV);
+  const nav = mainNav(true);
+  expect(nav[0]).toEqual({ href: "/emergency", label: "Emergency", plain: true });
+  expect(nav.slice(1)).toEqual(MAIN_NAV);
 });

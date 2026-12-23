@@ -92,6 +92,15 @@ export const E2E_USERS = {
     staff: true,
     twoFactor: false,
   },
+  /** A volunteer: reads and answers "Check on someone" requests (two-factor). */
+  volunteer: {
+    id: "e2e00000-0000-4000-8000-000000000008",
+    email: "volunteer@e2e.test",
+    displayName: "SAMPLE Volunteer",
+    roles: ["volunteer"],
+    staff: true,
+    twoFactor: true,
+  },
 } as const;
 
 export type E2EUser = (typeof E2E_USERS)[keyof typeof E2E_USERS];

@@ -660,6 +660,74 @@ async function main() {
     });
   });
 
+  // --- The emergency page (SAMPLE: the real shelters and numbers are TODO-CONFIRM) ---
+  await as(U.editor, (tx) =>
+    tx.emergencyItem.createMany({
+      data: [
+        {
+          kind: "phone_number",
+          village: null,
+          position: 0,
+          name: "SAMPLE Police, fire and ambulance (TODO-CONFIRM)",
+          phone: "767 555 0100",
+          isSample: true,
+        },
+        {
+          kind: "phone_number",
+          village: null,
+          position: 1,
+          name: "SAMPLE Disaster office (TODO-CONFIRM)",
+          phone: "767 555 0101",
+          isSample: true,
+        },
+        {
+          kind: "shelter",
+          village: "colihaut",
+          name: "SAMPLE Colihaut shelter (TODO-CONFIRM building)",
+          status: "open",
+          details: "SAMPLE text. Bring water, bedding and your medicines.",
+          isSample: true,
+        },
+        {
+          kind: "shelter",
+          village: "dublanc",
+          name: "SAMPLE Dublanc shelter (TODO-CONFIRM building)",
+          isSample: true,
+        },
+        {
+          kind: "shelter",
+          village: "bioche",
+          name: "SAMPLE Bioche shelter (TODO-CONFIRM building)",
+          status: "limited",
+          isSample: true,
+        },
+        {
+          kind: "road",
+          village: null,
+          name: "SAMPLE Main road, Colihaut to Dublanc",
+          status: "limited",
+          details: "SAMPLE text. One lane open past the landslide.",
+          isSample: true,
+        },
+        {
+          kind: "road",
+          village: "bioche",
+          name: "SAMPLE Bioche access road",
+          status: "closed",
+          isSample: true,
+        },
+        {
+          kind: "supply",
+          village: "dublanc",
+          name: "SAMPLE Water point, Dublanc (TODO-CONFIRM)",
+          status: "open",
+          details: "SAMPLE text. Drinking water, 8 am to 4 pm.",
+          isSample: true,
+        },
+      ],
+    }),
+  );
+
   console.log(
     `Seeded SAMPLE data: 4 projects (${electricity.slug} has 3 actions), ${ids.length} money ` +
       "entries (1 pending, 1 correction, 1 in US$), 2 reconciled months, 3 upcoming events.",

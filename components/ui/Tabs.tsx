@@ -1,7 +1,14 @@
 import NextLink from "next/link";
 import { cx } from "@/lib/cx";
 
-export type TabItem = { href: string; label: string; current?: boolean; count?: number };
+export type TabItem = {
+  href: string;
+  label: string;
+  current?: boolean;
+  count?: number;
+  /** A plain link (full page load), for a page outside the app such as /emergency. */
+  plain?: boolean;
+};
 
 type TabsProps = {
   /** Names the group for screen readers, e.g. "Money buckets". */
@@ -19,28 +26,31 @@ export function Tabs({ label, items, className }: TabsProps) {
   return (
     <nav aria-label={label} className={cx("w-full", className)}>
       <ul className="flex flex-wrap gap-x-1 border-b-2 border-rule-soft">
-        {items.map((t) => (
-          <li key={t.href}>
-            <NextLink
-              href={t.href}
-              aria-current={t.current ? "page" : undefined}
-              className={cx(
-                "-mb-0.5 inline-flex min-h-12 items-center gap-2 border-b-4 px-3 text-base no-underline",
-                "transition-colors duration-[var(--dur-fast)] ease-out",
-                t.current
-                  ? "border-hull font-bold text-ink"
-                  : "border-transparent font-medium text-ink-muted hover:border-rule hover:text-ink",
-              )}
-            >
-              {t.label}
-              {typeof t.count === "number" ? (
-                <span className="rounded-sm bg-ground-2 px-1.5 text-sm text-ink tabular-nums">
-                  {t.count}
-                </span>
-              ) : null}
-            </NextLink>
-          </li>
-        ))}
+        {items.map((t) => {
+          const Anchor = t.plain ? "a" : NextLink;
+          return (
+            <li key={t.href}>
+              <Anchor
+                href={t.href}
+                aria-current={t.current ? "page" : undefined}
+                className={cx(
+                  "-mb-0.5 inline-flex min-h-12 items-center gap-2 border-b-4 px-3 text-base no-underline",
+                  "transition-colors duration-[var(--dur-fast)] ease-out",
+                  t.current
+                    ? "border-hull font-bold text-ink"
+                    : "border-transparent font-medium text-ink-muted hover:border-rule hover:text-ink",
+                )}
+              >
+                {t.label}
+                {typeof t.count === "number" ? (
+                  <span className="rounded-sm bg-ground-2 px-1.5 text-sm text-ink tabular-nums">
+                    {t.count}
+                  </span>
+                ) : null}
+              </Anchor>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );

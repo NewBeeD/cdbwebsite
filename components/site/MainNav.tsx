@@ -4,27 +4,31 @@ import NextLink from "next/link";
 import { usePathname } from "next/navigation";
 import { Tabs } from "@/components/ui";
 import { cx } from "@/lib/cx";
-import { isCurrentNav, MAIN_NAV } from "@/lib/site";
+import { isCurrentNav, mainNav } from "@/lib/site";
 
 /**
  * The main menu, as one list for the phone panel and as tabs on wide screens.
  * `pathname` is null in the static shell (before the URL is known): then nothing is
- * marked current, and the marked version streams in.
+ * marked current, and the marked version streams in. In emergency mode the emergency page
+ * comes first.
  */
 export function NavLinks({
   layout,
   pathname,
+  emergency = false,
 }: {
   layout: "panel" | "tabs";
   pathname: string | null;
+  emergency?: boolean;
 }) {
   const current = (href: string) => pathname !== null && isCurrentNav(href, pathname);
+  const items = mainNav(emergency);
 
   if (layout === "tabs") {
     return (
       <Tabs
         label="Main menu"
-        items={MAIN_NAV.map((item) => ({ ...item, current: current(item.href) }))}
+        items={items.map((item) => ({ ...item, current: current(item.href) }))}
       />
     );
   }
@@ -32,11 +36,12 @@ export function NavLinks({
   return (
     <nav aria-label="Main menu">
       <ul className="divide-y-2 divide-rule-soft">
-        {MAIN_NAV.map((item) => {
+        {items.map((item) => {
           const here = current(item.href);
+          const Anchor = item.plain ? "a" : NextLink;
           return (
             <li key={item.href}>
-              <NextLink
+              <Anchor
                 href={item.href}
                 aria-current={here ? "page" : undefined}
                 className={cx(
@@ -48,7 +53,7 @@ export function NavLinks({
                 )}
               >
                 {item.label}
-              </NextLink>
+              </Anchor>
             </li>
           );
         })}
@@ -58,6 +63,12 @@ export function NavLinks({
 }
 
 /** The same links with the current page marked (reads the URL, so render it in Suspense). */
-export function CurrentNavLinks({ layout }: { layout: "panel" | "tabs" }) {
-  return <NavLinks layout={layout} pathname={usePathname()} />;
+export function CurrentNavLinks({
+  layout,
+  emergency,
+}: {
+  layout: "panel" | "tabs";
+  emergency: boolean;
+}) {
+  return <NavLinks layout={layout} pathname={usePathname()} emergency={emergency} />;
 }

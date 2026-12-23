@@ -53,6 +53,10 @@ export const SAMPLE_NAMES = {
   soundHire: "SAMPLE: Sound system for the town meeting",
   soundBusiness: "SAMPLE Sound System Hire",
   fundGift: "SAMPLE: Gift to the Fund",
+  /** On the emergency page. */
+  emergencyNumber: "SAMPLE Police, fire and ambulance",
+  shelter: "SAMPLE Bioche shelter",
+  closedRoad: "SAMPLE Bioche access road",
   /** Entered but not approved: must never show in public. */
   pendingEntry: "SAMPLE: Pending gift, not approved",
 } as const;
@@ -466,5 +470,18 @@ export async function seedPublicSample(db: PGlite): Promise<void> {
     await tx.query(`UPDATE consents SET withdrawn_on = '2026-10-01' WHERE subject_name = $1`, [
       SAMPLE_NAMES.withdrawn,
     ]);
+  });
+
+  // The emergency page.
+  await db.transaction(async (tx) => {
+    await as(tx, editor);
+    await tx.query(
+      `INSERT INTO emergency_items
+         (kind, village, position, name, phone, status, details, is_sample, updated_at)
+       VALUES ('phone_number', NULL, 0, $1, '767 555 0100', NULL, NULL, true, now()),
+              ('shelter', 'bioche', 0, $2, NULL, 'limited', 'SAMPLE text. Bring bedding.', true, now()),
+              ('road', 'bioche', 0, $3, NULL, 'closed', NULL, true, now())`,
+      [SAMPLE_NAMES.emergencyNumber, SAMPLE_NAMES.shelter, SAMPLE_NAMES.closedRoad],
+    );
   });
 }

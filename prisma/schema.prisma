@@ -27,6 +27,8 @@ enum UserRole {
   project_lead
   reviewer
   board_member
+  /// Reads and answers "Check on someone" requests in emergency mode.
+  volunteer
 
   @@map("user_role")
 }
@@ -186,6 +188,35 @@ enum EventType {
   other
 
   @@map("event_type")
+}
+
+/// What a line on the emergency page is.
+enum EmergencyKind {
+  shelter
+  phone_number
+  road
+  supply
+
+  @@map("emergency_kind")
+}
+
+/// Open / limited / closed. Read per kind: a shelter "nearly full", a road "passable with
+/// care", a supply point "running low". Null: not known.
+enum EmergencyStatus {
+  open
+  limited
+  closed
+
+  @@map("emergency_status")
+}
+
+/// What a volunteer found when they checked on someone.
+enum CheckOutcome {
+  safe
+  needs_help
+  not_reached
+
+  @@map("check_outcome")
 }
 
 enum DocumentKind {
@@ -617,6 +648,58 @@ model ContactMessage {
   @@index([senderHash, createdAt])
   @@index([createdAt])
   @@map("contact_messages")
+}
+
+/// A line on the emergency page: a shelter, an emergency number, a road or a supply point.
+/// Edited by an admin or editor (database check). Village null: the whole constituency.
+model EmergencyItem {
+  id          String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  kind        EmergencyKind
+  village     Village?
+  position    Int              @default(0)
+  name        String
+  details     String?
+  phone       String?
+  /// Null for phone numbers (database check), and when not known.
+  status      EmergencyStatus?
+  isSample    Boolean          @default(false) @map("is_sample")
+  createdAt   DateTime         @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime         @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+  updatedById String?          @map("updated_by") @db.Uuid
+
+  @@index([kind, village, position])
+  @@map("emergency_items")
+}
+
+/// "Check on someone": a family asks for a check on a relative. PRIVATE: only the admin and
+/// volunteers read it; never public, closed to the browser. Kept as sent: only the outcome
+/// may be recorded (by an admin or volunteer, database check). Deletable by the admin.
+model CheckRequest {
+  id               String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  /// The person to check on.
+  personName       String        @map("person_name")
+  village          Village
+  /// Where to find them: area, landmarks.
+  whereabouts      String
+  personPhone      String?       @map("person_phone")
+  /// Who asked, and how to tell them what was found.
+  requesterName    String        @map("requester_name")
+  requesterContact String        @map("requester_contact")
+  relationship     String?
+  note             String?
+  /// HMAC of the sender's IP address, only for the rate limit. Never the address itself.
+  senderHash       String        @map("sender_hash")
+  outcome          CheckOutcome?
+  outcomeNote      String?       @map("outcome_note")
+  /// Set by the database to the person recording the outcome.
+  checkedById      String?       @map("checked_by") @db.Uuid
+  checkedAt        DateTime?     @map("checked_at") @db.Timestamptz
+  createdAt        DateTime      @default(now()) @map("created_at") @db.Timestamptz
+
+  @@index([senderHash, createdAt])
+  @@index([outcome, createdAt])
+  @@index([createdAt])
+  @@map("check_requests")
 }
 
 /// Community events. Submitted events stay hidden until approved.

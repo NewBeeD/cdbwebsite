@@ -9,6 +9,7 @@ export const ROLES = [
   "project_lead",
   "reviewer",
   "board_member",
+  "volunteer",
 ] as const;
 
 export type Role = (typeof ROLES)[number];
@@ -20,6 +21,7 @@ export const ROLE_LABELS: Record<Role, string> = {
   project_lead: "Project lead",
   reviewer: "Reviewer",
   board_member: "Fund Board member",
+  volunteer: "Volunteer",
 };
 
 export const ROLE_DESCRIPTIONS: Record<Role, string> = {
@@ -29,10 +31,20 @@ export const ROLE_DESCRIPTIONS: Record<Role, string> = {
   project_lead: "Updates milestones and news for their own projects.",
   reviewer: "Approves money entries (the second sign-off).",
   board_member: "Approves Fund money and checks Fund reconciliations.",
+  volunteer: "Reads and answers \"Check on someone\" requests in an emergency.",
 };
 
-/** Roles that must use two-factor login (an authenticator app code) on every sign-in. */
-export const TWO_FACTOR_ROLES: readonly Role[] = ["admin", "treasurer", "reviewer", "board_member"];
+/**
+ * Roles that must use two-factor login (an authenticator app code) on every sign-in.
+ * Volunteers too: check requests hold where vulnerable people live.
+ */
+export const TWO_FACTOR_ROLES: readonly Role[] = [
+  "admin",
+  "treasurer",
+  "reviewer",
+  "board_member",
+  "volunteer",
+];
 
 /** Roles the database lets add money entries, receipts and bank checks. */
 export const MONEY_ENTRY_ROLES: readonly Role[] = ["admin", "treasurer"];
@@ -52,6 +64,8 @@ export type Section =
   | "projects"
   | "content"
   | "messages"
+  | "emergency"
+  | "checks"
   | "settings"
   | "users"
   | "audit";
@@ -101,6 +115,18 @@ export const SECTIONS: Record<Section, SectionInfo> = {
     description: "Messages sent through the contact form (private).",
     roles: ["admin"],
   },
+  emergency: {
+    href: "/admin/emergency",
+    label: "Emergency page",
+    description: "Shelters, emergency numbers, roads and supply points on /emergency.",
+    roles: ["admin", "editor"],
+  },
+  checks: {
+    href: "/admin/checks",
+    label: "Check on someone",
+    description: "Requests from families to check on a relative (private).",
+    roles: ["admin", "volunteer"],
+  },
   settings: {
     href: "/admin/settings",
     label: "Site settings",
@@ -128,6 +154,8 @@ export const SECTION_ORDER: readonly Section[] = [
   "projects",
   "content",
   "messages",
+  "checks",
+  "emergency",
   "settings",
   "users",
   "audit",

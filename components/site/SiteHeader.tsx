@@ -2,13 +2,14 @@ import NextLink from "next/link";
 import { Suspense } from "react";
 import { BigTextToggle, PaintedBand } from "@/components/ui";
 import { SITE } from "@/lib/site";
-import { CurrentNavLinks, NavLinks } from "./MainNav";
+import { NavLinks } from "./MainNav";
+import { SiteNav } from "./SiteNav";
 import { SiteMenu } from "./SiteMenu";
 
 /**
  * The masthead: the painted band with the name and slogan, the Menu (phones) and the
  * big-text toggle, then the menu as tabs on wide screens. Static, so it shows at once;
- * only the "you are here" mark waits for the URL.
+ * only the "you are here" mark (and, in emergency mode, the Emergency item) streams in.
  */
 export function SiteHeader() {
   return (
@@ -29,7 +30,7 @@ export function SiteHeader() {
           <div className="col-start-2 row-start-1 justify-self-end lg:hidden">
             <SiteMenu>
               <Suspense fallback={<NavLinks layout="panel" pathname={null} />}>
-                <CurrentNavLinks layout="panel" />
+                <SiteNav layout="panel" />
               </Suspense>
             </SiteMenu>
           </div>
@@ -41,7 +42,7 @@ export function SiteHeader() {
       </PaintedBand>
       <div className="mx-auto hidden max-w-6xl px-4 lg:block">
         <Suspense fallback={<NavLinks layout="tabs" pathname={null} />}>
-          <CurrentNavLinks layout="tabs" />
+          <SiteNav layout="tabs" />
         </Suspense>
       </div>
     </header>

@@ -144,12 +144,12 @@ export type RecentCounts = { sender10Min: number; senderDay: number; everyoneHou
 export type RateVerdict = "ok" | "slow-down" | "busy";
 
 /** Whether one more message may be saved, given what has come in recently. */
-export function rateVerdict(counts: RecentCounts): RateVerdict {
-  if (counts.everyoneHour >= RATE_LIMITS.everyoneHour) return "busy";
-  if (
-    counts.sender10Min >= RATE_LIMITS.perSender10Min ||
-    counts.senderDay >= RATE_LIMITS.perSenderDay
-  ) {
+export function rateVerdict(
+  counts: RecentCounts,
+  limits: { perSender10Min: number; perSenderDay: number; everyoneHour: number } = RATE_LIMITS,
+): RateVerdict {
+  if (counts.everyoneHour >= limits.everyoneHour) return "busy";
+  if (counts.sender10Min >= limits.perSender10Min || counts.senderDay >= limits.perSenderDay) {
     return "slow-down";
   }
   return "ok";

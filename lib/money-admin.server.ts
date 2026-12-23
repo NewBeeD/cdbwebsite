@@ -36,6 +36,7 @@ const OUR_MESSAGES = [
   /A monthly report is made once[^."\n]+/,
   /A report is saved by[^."\n]+/,
   /A published monthly report is kept as made[^."\n]+/,
+  /Relief money goes in the restricted books/,
 ];
 
 /** The database's reason, if it is one of ours, else null (log the rest). */

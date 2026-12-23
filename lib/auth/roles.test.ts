@@ -44,10 +44,22 @@ describe("sections by role", () => {
       "projects",
       "content",
       "messages",
+      "checks",
+      "emergency",
       "settings",
       "users",
       "audit",
     ]);
+  });
+
+  it("keeps check requests for the admin and volunteers, and asks volunteers for two-factor", () => {
+    expect(sectionsFor(["volunteer"])).toEqual(["dashboard", "checks"]);
+    for (const role of ["treasurer", "editor", "project_lead", "reviewer", "board_member"] as Role[]) {
+      expect(canAccess([role], "checks")).toBe(false);
+    }
+    expect(requiresTwoFactor(["volunteer"])).toBe(true);
+    expect(canAccess(["editor"], "emergency")).toBe(true);
+    expect(canAccess(["volunteer"], "emergency")).toBe(false);
   });
 
   it("keeps the audit log for the admin only", () => {
@@ -70,6 +82,7 @@ describe("sections by role", () => {
       "reports",
       "projects",
       "content",
+      "emergency",
     ]);
   });
 

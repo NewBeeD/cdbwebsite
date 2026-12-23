@@ -5,8 +5,8 @@ const baseURL = `http://localhost:${E2E_PORT}`;
 
 const PHONE = { ...devices["Pixel 5"], viewport: { width: 360, height: 740 } };
 const DESKTOP = { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } };
-/** Specs that change public data other specs count. */
-const WRITES = ["**/content-admin.spec.ts", "**/reports.spec.ts"];
+/** Specs that change public data other specs count (or switch emergency mode on). */
+const WRITES = ["**/content-admin.spec.ts", "**/reports.spec.ts", "**/emergency-admin.spec.ts"];
 
 // Tests run against the production build (the same standalone server Render runs), built by
 // `npm run test:e2e` with the fake Supabase Auth baked in (scripts/build-e2e.ts).
@@ -46,6 +46,8 @@ export default defineConfig({
       testMatch: WRITES,
       dependencies: ["phone", "desktop"],
       fullyParallel: false,
+      // One spec file at a time too: emergency-admin and content-admin both save site settings.
+      workers: 1,
       use: PHONE,
     },
     {
@@ -53,6 +55,8 @@ export default defineConfig({
       testMatch: WRITES,
       dependencies: ["phone-writes"],
       fullyParallel: false,
+      // One spec file at a time too: emergency-admin and content-admin both save site settings.
+      workers: 1,
       use: DESKTOP,
     },
   ],

@@ -1,5 +1,6 @@
 "use client";
 
+import NextLink from "next/link";
 import { useActionState, useState } from "react";
 import { Button, TextAreaField, TextField } from "@/components/ui";
 import { Choice, Fieldset, Result, valueOf, type FormState } from "../_components/form-bits";
@@ -42,7 +43,17 @@ function Fields({
       <Result state={state} />
       <Fieldset
         legend="Hurricane and emergency mode"
-        hint="When it is on, a banner with your message shows at the top of every page."
+        hint={
+          <>
+            When it is on, a banner with your message shows at the top of every page, and the very
+            light emergency page comes first in the menu. Its shelters, numbers, roads and supplies
+            are edited in{" "}
+            <NextLink href="/admin/emergency" className="underline">
+              Emergency page
+            </NextLink>
+            .
+          </>
+        }
       >
         <div className="grid gap-2 sm:grid-cols-2">
           <Choice
