@@ -596,10 +596,11 @@ async function documentForEdit(tx: DbTx, staff: Staff, documentId: string) {
       kind: true,
       showsPeople: true,
       projectId: true,
+      reportMonth: true,
       update: { select: { projectId: true } },
     },
   });
-  if (!doc || doc.kind === "receipt" || doc.kind === "bank_statement") {
+  if (!doc || doc.kind === "receipt" || doc.kind === "bank_statement" || doc.reportMonth) {
     throw new NotYours("That file no longer exists.");
   }
   if (doc.kind !== "photo" && !canManageContent(staff.roles)) throw new NotYours();
@@ -641,7 +642,7 @@ export async function unpublishDocument(staff: Staff, documentId: string) {
 async function deleteDocumentRows(tx: DbTx, ids: readonly string[]): Promise<string[]> {
   if (!ids.length) return [];
   const docs = await tx.document.findMany({
-    where: { id: { in: [...ids] }, kind: { notIn: ["receipt", "bank_statement"] } },
+    where: { id: { in: [...ids] }, kind: { notIn: ["receipt", "bank_statement"] }, reportMonth: null },
     select: { id: true, storagePath: true },
   });
   const found = docs.map((d) => d.id);
@@ -692,7 +693,8 @@ export async function addFile(staff: Staff, input: FileInput, pdf: Buffer) {
 
 export async function getDocumentList() {
   return getDb().document.findMany({
-    where: { kind: { notIn: ["receipt", "bank_statement"] } },
+    // Monthly reports made by the report button are listed in /admin/reports.
+    where: { kind: { notIn: ["receipt", "bank_statement"] }, reportMonth: null },
     orderBy: { createdAt: "desc" },
     take: 200,
     select: {

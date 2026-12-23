@@ -33,6 +33,9 @@ const OUR_MESSAGES = [
   /A correction must be [^."\n]+/,
   /A receipt is kept as uploaded[^."\n]+/,
   /Receipts of approved entries are kept[^."\n]+/,
+  /A monthly report is made once[^."\n]+/,
+  /A report is saved by[^."\n]+/,
+  /A published monthly report is kept as made[^."\n]+/,
 ];
 
 /** The database's reason, if it is one of ours, else null (log the rest). */

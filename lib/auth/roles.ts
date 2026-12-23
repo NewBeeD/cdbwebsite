@@ -186,6 +186,15 @@ export function canCheckReconciliation(
   return canApproveEntry(checker, { createdById: draft.preparedById, bucket: draft.bucket });
 }
 
+/**
+ * Whether this person may save and publish a monthly report: an admin or treasurer, or a
+ * Fund board member for the Fund's books. (The database checks the same.) Anyone in the
+ * reports section may preview one.
+ */
+export function canPublishReport(roles: readonly Role[], books: string): boolean {
+  return canEnterMoney(roles) || (books === "fund" && roles.includes("board_member"));
+}
+
 /** Roles the database lets change any project, advocacy action, event, post or document. */
 export const CONTENT_EDITOR_ROLES: readonly Role[] = ["admin", "editor"];
 

@@ -4,6 +4,7 @@ import {
   canApproveEntry,
   canEditProjectWork,
   canManageContent,
+  canPublishReport,
   describeRoles,
   requiresTwoFactor,
   sectionsFor,
@@ -206,5 +207,16 @@ describe("form parsing", () => {
     expect(result.ok).toBe(false);
     if (!result.ok)
       expect(Object.keys(result.errors).sort()).toEqual(["displayName", "email", "roles"]);
+  });
+});
+
+describe("canPublishReport", () => {
+  it("lets the money keepers publish, and a board member only the Fund's", () => {
+    expect(canPublishReport(["treasurer"], "campaign")).toBe(true);
+    expect(canPublishReport(["admin"], "fund")).toBe(true);
+    expect(canPublishReport(["board_member"], "fund")).toBe(true);
+    expect(canPublishReport(["board_member"], "campaign-and-gifts")).toBe(false);
+    expect(canPublishReport(["reviewer"], "campaign")).toBe(false);
+    expect(canPublishReport(["editor"], "campaign")).toBe(false);
   });
 });

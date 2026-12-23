@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { SectionLoading } from "@/components/home/Section";
 import { EveryDollarLedger } from "@/components/money/EveryDollar";
+import { MonthlyReports } from "@/components/money/MonthlyReports";
 import { Kweyol, PageFoot, PageHeader } from "@/components/site";
 import { Link } from "@/components/ui";
 import { InfoIcon } from "@/components/ui/icons";
@@ -43,6 +44,10 @@ export default function EveryDollarPage({ searchParams }: PageProps<"/every-doll
         <EveryDollarLedger searchParams={searchParams} />
       </Suspense>
 
+      <Suspense fallback={<SectionLoading what="monthly reports" className="mt-12 min-h-24" />}>
+        <MonthlyReports searchParams={searchParams} />
+      </Suspense>
+
       <p className="mt-12 max-w-[65ch] rounded-md border-2 border-rule-soft px-4 py-3">
         <strong>Question about a transaction?</strong> Every entry has a number.{" "}
         <Link href="/contact" prefetch={false}>
@@ -54,7 +59,7 @@ export default function EveryDollarPage({ searchParams }: PageProps<"/every-doll
       <PageFoot
         path="/every-dollar"
         shareText={`Every Dollar: ${SITE.name}`}
-        sources={["money", "reconciliations", "projects"]}
+        sources={["money", "reconciliations", "projects", "reports"]}
         contentUpdated={COPY_UPDATED}
       />
     </>

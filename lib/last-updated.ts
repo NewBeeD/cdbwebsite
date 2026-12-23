@@ -12,6 +12,7 @@ export const PAGE_DATA_SOURCES = {
   reconciliations: `SELECT max(checked_at) FROM reconciliations`,
   updates: `SELECT max(updated_at) FROM updates WHERE status = 'published'`,
   events: `SELECT max(updated_at) FROM events WHERE approved`,
+  reports: `SELECT max(approved_at) FROM documents WHERE report_month IS NOT NULL AND is_public`,
 } as const;
 
 export type PageDataSource = keyof typeof PAGE_DATA_SOURCES;

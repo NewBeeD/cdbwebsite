@@ -149,6 +149,14 @@ enum PhotoStage {
   @@map("photo_stage")
 }
 
+/// A generated monthly report: the full report, or the one-page notice-board summary.
+enum ReportFormat {
+  full
+  summary
+
+  @@map("report_format")
+}
+
 enum ConsentPurpose {
   name
   photo
@@ -646,30 +654,35 @@ model Event {
 /// Files in Supabase Storage. Originals are private; a redacted copy points at its original
 /// via `redactedFromId` and becomes public only once approved.
 model Document {
-  id             String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  id             String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   kind           DocumentKind
   title          String
   /// Path inside the Storage bucket.
-  storagePath    String       @unique @map("storage_path")
-  mimeType       String       @map("mime_type")
-  isPublic       Boolean      @default(false) @map("is_public")
-  redactedFromId String?      @map("redacted_from") @db.Uuid
-  transactionId  String?      @map("transaction_id") @db.Uuid
-  projectId      String?      @map("project_id") @db.Uuid
+  storagePath    String        @unique @map("storage_path")
+  mimeType       String        @map("mime_type")
+  isPublic       Boolean       @default(false) @map("is_public")
+  redactedFromId String?       @map("redacted_from") @db.Uuid
+  transactionId  String?       @map("transaction_id") @db.Uuid
+  projectId      String?       @map("project_id") @db.Uuid
   /// Photos of a news post.
-  updateId       String?      @map("update_id") @db.Uuid
-  takenOn        DateTime?    @map("taken_on") @db.Date
+  updateId       String?       @map("update_id") @db.Uuid
+  takenOn        DateTime?     @map("taken_on") @db.Date
   /// Project photos only: before, during or after the work.
-  photoStage     PhotoStage?  @map("photo_stage")
+  photoStage     PhotoStage?   @map("photo_stage")
   caption        String?
   /// A photo with people in it goes public only with a `photo` consent (database check).
-  showsPeople    Boolean      @default(false) @map("shows_people")
-  photoConsentId String?      @map("photo_consent_id") @db.Uuid
-  uploadedById   String       @map("uploaded_by") @db.Uuid
-  approvedById   String?      @map("approved_by") @db.Uuid
-  approvedAt     DateTime?    @map("approved_at") @db.Timestamptz
-  createdAt      DateTime     @default(now()) @map("created_at") @db.Timestamptz
-  updatedAt      DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+  showsPeople    Boolean       @default(false) @map("shows_people")
+  photoConsentId String?       @map("photo_consent_id") @db.Uuid
+  /// Generated monthly reports only: which books (an Every Dollar scope), month and layout.
+  reportBooks    String?       @map("report_books")
+  /// First day of the month the report covers.
+  reportMonth    DateTime?     @map("report_month") @db.Date
+  reportFormat   ReportFormat? @map("report_format")
+  uploadedById   String        @map("uploaded_by") @db.Uuid
+  approvedById   String?       @map("approved_by") @db.Uuid
+  approvedAt     DateTime?     @map("approved_at") @db.Timestamptz
+  createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
 
   redactedFrom    Document?             @relation("Redaction", fields: [redactedFromId], references: [id], onDelete: Restrict)
   redactions      Document[]            @relation("Redaction")
@@ -688,6 +701,7 @@ model Document {
   @@index([transactionId])
   @@index([updateId])
   @@index([projectId])
+  @@index([reportBooks, reportMonth])
   @@map("documents")
 }
 
