@@ -5,6 +5,7 @@
  */
 import type { PGlite } from "@electric-sql/pglite";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { bookBalanceCents } from "@/lib/ledger";
 import { createMigratedDb } from "@/test/pglite";
 
 const U = {
@@ -256,49 +257,235 @@ describe("corrections and money shape", () => {
 });
 
 describe("reconciliations", () => {
-  it("needs two different people and an explanation for any difference", async () => {
+  /** Prepare a bank check: the database fills in the book balance and the difference. */
+  async function prepare(
+    bucket: string,
+    month: string,
+    bank: number | "book",
+    opts: { by?: string; explanation?: string | null } = {},
+  ) {
+    return one<{ id: string; book_balance_cents: number; difference_cents: number }>(
+      `INSERT INTO reconciliation_drafts (bucket, month, bank_balance_cents, book_balance_cents,
+         difference_cents, explanation, prepared_by)
+       VALUES ($1, $2::date,
+               CASE WHEN $3::int IS NULL THEN book_balance_cents($1::bucket, month_end($2::date))
+                    ELSE $3::int END,
+               999, 999, $4, $5)
+       RETURNING id, book_balance_cents, difference_cents`,
+      [
+        bucket,
+        month,
+        bank === "book" ? null : bank,
+        opts.explanation ?? null,
+        opts.by ?? U.treasurer,
+      ],
+    );
+  }
+
+  /** Check a prepared one: only the draft and the checker are really given. */
+  function check(draftId: string, by: string, fake: { bank?: number; preparedBy?: string } = {}) {
+    return db.query(
+      `INSERT INTO reconciliations (draft_id, checked_by, bucket, month, bank_balance_cents,
+         book_balance_cents, difference_cents, prepared_by)
+       SELECT id, $2, bucket, month, coalesce($3, bank_balance_cents), book_balance_cents,
+              difference_cents, coalesce($4, prepared_by)
+       FROM reconciliation_drafts WHERE id = $1`,
+      [draftId, by, fake.bank ?? null, fake.preparedBy ?? null],
+    );
+  }
+
+  it("works out the book balance itself, the same way as lib/ledger.ts", async () => {
+    const id = await addTx({ amount: 25_000 });
+    await approve(id, U.reviewer);
+    const entries = await db.query<{
+      direction: "in" | "out";
+      bucket: "campaign";
+      status: "approved";
+      amount_cents: number;
+      fees_cents: number;
+      method: string;
+      occurred_on: Date;
+    }>(`SELECT * FROM transactions WHERE bucket = 'campaign'`);
+    const expected = bookBalanceCents(
+      entries.rows.map((e) => ({
+        direction: e.direction,
+        bucket: e.bucket,
+        status: e.status,
+        amountCents: e.amount_cents,
+        feesCents: e.fees_cents,
+        method: e.method,
+        occurredOn: new Date(e.occurred_on),
+      })),
+      "campaign",
+      new Date("2026-11-30T00:00:00Z"),
+    );
+    const draft = await prepare("campaign", "2026-11-01", 0, { explanation: "SAMPLE" });
+    expect(draft.book_balance_cents).toBe(expected);
+    expect(draft.book_balance_cents).not.toBe(999);
+    expect(draft.difference_cents).toBe(-expected);
+  });
+
+  it("needs an explanation for any difference", async () => {
+    await expect(prepare("campaign", "2026-08-01", 12_345)).rejects.toThrow(
+      /rec_draft_difference_explained/,
+    );
+  });
+
+  it("is prepared only by an admin or treasurer, for a month that is over", async () => {
+    await expect(prepare("campaign", "2026-08-01", "book", { by: U.reviewer })).rejects.toThrow(
+      /admin or treasurer/,
+    );
+    await expect(prepare("campaign", "2026-08-15", "book")).rejects.toThrow(/whole month/);
+    await expect(prepare("campaign", "2099-01-01", "book")).rejects.toThrow(/not over/);
+  });
+
+  it("needs a second person to check it, and copies the prepared figures", async () => {
+    const draft = await prepare("campaign", "2026-07-01", "book");
+    await expect(check(draft.id, U.treasurer)).rejects.toThrow(/rec_two_people/);
+    // Figures typed at the checking step are ignored: they come from the draft.
+    await check(draft.id, U.reviewer, { bank: 1, preparedBy: U.reviewer });
+    const rec = await one<{ bank_balance_cents: number; prepared_by: string }>(
+      `SELECT bank_balance_cents, prepared_by FROM reconciliations WHERE draft_id = $1`,
+      [draft.id],
+    );
+    expect(rec.prepared_by).toBe(U.treasurer);
+    expect(rec.bank_balance_cents).toBe(draft.book_balance_cents);
+    await expect(prepare("campaign", "2026-07-01", "book")).rejects.toThrow(/already checked/);
+  });
+
+  it("is recorded only from a prepared check", async () => {
     await expect(
       db.query(
         `INSERT INTO reconciliations (bucket, month, bank_balance_cents, book_balance_cents,
            difference_cents, prepared_by, checked_by)
-         VALUES ('campaign', '2026-09-01', 100, 100, 0, $1, $1)`,
-        [U.treasurer],
-      ),
-    ).rejects.toThrow(/rec_two_people/);
-    await expect(
-      db.query(
-        `INSERT INTO reconciliations (bucket, month, bank_balance_cents, book_balance_cents,
-           difference_cents, prepared_by, checked_by)
-         VALUES ('campaign', '2026-09-01', 100, 90, 10, $1, $2)`,
+         VALUES ('campaign', '2026-06-01', 100, 100, 0, $1, $2)`,
         [U.treasurer, U.reviewer],
       ),
-    ).rejects.toThrow(/rec_difference_explained/);
+    ).rejects.toThrow(/prepared one/);
+  });
+
+  it("refuses an old draft, or one whose books changed since", async () => {
+    const old = await prepare("campaign", "2026-05-01", "book");
+    const newer = await prepare("campaign", "2026-05-01", 100, { explanation: "SAMPLE" });
+    expect(newer.id).not.toBe(old.id);
+    await expect(check(old.id, U.reviewer)).rejects.toThrow(/newer bank check/);
+
+    const stale = await prepare("campaign", "2026-04-01", "book");
+    const id = await db.query<{ id: string }>(
+      `INSERT INTO transactions (direction, bucket, occurred_on, amount_cents,
+         original_amount_minor, method, description, created_by)
+       VALUES ('in', 'campaign', '2026-04-10', 500, 500, 'cash', 'SAMPLE late', $1) RETURNING id`,
+      [U.treasurer],
+    );
+    await approve(id.rows[0].id, U.reviewer);
+    await expect(check(stale.id, U.reviewer)).rejects.toThrow(/changed after/);
   });
 
   it("can't be changed once recorded", async () => {
-    const { id } = await one<{ id: string }>(
-      `INSERT INTO reconciliations (bucket, month, bank_balance_cents, book_balance_cents,
-         difference_cents, prepared_by, checked_by)
-       VALUES ('campaign', '2026-10-01', 100, 100, 0, $1, $2) RETURNING id`,
-      [U.treasurer, U.reviewer],
-    );
+    const draft = await prepare("campaign", "2026-03-01", "book");
+    await check(draft.id, U.reviewer);
+    const { id } = await one<{ id: string }>(`SELECT id FROM reconciliations WHERE draft_id = $1`, [
+      draft.id,
+    ]);
     await expect(
       db.query(`UPDATE reconciliations SET explanation = 'x' WHERE id = $1`, [id]),
     ).rejects.toThrow(/append-only/);
     await expect(db.query(`DELETE FROM reconciliations WHERE id = $1`, [id])).rejects.toThrow(
       /append-only/,
     );
+    await expect(
+      db.query(`UPDATE reconciliation_drafts SET bank_balance_cents = 1 WHERE id = $1`, [draft.id]),
+    ).rejects.toThrow(/append-only/);
+    await expect(
+      db.query(`DELETE FROM reconciliation_drafts WHERE id = $1`, [draft.id]),
+    ).rejects.toThrow(/append-only/);
   });
 
   it("needs a board member to check the Fund's books", async () => {
+    const draft = await prepare("fund", "2026-10-01", "book");
+    await expect(check(draft.id, U.reviewer)).rejects.toThrow(/Fund board member/);
+    await expect(check(draft.id, U.board)).resolves.toBeTruthy();
+  });
+});
+
+describe("receipts", () => {
+  async function receipt(entry: string, opts: { from?: string; by?: string } = {}) {
+    return (
+      await one<{ id: string }>(
+        `INSERT INTO documents (kind, title, storage_path, mime_type, transaction_id,
+           redacted_from, uploaded_by, updated_at)
+         VALUES ('receipt', 'SAMPLE', $1, 'image/jpeg', $2, $3, $4, now()) RETURNING id`,
+        [`r/${crypto.randomUUID()}.jpg`, entry, opts.from ?? null, opts.by ?? U.treasurer],
+      )
+    ).id;
+  }
+
+  it("must be redacted before the entry is approved, then the copy goes public with it", async () => {
+    const entry = await addTx({ direction: "out" });
+    const original = await receipt(entry);
+    await expect(approve(entry, U.reviewer)).rejects.toThrow(/Redact every receipt/);
+
+    const copy = await receipt(entry, { from: original });
+    await approve(entry, U.reviewer);
+    const docs = await db.query<{ id: string; is_public: boolean; approved_by: string | null }>(
+      `SELECT id, is_public, approved_by FROM documents WHERE transaction_id = $1`,
+      [entry],
+    );
+    const byId = Object.fromEntries(docs.rows.map((d) => [d.id, d]));
+    expect(byId[copy]).toMatchObject({ is_public: true, approved_by: U.reviewer });
+    expect(byId[original]).toMatchObject({ is_public: false, approved_by: null });
+  });
+
+  it("can't be approved by the person who redacted it", async () => {
+    const entry = await addTx({ direction: "out", createdBy: U.admin });
+    const original = await receipt(entry, { by: U.admin });
+    await receipt(entry, { from: original, by: U.treasurer });
+    await expect(approve(entry, U.treasurer)).rejects.toThrow(/You redacted a receipt/);
+    await approve(entry, U.reviewer);
+  });
+
+  it("has one redacted copy per original, for the same entry, made from the original", async () => {
+    const entry = await addTx({ direction: "out" });
+    const other = await addTx({ direction: "out" });
+    const original = await receipt(entry);
+    const copy = await receipt(entry, { from: original });
+    await expect(receipt(entry, { from: original })).rejects.toThrow(/documents_one_redaction/);
+    await expect(receipt(entry, { from: copy })).rejects.toThrow(/not a redacted copy/);
+    const second = await receipt(entry);
+    await expect(receipt(other, { from: second })).rejects.toThrow(/same entry/);
+  });
+
+  it("is added only by an admin or treasurer and kept once its entry is approved", async () => {
+    const entry = await addTx({ direction: "out" });
+    await expect(receipt(entry, { by: U.reviewer })).rejects.toThrow(/admin or treasurer/);
+    const original = await receipt(entry);
+    const copy = await receipt(entry, { from: original });
     await expect(
-      db.query(
-        `INSERT INTO reconciliations (bucket, month, bank_balance_cents, book_balance_cents,
-           difference_cents, prepared_by, checked_by)
-         VALUES ('fund', '2026-10-01', 0, 0, 0, $1, $2)`,
-        [U.treasurer, U.reviewer],
-      ),
-    ).rejects.toThrow(/Fund board member/);
+      db.query(`UPDATE documents SET storage_path = 'r/swapped.jpg' WHERE id = $1`, [copy]),
+    ).rejects.toThrow(/kept as uploaded/);
+    await approve(entry, U.reviewer);
+    for (const id of [copy, original]) {
+      await expect(db.query(`DELETE FROM documents WHERE id = $1`, [id])).rejects.toThrow(
+        /cannot be deleted/,
+      );
+    }
+  });
+
+  it("added after approval needs its own second-person approval", async () => {
+    const entry = await addTx({ direction: "out" });
+    await approve(entry, U.reviewer);
+    const original = await receipt(entry);
+    const copy = await receipt(entry, { from: original });
+    const publish = (by: string) =>
+      db.query(`UPDATE documents SET is_public = true, approved_by = $2 WHERE id = $1`, [copy, by]);
+    await expect(publish(U.treasurer)).rejects.toThrow(/uploaded or redacted/);
+    await expect(publish(U.editor)).rejects.toThrow(/can approve receipts/);
+    await publish(U.reviewer);
+    const doc = await one<{ approved_at: Date | null }>(
+      `SELECT approved_at FROM documents WHERE id = $1`,
+      [copy],
+    );
+    expect(doc.approved_at).not.toBeNull();
   });
 });
 

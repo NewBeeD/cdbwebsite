@@ -1,0 +1,105 @@
+import NextLink from "next/link";
+import { MoneyAmount, Table, Tag, type TableColumn } from "@/components/ui";
+import { dbDay, formatDate } from "@/lib/dates";
+import type { EntrySummary } from "@/lib/money-admin.server";
+import { BUCKET_LABELS, type Bucket } from "@/lib/money-entry";
+
+// Small pieces shared by the money pages. Status is always an icon and words, never colour.
+
+export const SHORT_BUCKET: Record<Bucket, string> = {
+  campaign: "Campaign",
+  fund: "Fund",
+  restricted: "Restricted",
+};
+
+export function bucketLabel(bucket: Bucket): string {
+  return BUCKET_LABELS[bucket];
+}
+
+export function EntryStatus({ status }: { status: "pending" | "approved" }) {
+  return status === "approved" ? (
+    <Tag>
+      <span aria-hidden="true">✓ </span>Approved
+    </Tag>
+  ) : (
+    <Tag>
+      <span aria-hidden="true">⏳ </span>Waiting for approval
+    </Tag>
+  );
+}
+
+export function ReceiptNote({ receipts }: { receipts: EntrySummary["receipts"] }) {
+  if (receipts.originals === 0) return <span className="text-ink-muted">No receipt</span>;
+  if (receipts.redacted < receipts.originals) {
+    return (
+      <span>
+        <span aria-hidden="true">⚠ </span>Receipt needs redacting
+      </span>
+    );
+  }
+  return (
+    <span>
+      <span aria-hidden="true">✓ </span>Receipt redacted
+    </span>
+  );
+}
+
+const columns: readonly TableColumn<EntrySummary>[] = [
+  {
+    key: "number",
+    header: "Entry",
+    render: (e) => (
+      <NextLink href={`/admin/money/entries/${e.number}`} className="font-semibold">
+        #{e.number}
+      </NextLink>
+    ),
+  },
+  { key: "date", header: "Date", render: (e) => formatDate(dbDay(e.occurredOn)) },
+  { key: "books", header: "Books", render: (e) => SHORT_BUCKET[e.bucket] },
+  {
+    key: "what",
+    header: "What",
+    render: (e) => (
+      <>
+        {e.direction === "in" ? "In: " : "Out: "}
+        {e.description}
+        <span className="block text-sm text-ink-muted">
+          {[
+            e.correctsNumber ? `Corrects entry #${e.correctsNumber}` : null,
+            e.projectName,
+            `Entered by ${e.createdBy}`,
+          ]
+            .filter(Boolean)
+            .join(" · ")}
+        </span>
+      </>
+    ),
+  },
+  { key: "receipt", header: "Receipt", render: (e) => <ReceiptNote receipts={e.receipts} /> },
+  {
+    key: "amount",
+    header: "Amount (EC$)",
+    numeric: true,
+    render: (e) => <MoneyAmount cents={e.amountCents} />,
+  },
+];
+
+export function EntryTable({
+  caption,
+  rows,
+  empty,
+}: {
+  caption: string;
+  rows: readonly EntrySummary[];
+  empty?: string;
+}) {
+  return (
+    <Table
+      caption={caption}
+      columns={columns}
+      rows={rows}
+      rowKey={(e) => e.id}
+      empty={empty ? <p className="text-ink-muted">{empty}</p> : undefined}
+    />
+  );
+}

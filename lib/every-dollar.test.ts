@@ -411,11 +411,21 @@ describe("the public ledger query, against the real schema", () => {
        VALUES ('receipt', 'SAMPLE redacted', 'r/redacted.jpg', 'image/jpeg', $1, true, $2, $3, $4, now(), now())`,
       [original, privateReceipt, U.treasurer, U.reviewer],
     );
+    // Prepared by one person (the database works out the book balance), checked by another.
+    const { id: draft } = await one<{ id: string }>(
+      `INSERT INTO reconciliation_drafts (bucket, month, bank_balance_cents, book_balance_cents,
+         difference_cents, explanation, prepared_by)
+       VALUES ('campaign', '2026-10-01', book_balance_cents('campaign', '2026-10-31') + 100, 0, 0,
+               'SAMPLE bank interest', $1) RETURNING id`,
+      [U.treasurer],
+    );
     await db.query(
-      `INSERT INTO reconciliations (bucket, month, bank_balance_cents, book_balance_cents,
-         difference_cents, explanation, prepared_by, checked_by)
-       VALUES ('campaign', '2026-10-01', 100, 0, 100, 'SAMPLE bank interest', $1, $2)`,
-      [U.treasurer, U.reviewer],
+      `INSERT INTO reconciliations (draft_id, checked_by, bucket, month, bank_balance_cents,
+         book_balance_cents, difference_cents, prepared_by)
+       SELECT id, $2, bucket, month, bank_balance_cents, book_balance_cents, difference_cents,
+              prepared_by
+       FROM reconciliation_drafts WHERE id = $1`,
+      [draft, U.reviewer],
     );
   });
   afterAll(async () => db?.close());

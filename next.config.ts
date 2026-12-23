@@ -10,6 +10,12 @@ const nextConfig: NextConfig = {
     "/**": ["./lib/og/*.woff"],
   },
   cacheComponents: true,
+  experimental: {
+    serverActions: {
+      // Receipt photos straight from a phone camera (they are shrunk on the server).
+      bodySizeLimit: "12mb",
+    },
+  },
   partialPrefetching: true,
   images: {
     // Smallest formats first, for weak mobile data. Optimised on the Node server by sharp.

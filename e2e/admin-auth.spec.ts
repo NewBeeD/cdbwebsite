@@ -6,6 +6,8 @@ import { E2E_PASSWORD, E2E_USERS, type E2EUser } from "./support/config";
 async function signIn(page: Page, user: E2EUser, path = "/admin") {
   await page.goto(path);
   await expect(page).toHaveURL(/\/admin\/sign-in/);
+  // Type only once the form's script is running: a form sent before that comes back blank.
+  await page.waitForLoadState("networkidle");
   await page.getByLabel("Email address").fill(user.email);
   await page.getByLabel("Password").fill(E2E_PASSWORD);
   await page.getByRole("button", { name: "Sign in" }).click();
@@ -73,7 +75,7 @@ test.describe("roles", () => {
   });
 
   test("a wrong password is refused", async ({ page }) => {
-    await page.goto("/admin/sign-in");
+    await page.goto("/admin/sign-in", { waitUntil: "networkidle" });
     await page.getByLabel("Email address").fill(E2E_USERS.editor.email);
     await page.getByLabel("Password").fill("not-the-password");
     await page.getByRole("button", { name: "Sign in" }).click();

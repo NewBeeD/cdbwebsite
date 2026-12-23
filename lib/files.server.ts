@@ -55,3 +55,38 @@ export async function signedFileUrl(storagePath: string): Promise<string> {
   if (error || !data) throw error ?? new Error("No signed URL returned");
   return data.signedUrl;
 }
+
+// ---------------------------------------------------------------------------
+// Staff uploads (admin only: call after requireStaff)
+// ---------------------------------------------------------------------------
+
+/**
+ * Put a file in the private bucket. Paths are made by the server, never typed in.
+ * Sent as a Blob (a multipart upload, as a browser does): a raw Buffer body came out of the
+ * Next server text-decoded, which corrupts every image (found by e2e/money.spec.ts).
+ */
+export async function uploadFile(path: string, data: Buffer, contentType: string): Promise<void> {
+  const blob = new Blob([new Uint8Array(data)], { type: contentType });
+  const { error } = await createSupabaseAdminClient()
+    .storage.from(storageBucket())
+    .upload(path, blob, { contentType, upsert: false, cacheControl: "0" });
+  if (error) throw error;
+}
+
+/** Read a file from the private bucket (for staff pages and the redaction step). */
+export async function downloadFile(path: string): Promise<Buffer> {
+  const { data, error } = await createSupabaseAdminClient()
+    .storage.from(storageBucket())
+    .download(path);
+  if (error || !data) throw error ?? new Error("No file returned");
+  return Buffer.from(await data.arrayBuffer());
+}
+
+/** Remove files that are no longer referenced. Failures are logged, not thrown. */
+export async function removeFiles(paths: readonly string[]): Promise<void> {
+  if (!paths.length) return;
+  const { error } = await createSupabaseAdminClient()
+    .storage.from(storageBucket())
+    .remove([...paths]);
+  if (error) console.error("Removing stored files failed:", error.message);
+}

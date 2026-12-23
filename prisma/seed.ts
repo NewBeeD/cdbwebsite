@@ -565,8 +565,9 @@ async function main() {
   ] as const) {
     const book = bookBalanceCents(ledger, "campaign", monthEnd(day(month)));
     const bank = book + bankAdjust;
-    await as(U.treasurer, (tx) =>
-      tx.reconciliation.create({
+    // Prepared by the treasurer (the database works out the book balance itself)...
+    const draft = await as(U.treasurer, (tx) =>
+      tx.reconciliationDraft.create({
         data: {
           bucket: "campaign",
           month: day(month),
@@ -575,8 +576,23 @@ async function main() {
           differenceCents: bank - book,
           explanation,
           preparedById: U.treasurer,
-          checkedById: U.reviewer,
           isSample: true,
+        },
+      }),
+    );
+    // ...and checked by the reviewer, which copies the prepared figures across.
+    await as(U.reviewer, (tx) =>
+      tx.reconciliation.create({
+        data: {
+          draftId: draft.id,
+          bucket: draft.bucket,
+          month: draft.month,
+          bankBalanceCents: draft.bankBalanceCents,
+          bookBalanceCents: draft.bookBalanceCents,
+          differenceCents: draft.differenceCents,
+          explanation: draft.explanation,
+          preparedById: draft.preparedById,
+          checkedById: U.reviewer,
         },
       }),
     );

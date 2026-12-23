@@ -13,6 +13,9 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   reporter: process.env.CI ? "github" : "list",
+  // The test database is one in-memory Postgres serving every worker in turn, so a sign-in
+  // can take several seconds while other tests run. Give each check room for that.
+  expect: { timeout: 15_000 },
   use: {
     baseURL,
     trace: "on-first-retry",

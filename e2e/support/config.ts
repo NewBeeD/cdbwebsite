@@ -1,5 +1,5 @@
 // Shared settings for the end-to-end tests. The tests never touch the real Supabase project:
-// logins go to a fake Supabase Auth (fake-auth.ts) and data to an in-memory Postgres with
+// logins and files go to a fake Supabase Auth and Storage (fake-auth.ts) and data to an in-memory Postgres with
 // every migration applied (test-db.ts). Both are started by playwright.config.ts.
 
 export const E2E_PORT = Number(process.env.E2E_PORT ?? 3100);
@@ -21,10 +21,15 @@ export const E2E_BUILD_ENV = {
 export const E2E_RUNTIME_ENV = {
   ...E2E_BUILD_ENV,
   DATABASE_URL: TEST_DATABASE_URL,
+  // One connection: the in-memory database can mix up queries sent on several at once.
+  DATABASE_POOL_MAX: "1",
   SUPABASE_SECRET_KEY: "e2e-secret-key",
 };
 
 export const E2E_PASSWORD = "sample-password-123";
+
+/** The one code the fake authenticator app accepts. */
+export const E2E_TOTP_CODE = "123456";
 
 /** SAMPLE test logins. `staff: false` has a login but no staff record. */
 export const E2E_USERS = {
@@ -34,6 +39,7 @@ export const E2E_USERS = {
     displayName: "SAMPLE Editor",
     roles: ["editor"],
     staff: true,
+    twoFactor: false,
   },
   treasurer: {
     id: "e2e00000-0000-4000-8000-000000000002",
@@ -41,6 +47,7 @@ export const E2E_USERS = {
     displayName: "SAMPLE Treasurer",
     roles: ["treasurer"],
     staff: true,
+    twoFactor: false,
   },
   outsider: {
     id: "e2e00000-0000-4000-8000-000000000003",
@@ -48,6 +55,24 @@ export const E2E_USERS = {
     displayName: "SAMPLE Outsider",
     roles: [],
     staff: false,
+    twoFactor: false,
+  },
+  /** Money logins with an authenticator app already set up (code: E2E_TOTP_CODE). */
+  bookkeeper: {
+    id: "e2e00000-0000-4000-8000-000000000004",
+    email: "bookkeeper@e2e.test",
+    displayName: "SAMPLE Bookkeeper",
+    roles: ["treasurer"],
+    staff: true,
+    twoFactor: true,
+  },
+  checker: {
+    id: "e2e00000-0000-4000-8000-000000000005",
+    email: "checker@e2e.test",
+    displayName: "SAMPLE Board checker",
+    roles: ["board_member"],
+    staff: true,
+    twoFactor: true,
   },
 } as const;
 

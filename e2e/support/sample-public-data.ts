@@ -378,11 +378,20 @@ export async function seedPublicSample(db: PGlite): Promise<void> {
       [ids[2], rows[0].id, treasurer, SAMPLE_APPROVERS.reviewer],
     );
     // Book balance at 31 Oct: 1,500.00 + 540.00 - 13.50 fees - 320.00 = 1,706.50.
+    // The database works out the book balance; the bank figure is typed in.
+    const draft = await tx.query<{ id: string }>(
+      `INSERT INTO reconciliation_drafts (bucket, month, bank_balance_cents, book_balance_cents,
+         difference_cents, prepared_by, is_sample)
+       VALUES ('campaign', '2026-10-01', 170650, 0, 0, $1, true) RETURNING id`,
+      [treasurer],
+    );
     await tx.query(
-      `INSERT INTO reconciliations (bucket, month, bank_balance_cents, book_balance_cents,
-         difference_cents, prepared_by, checked_by, is_sample)
-       VALUES ('campaign', '2026-10-01', 170650, 170650, 0, $1, $2, true)`,
-      [treasurer, SAMPLE_APPROVERS.reviewer],
+      `INSERT INTO reconciliations (draft_id, checked_by, bucket, month, bank_balance_cents,
+         book_balance_cents, difference_cents, prepared_by)
+       SELECT id, $2, bucket, month, bank_balance_cents, book_balance_cents, difference_cents,
+              prepared_by
+       FROM reconciliation_drafts WHERE id = $1`,
+      [draft.rows[0].id, SAMPLE_APPROVERS.reviewer],
     );
   });
 

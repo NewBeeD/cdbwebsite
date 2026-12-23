@@ -30,7 +30,7 @@ export type PendingWork = {
   entriesTotal: number;
   /** This person's own entries, waiting for someone else. */
   ownWaiting: number;
-  /** Redacted receipts waiting to be approved for the public site. */
+  /** Redacted receipts added after their entry was approved, waiting for a second check. */
   receipts: number | null;
   /** Submitted events waiting for an editor. */
   events: number | null;
@@ -75,7 +75,13 @@ export async function getPendingWork(staff: Staff): Promise<PendingWork> {
       : 0,
     moneyRole
       ? db.document.count({
-          where: { kind: "receipt", redactedFromId: { not: null }, approvedAt: null },
+          // (Receipts on pending entries are approved with their entry.)
+          where: {
+            kind: "receipt",
+            redactedFromId: { not: null },
+            approvedAt: null,
+            transaction: { status: "approved" },
+          },
         })
       : null,
     contentRole ? db.event.count({ where: { approved: false } }) : null,

@@ -206,15 +206,16 @@ model User {
   createdAt   DateTime   @default(now()) @map("created_at") @db.Timestamptz
   updatedAt   DateTime   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
 
-  ledProjects         Project[]        @relation("ProjectLead")
-  createdTransactions Transaction[]    @relation("TxCreatedBy")
-  approvedTxs         Transaction[]    @relation("TxApprovedBy")
-  preparedRecs        Reconciliation[] @relation("RecPreparedBy")
-  checkedRecs         Reconciliation[] @relation("RecCheckedBy")
+  ledProjects         Project[]             @relation("ProjectLead")
+  createdTransactions Transaction[]         @relation("TxCreatedBy")
+  approvedTxs         Transaction[]         @relation("TxApprovedBy")
+  preparedRecs        Reconciliation[]      @relation("RecPreparedBy")
+  preparedRecDrafts   ReconciliationDraft[]
+  checkedRecs         Reconciliation[]      @relation("RecCheckedBy")
   updates             Update[]
   approvedEvents      Event[]
-  uploadedDocuments   Document[]       @relation("DocUploadedBy")
-  approvedDocuments   Document[]       @relation("DocApprovedBy")
+  uploadedDocuments   Document[]            @relation("DocUploadedBy")
+  approvedDocuments   Document[]            @relation("DocApprovedBy")
   recordedConsents    Consent[]
 
   @@map("users")
@@ -472,7 +473,35 @@ model Transaction {
   @@map("transactions")
 }
 
-/// Monthly check of the books against the bank statement. Append-only.
+/// A monthly bank check as the treasurer prepared it, waiting for a second person. The
+/// database works out the book balance itself (book_balance_cents()). Append-only: a wrong
+/// one is left unchecked and a new one prepared. Checking it creates a `Reconciliation`.
+model ReconciliationDraft {
+  id               String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  bucket           Bucket
+  /// First day of the month checked.
+  month            DateTime @db.Date
+  bankBalanceCents Int      @map("bank_balance_cents")
+  /// Set by the database from approved entries up to the month's end.
+  bookBalanceCents Int      @map("book_balance_cents")
+  differenceCents  Int      @map("difference_cents")
+  explanation      String?
+  /// The bank statement. Private, never public.
+  statementId      String?  @map("statement_id") @db.Uuid
+  preparedById     String   @map("prepared_by") @db.Uuid
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz
+  isSample         Boolean  @default(false) @map("is_sample")
+
+  preparedBy     User            @relation(fields: [preparedById], references: [id], onDelete: Restrict)
+  statement      Document?       @relation("RecDraftStatement", fields: [statementId], references: [id], onDelete: Restrict)
+  reconciliation Reconciliation?
+
+  @@index([bucket, month])
+  @@map("reconciliation_drafts")
+}
+
+/// Monthly check of the books against the bank statement, by two people. Append-only.
+/// Made only from a `ReconciliationDraft`: the database copies its figures across.
 model Reconciliation {
   id               String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   bucket           Bucket
@@ -489,11 +518,14 @@ model Reconciliation {
   checkedAt        DateTime @default(now()) @map("checked_at") @db.Timestamptz
   /// The bank statement PDF. Private, never public.
   statementId      String?  @map("statement_id") @db.Uuid
+  /// The prepared check this came from (required for new rows: database check).
+  draftId          String?  @unique @map("draft_id") @db.Uuid
   isSample         Boolean  @default(false) @map("is_sample")
 
-  preparedBy User      @relation("RecPreparedBy", fields: [preparedById], references: [id], onDelete: Restrict)
-  checkedBy  User      @relation("RecCheckedBy", fields: [checkedById], references: [id], onDelete: Restrict)
-  statement  Document? @relation("RecStatement", fields: [statementId], references: [id])
+  preparedBy User                 @relation("RecPreparedBy", fields: [preparedById], references: [id], onDelete: Restrict)
+  checkedBy  User                 @relation("RecCheckedBy", fields: [checkedById], references: [id], onDelete: Restrict)
+  statement  Document?            @relation("RecStatement", fields: [statementId], references: [id])
+  draft      ReconciliationDraft? @relation(fields: [draftId], references: [id], onDelete: Restrict)
 
   @@unique([bucket, month])
   @@map("reconciliations")
@@ -634,17 +666,18 @@ model Document {
   createdAt      DateTime     @default(now()) @map("created_at") @db.Timestamptz
   updatedAt      DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
 
-  redactedFrom    Document?        @relation("Redaction", fields: [redactedFromId], references: [id], onDelete: Restrict)
-  redactions      Document[]       @relation("Redaction")
-  transaction     Transaction?     @relation(fields: [transactionId], references: [id], onDelete: Restrict)
-  project         Project?         @relation(fields: [projectId], references: [id], onDelete: SetNull)
-  uploadedBy      User             @relation("DocUploadedBy", fields: [uploadedById], references: [id], onDelete: Restrict)
-  approvedBy      User?            @relation("DocApprovedBy", fields: [approvedById], references: [id], onDelete: Restrict)
-  milestones      Milestone[]      @relation("MilestoneProof")
-  advocacy        AdvocacyAction[] @relation("AdvocacyAttachment")
-  reconciliations Reconciliation[] @relation("RecStatement")
-  consents        Consent[]        @relation("ConsentEvidence")
-  photoConsent    Consent?         @relation("PhotoConsent", fields: [photoConsentId], references: [id], onDelete: Restrict)
+  redactedFrom    Document?             @relation("Redaction", fields: [redactedFromId], references: [id], onDelete: Restrict)
+  redactions      Document[]            @relation("Redaction")
+  transaction     Transaction?          @relation(fields: [transactionId], references: [id], onDelete: Restrict)
+  project         Project?              @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  uploadedBy      User                  @relation("DocUploadedBy", fields: [uploadedById], references: [id], onDelete: Restrict)
+  approvedBy      User?                 @relation("DocApprovedBy", fields: [approvedById], references: [id], onDelete: Restrict)
+  milestones      Milestone[]           @relation("MilestoneProof")
+  advocacy        AdvocacyAction[]      @relation("AdvocacyAttachment")
+  reconciliations Reconciliation[]      @relation("RecStatement")
+  recDrafts       ReconciliationDraft[] @relation("RecDraftStatement")
+  consents        Consent[]             @relation("ConsentEvidence")
+  photoConsent    Consent?              @relation("PhotoConsent", fields: [photoConsentId], references: [id], onDelete: Restrict)
 
   @@index([transactionId])
   @@map("documents")

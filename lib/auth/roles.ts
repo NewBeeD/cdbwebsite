@@ -34,6 +34,9 @@ export const ROLE_DESCRIPTIONS: Record<Role, string> = {
 /** Roles that must use two-factor login (an authenticator app code) on every sign-in. */
 export const TWO_FACTOR_ROLES: readonly Role[] = ["admin", "treasurer", "reviewer", "board_member"];
 
+/** Roles the database lets add money entries, receipts and bank checks. */
+export const MONEY_ENTRY_ROLES: readonly Role[] = ["admin", "treasurer"];
+
 /** Roles the database lets approve a money entry (never their own). */
 export const MONEY_APPROVER_ROLES: readonly Role[] = [
   "admin",
@@ -150,6 +153,22 @@ export function canApproveEntry(
   if (approver.id === entry.createdById) return false;
   if (entry.bucket === "fund") return approver.roles.includes("board_member");
   return hasAnyRole(approver.roles, MONEY_APPROVER_ROLES);
+}
+
+/** Whether this person may add money entries, corrections, receipts and bank checks. */
+export function canEnterMoney(roles: readonly Role[]): boolean {
+  return hasAnyRole(roles, MONEY_ENTRY_ROLES);
+}
+
+/**
+ * Whether this person may check a bank check someone else prepared (never their own;
+ * the Fund's books need a board member). Approving a redacted receipt follows the same rule.
+ */
+export function canCheckReconciliation(
+  checker: { id: string; roles: readonly Role[] },
+  draft: { preparedById: string; bucket: "campaign" | "fund" | "restricted" },
+): boolean {
+  return canApproveEntry(checker, { createdById: draft.preparedById, bucket: draft.bucket });
 }
 
 /** Roles in a fixed, readable order, without repeats. */

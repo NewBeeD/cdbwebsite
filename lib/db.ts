@@ -12,7 +12,11 @@ function createClient() {
   if (!connectionString) {
     throw new Error("DATABASE_URL is not set. Copy .env.example to .env and fill it in.");
   }
-  return new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
+  // DATABASE_POOL_MAX caps the connection pool. The e2e tests set it to 1: their in-memory
+  // database multiplexes connections and can mix up two queries sent at once. (So code
+  // inside withActor must use its `tx`, never getDb(), or it would wait for itself.)
+  const max = Number(process.env.DATABASE_POOL_MAX) || undefined;
+  return new PrismaClient({ adapter: new PrismaPg({ connectionString, max }) });
 }
 
 export function getDb(): PrismaClient {
