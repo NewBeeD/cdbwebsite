@@ -115,10 +115,13 @@ lib/                     server and shared logic; *.test.ts unit tests sit besid
   village-promises.ts    promises by village, exactly as the plan lists them
   every-dollar.ts        Every Dollar rules: ?books=/?project= views, PUBLIC_LEDGER_SQL (approved only; tested on PGlite), sums, admin share, CSV
   every-dollar.server.ts cached ledger + reconciliation reads
+<<<<<<< HEAD
   money-entry.ts         admin money rules (pure): parseEntry (form + CSV rows), parseCorrection, exact cents and rates, labels
   money-import.ts        spreadsheet import: CSV parser, column map, previewImport (rows become PENDING entries)
   money-admin.server.ts  admin money reads/writes: entries, corrections, receipts + redaction, approvals, bank checks; refusalMessage()
   redaction.ts, upload-images.ts  redaction boxes (pure); sharp: cleanImage (strips EXIF/GPS, re-encodes), burnBoxes, cleanStatement
+=======
+>>>>>>> 1de65e2762b33b95afa4bc54b3478da1e45d2f90
   plan.server.ts         a plan's linked projects (cached)
   projects.ts            tracker rules: URL filters (?village=&plan=&status=), status order, project money, volunteer totals
   projects.server.ts     tracker list and one project's page (cached; public data only, consent checked on read)
