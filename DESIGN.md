@@ -256,7 +256,7 @@ Two narrow brand palettes of one deep hull hue each over warm off-white, plus a 
 
 ## Typography
 
-**Display Font:** Big Shoulders Display (variable, Latin subset, self-hosted through `next/font/local`, `display: swap`), falling back to Arial Narrow and system-ui. A condensed sign-painter's face, applied through the `.paint` class at weight 800 with tabular lining figures. Campaign lettering is uppercase with 0.01em tracking; Fund lettering is mixed case with no tracking.
+**Display Font:** Big Shoulders Display (one static weight, 800, Latin-1 subset, 12 KB, self-hosted through `next/font/local`, `display: swap`; another weight needs a new font file), falling back to Arial Narrow and system-ui. A condensed sign-painter's face, applied through the `.paint` class at weight 800 with tabular lining figures. Campaign lettering is uppercase with 0.01em tracking; Fund lettering is mixed case with no tracking.
 
 **Body Font:** the phone's own system sans (system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans). Nothing to download; lining figures by default.
 
@@ -317,7 +317,7 @@ Solid painted planks you can press. 2px border, 4px corners, semibold system san
 - **ButtonLink** shares the look for navigation; **ShareOnWhatsApp** is a primary button that is a plain `wa.me` link with the page title, no script.
 
 ### Links
-Underlined action text, always: 1.5px underline at 0.2em offset, thickening to 3px on hover. External links add a small arrow icon and a spoken hint. A plain `<a>` (a jump to `#entry-12`, a file opening in a new tab) takes `LINK_CLASSES`: the CSS reset otherwise leaves it looking like ordinary text. A link standing on its own line (not inside a sentence) is at least 44px tall (`inline-flex min-h-11 items-center`). A link given no classes at all gets the same paint from the base styles, so it never reads as plain text; any class opts it out, so a styled link must carry `LINK_CLASSES` or a button look.
+Underlined action text, always: 1.5px underline at 0.2em offset, thickening to 3px on hover. External links add a small arrow icon and a spoken hint. A plain `<a>` (a jump to `#entry-12`, a file opening in a new tab) takes `LINK_CLASSES` (the `.link` class): the CSS reset otherwise leaves it looking like ordinary text. A link standing on its own line (not inside a sentence) is at least 44px tall (`inline-flex min-h-11 items-center`). A link given no classes at all gets the same paint from the base styles, so it never reads as plain text; any class opts it out, so a styled link must carry `LINK_CLASSES` or a button look. Links, buttons (`.btn` + `.btn-md`/`.btn-sm` + `.btn-primary`/`.btn-secondary`/`.btn-quiet`) and tags (`.tag`) are named component classes in `app/globals.css`, not long utility strings, because every class string is sent twice per page (HTML and React payload); utilities next to them still win.
 
 ### Cards
 A ruled panel: 2px soft-rule border, 4px corners, 16px padding, ground or sun-bleached fill, no shadow. May carry a registration code above its content. Never nest one card in another.

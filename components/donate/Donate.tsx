@@ -1,4 +1,4 @@
-import NextLink from "next/link";
+import NextLink from "@/components/ui/NextLink";
 import { connection } from "next/server";
 import type { ReactNode } from "react";
 import { Todo } from "@/components/content/Marks";

@@ -15,6 +15,7 @@ import {
   PHOTO_STAGE_LABELS,
   volunteerTotals,
 } from "@/lib/projects";
+import { photoSources } from "@/lib/photo-src";
 import type { ProjectPage } from "@/lib/projects.server";
 import { FUND_HREF, SITE } from "@/lib/site";
 
@@ -403,10 +404,11 @@ export function Photos({ project }: { project: ProjectPage }) {
                     <li key={p.id}>
                       <figure>
                         <a href={`/files/${p.id}`} className="block">
-                          {/* Served through /files (a checked, short-lived link), so not next/image. */}
+                          {/* Served through /files (a checked, short-lived link), so not next/image; WebP copies sized for the grid. */}
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
-                            src={`/files/${p.id}`}
+                            {...photoSources(p.id)}
+                            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                             alt={p.caption ?? p.title}
                             loading="lazy"
                             decoding="async"

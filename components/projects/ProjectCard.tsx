@@ -1,4 +1,4 @@
-import NextLink from "next/link";
+import NextLink from "@/components/ui/NextLink";
 import { ActionTally, Card, ProgressBar, SampleTag, StatusBadge } from "@/components/ui";
 import { PinIcon } from "@/components/ui/icons";
 import { placeLabel, toDesignStatus, type DbProjectStatus, type Village } from "@/lib/places";

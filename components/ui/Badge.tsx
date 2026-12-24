@@ -79,16 +79,7 @@ export function StatusBadge({ status, reason, className }: StatusBadgeProps) {
 
 /** A plain label tag, e.g. SAMPLE. Outlined in ink, never coloured. */
 export function Tag({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <span
-      className={cx(
-        "inline-flex items-center rounded-sm border-[1.5px] border-ink px-1.5 align-middle text-xs font-bold tracking-[0.08em] uppercase",
-        className,
-      )}
-    >
-      {children}
-    </span>
-  );
+  return <span className={cx("tag", className)}>{children}</span>;
 }
 
 export function SampleTag({ className }: { className?: string }) {

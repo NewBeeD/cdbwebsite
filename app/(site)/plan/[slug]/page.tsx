@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import NextLink from "next/link";
+import NextLink from "@/components/ui/NextLink";
 import { notFound } from "next/navigation";
 import { DraftNotice } from "@/components/content/DraftNotice";
 import { SampleNotice } from "@/components/content/SampleNotice";

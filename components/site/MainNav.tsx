@@ -1,6 +1,6 @@
 "use client";
 
-import NextLink from "next/link";
+import NextLink from "@/components/ui/NextLink";
 import { usePathname } from "next/navigation";
 import { Tabs } from "@/components/ui";
 import { cx } from "@/lib/cx";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import NextLink from "next/link";
+import NextLink from "@/components/ui/NextLink";
 import { PageFoot, PageHeader } from "@/components/site";
 import { POLICIES } from "@/content/policies";
 import { newestDate } from "@/lib/last-updated";

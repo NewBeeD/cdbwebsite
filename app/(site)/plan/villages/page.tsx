@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import NextLink from "next/link";
+import NextLink from "@/components/ui/NextLink";
 import { DraftNotice } from "@/components/content/DraftNotice";
 import { Todo } from "@/components/content/Marks";
 import { Kweyol, PageFoot, PageHeader } from "@/components/site";

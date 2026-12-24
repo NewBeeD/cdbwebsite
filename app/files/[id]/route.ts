@@ -1,10 +1,12 @@
 import { connection, type NextRequest } from "next/server";
-import { findPublicFile, signedFileUrl } from "@/lib/files.server";
+import { findPublicFile, signedPhotoUrl } from "@/lib/files.server";
+import { photoWidthFrom } from "@/lib/photo-src";
 
 // A public file (an approved project photo, a copy of a letter, a redacted receipt): checks
 // it may be shown, then redirects to a short-lived signed link in the private bucket.
 // Anything else, including files that were public and no longer are, is a plain 404.
-export async function GET(_req: NextRequest, ctx: RouteContext<"/files/[id]">) {
+// ?w=480 or ?w=960 asks for a photo's lighter WebP copy (the same checks apply).
+export async function GET(req: NextRequest, ctx: RouteContext<"/files/[id]">) {
   await connection();
   const { id } = await ctx.params;
   const text = (body: string, status: number) =>
@@ -23,7 +25,10 @@ export async function GET(_req: NextRequest, ctx: RouteContext<"/files/[id]">) {
   if (!file) return text("No such file.", 404);
 
   try {
-    const url = await signedFileUrl(file.storagePath);
+    const width = file.mimeType.startsWith("image/")
+      ? photoWidthFrom(req.nextUrl.searchParams.get("w"))
+      : null;
+    const url = await signedPhotoUrl(file.storagePath, width);
     return new Response(null, {
       status: 302,
       // Cache the redirect for less time than the signed link lasts.

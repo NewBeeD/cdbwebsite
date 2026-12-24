@@ -6,14 +6,17 @@ import { SITE, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 /*
- * The one downloaded face: Big Shoulders Display (variable, Latin subset,
- * self-hosted). It paints names, project codes and big numbers only;
- * everything you read is in the phone's own system font.
+ * The one downloaded face: Big Shoulders Display, self-hosted. It paints names,
+ * project codes and big numbers only; everything you read is in the phone's own
+ * system font. `.paint` uses one weight, so the file is the variable font fixed
+ * at 800 and cut to Latin-1 plus dashes, quotes, bullet, ellipsis and euro
+ * (subset-font / harfbuzz, wght=800): 12 KB instead of 35 KB on slow data.
+ * Another weight or script needs a new file, not a CSS change.
  */
 const paintFont = localFont({
-  src: "./fonts/big-shoulders-display-latin.woff2",
+  src: "./fonts/big-shoulders-display-800.woff2",
   variable: "--font-big-shoulders",
-  weight: "100 900",
+  weight: "800",
   display: "swap",
 });
 

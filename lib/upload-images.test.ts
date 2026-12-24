@@ -1,7 +1,15 @@
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { parseBoxes, toPixelBoxes } from "./redaction";
-import { burnBoxes, cleanImage, cleanStatement, UploadProblem } from "./upload-images";
+import { photoSources, photoWidthFrom } from "./photo-src";
+import {
+  burnBoxes,
+  cleanImage,
+  cleanStatement,
+  photoVariantPath,
+  photoVariants,
+  UploadProblem,
+} from "./upload-images";
 
 /** A white test photo carrying EXIF with a GPS position and a camera name. */
 async function photoWithLocation(width = 400, height = 200): Promise<Buffer> {
@@ -73,5 +81,37 @@ describe("cleanStatement", () => {
     expect(await cleanStatement(pdf)).toMatchObject({ mimeType: "application/pdf", ext: "pdf" });
     const photo = await cleanStatement(await photoWithLocation());
     expect(photo.mimeType).toBe("image/jpeg");
+  });
+});
+
+describe("photo copies for public pages", () => {
+  it("makes WebP copies at 480 and 960px, never larger than the photo", async () => {
+    const photo = await cleanImage(await photoWithLocation(2000, 1500));
+    const copies = await photoVariants(photo.data);
+    expect(copies.map((c) => c.width)).toEqual([480, 960]);
+    for (const c of copies) {
+      const meta = await sharp(c.data).metadata();
+      expect(meta.format).toBe("webp");
+      expect(meta.width).toBe(c.width);
+      expect(meta.exif).toBeUndefined();
+      expect(c.data.length).toBeLessThan(photo.data.length);
+    }
+    const small = await cleanImage(await photoWithLocation(300, 200));
+    for (const c of await photoVariants(small.data)) {
+      expect((await sharp(c.data).metadata()).width).toBe(300);
+    }
+  });
+
+  it("stores copies beside the original and links them by width", () => {
+    expect(photoVariantPath("photos/projects/p/abc.jpg", 480)).toBe(
+      "photos/projects/p/abc-w480.webp",
+    );
+    expect(photoWidthFrom("960")).toBe(960);
+    expect(photoWidthFrom("2000")).toBeNull();
+    expect(photoWidthFrom(null)).toBeNull();
+    expect(photoSources("id-1")).toEqual({
+      src: "/files/id-1?w=480",
+      srcSet: "/files/id-1?w=480 480w, /files/id-1?w=960 960w",
+    });
   });
 });

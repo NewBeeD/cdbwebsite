@@ -1,4 +1,5 @@
 import sharp, { type Metadata } from "sharp";
+import { PHOTO_WIDTHS, type PhotoWidth } from "./photo-src";
 import { toPixelBoxes, type Box } from "./redaction";
 
 /**
@@ -37,6 +38,33 @@ export async function cleanImage(input: Buffer): Promise<CleanImage> {
     .jpeg({ quality: 82 })
     .toBuffer({ resolveWithObject: true });
   return { data, width: info.width, height: info.height, mimeType: "image/jpeg" };
+}
+
+/*
+ * Public photos are shown small (a grid on a phone), so each one also gets lighter copies
+ * at PHOTO_WIDTHS (lib/photo-src.ts), as WebP: a 960px WebP is a fraction of the 2000px
+ * JPEG on weak data. The JPEG stays the full-size original behind the photo's link.
+ */
+
+/** Where a photo's copy at one width is stored, next to the original JPEG. */
+export function photoVariantPath(path: string, width: PhotoWidth): string {
+  return `${path.replace(/\.jpe?g$/i, "")}-w${width}.webp`;
+}
+
+/** The smaller copies of a cleaned photo (never larger than the photo itself). */
+export async function photoVariants(
+  input: Buffer,
+): Promise<{ width: PhotoWidth; data: Buffer; mimeType: "image/webp" }[]> {
+  return Promise.all(
+    PHOTO_WIDTHS.map(async (width) => ({
+      width,
+      data: await sharp(input)
+        .resize({ width, withoutEnlargement: true })
+        .webp({ quality: 72 })
+        .toBuffer(),
+      mimeType: "image/webp" as const,
+    })),
+  );
 }
 
 /** A new JPEG with solid black boxes burned in. The input is a cleaned image. */

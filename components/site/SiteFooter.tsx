@@ -49,10 +49,7 @@ export function SiteFooter() {
             ) : null}
             <li>
               {/* Plain HTML outside the app, so a plain link (a full page load). */}
-              <a
-                href={EMERGENCY_HREF}
-                className="inline-flex min-h-11 items-center font-medium text-action underline decoration-[1.5px] underline-offset-[0.2em] hover:text-action-hover hover:decoration-[3px]"
-              >
+              <a href={EMERGENCY_HREF} className="link inline-flex min-h-11 items-center">
                 Emergency information (very light page)
               </a>
             </li>

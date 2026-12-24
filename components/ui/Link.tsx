@@ -1,4 +1,4 @@
-import NextLink from "next/link";
+import NextLink from "./NextLink";
 import type { ComponentProps } from "react";
 import { cx } from "@/lib/cx";
 import { ExternalIcon } from "./icons";
@@ -10,10 +10,10 @@ type LinkProps = ComponentProps<typeof NextLink> & {
 
 /**
  * The text-link paint, for a plain <a> (a jump to #entry-12, a file that opens in a new tab).
- * Without it the CSS reset leaves a bare <a> looking like ordinary text.
+ * Without it the CSS reset leaves a bare <a> looking like ordinary text. The paint is the
+ * .link class in app/globals.css.
  */
-export const LINK_CLASSES =
-  "font-medium text-action underline decoration-[1.5px] underline-offset-[0.2em] hover:text-action-hover hover:decoration-[3px]";
+export const LINK_CLASSES = "link";
 
 /** Underlined text link in action paint. Always underlined: never colour alone. */
 export function Link({ external = false, className, children, ...rest }: LinkProps) {

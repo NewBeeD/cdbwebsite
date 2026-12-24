@@ -7,6 +7,8 @@ const PHONE = { ...devices["Pixel 5"], viewport: { width: 360, height: 740 } };
 const DESKTOP = { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } };
 /** Specs that change public data other specs count (or switch emergency mode on). */
 const WRITES = ["**/content-admin.spec.ts", "**/reports.spec.ts", "**/emergency-admin.spec.ts"];
+/** Page weight and timings on slow 3G (Prompt 5.2): run alone, last. */
+const PERF = ["**/performance.spec.ts"];
 
 // Tests run against the production build (the same standalone server Render runs), built by
 // `npm run test:e2e` with the fake Supabase Auth baked in (scripts/build-e2e.ts).
@@ -29,12 +31,12 @@ export default defineConfig({
     {
       // A cheap Android phone opening a WhatsApp link.
       name: "phone",
-      testIgnore: WRITES,
+      testIgnore: [...WRITES, ...PERF],
       use: PHONE,
     },
     {
       name: "desktop",
-      testIgnore: WRITES,
+      testIgnore: [...WRITES, ...PERF],
       use: DESKTOP,
     },
     // Specs that add public content (new projects, published posts) run once the others are
@@ -58,6 +60,17 @@ export default defineConfig({
       // One spec file at a time too: emergency-admin and content-admin both save site settings.
       workers: 1,
       use: DESKTOP,
+    },
+    // A mid-range Android phone on slow 3G (the spec throttles the line and the CPU). Last
+    // and alone, so its timings aren't shared with other tests. On its own:
+    // `npx playwright test --project=perf --no-deps`.
+    {
+      name: "perf",
+      testMatch: PERF,
+      dependencies: ["desktop-writes"],
+      fullyParallel: false,
+      workers: 1,
+      use: PHONE,
     },
   ],
   webServer: [

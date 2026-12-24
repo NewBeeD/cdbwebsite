@@ -257,6 +257,49 @@
 }
 
 @layer components {
+  /*
+   * Text links and buttons as named classes, not long utility strings: each one appears
+   * dozens of times a page, and every class string is sent twice (in the HTML and again in
+   * the React payload), so short names keep pages light on weak data (Prompt 5.2).
+   * Utilities still win over these, so a className next to them adjusts as before.
+   */
+  .link {
+    @apply font-medium text-action underline decoration-[1.5px] underline-offset-[0.2em] hover:text-action-hover hover:decoration-[3px];
+  }
+
+  /* Action paint is for things you can press; every size keeps a 44px+ touch target. */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border-2 font-semibold no-underline;
+    @apply transition-[background-color,border-color,color,transform] duration-[var(--dur-fast)] ease-out;
+    @apply active:translate-y-px;
+    @apply aria-disabled:cursor-not-allowed aria-disabled:border-rule-soft aria-disabled:bg-ground-2 aria-disabled:text-ink-muted aria-disabled:active:translate-y-0;
+    @apply disabled:cursor-not-allowed disabled:border-rule-soft disabled:bg-ground-2 disabled:text-ink-muted disabled:active:translate-y-0;
+  }
+  .btn-md {
+    @apply min-h-12 px-5 py-2 text-base;
+  }
+  .btn-sm {
+    @apply min-h-11 px-4 py-1.5 text-sm;
+  }
+  .btn-primary {
+    @apply border-action bg-action text-on-action hover:border-action-hover hover:bg-action-hover;
+  }
+  .btn-secondary {
+    @apply border-action bg-ground text-action hover:bg-ground-2;
+  }
+  .btn-quiet {
+    @apply border-transparent bg-transparent text-action underline hover:bg-ground-2;
+  }
+  /* A disabled button keeps its muted paint whatever its variant (as the utilities did). */
+  .btn:is(:disabled, [aria-disabled="true"]) {
+    @apply border-rule-soft bg-ground-2 text-ink-muted;
+  }
+
+  /* A plain label tag, e.g. SAMPLE: outlined in ink, never coloured. */
+  .tag {
+    @apply inline-flex items-center rounded-sm border-[1.5px] border-ink px-1.5 align-middle text-xs font-bold tracking-[0.08em] uppercase;
+  }
+
   /* Sign-painted lettering: names, registration codes, big numbers. Never body text. */
   .paint {
     font-family: var(--font-paint);

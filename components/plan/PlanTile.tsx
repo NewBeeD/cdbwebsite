@@ -1,4 +1,4 @@
-import NextLink from "next/link";
+import NextLink from "@/components/ui/NextLink";
 import { Card, SampleTag } from "@/components/ui";
 import { PinIcon } from "@/components/ui/icons";
 import type { PlanMeta } from "@/lib/manifesto";

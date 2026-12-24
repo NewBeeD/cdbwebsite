@@ -1,6 +1,8 @@
 import "server-only";
 import { getDb } from "./db";
 import { createSupabaseAdminClient } from "./supabase/admin";
+import { PHOTO_WIDTHS, type PhotoWidth } from "./photo-src";
+import { photoVariantPath, photoVariants } from "./upload-images";
 
 // Files live in one PRIVATE Supabase Storage bucket. Nothing in it is reachable directly:
 // the public sees a file only through /files/<id>, which checks the documents table first
@@ -73,6 +75,33 @@ export async function uploadFile(path: string, data: Buffer, contentType: string
   if (error) throw error;
 }
 
+/**
+ * Store a cleaned photo and its smaller WebP copies (photoVariants). The copies are a
+ * convenience: if one fails to save, the page falls back to the original.
+ */
+export async function uploadPhoto(path: string, data: Buffer, contentType: string): Promise<void> {
+  await uploadFile(path, data, contentType);
+  try {
+    for (const v of await photoVariants(data)) {
+      await uploadFile(photoVariantPath(path, v.width), v.data, v.mimeType);
+    }
+  } catch (error) {
+    console.error("Saving the smaller copies of a photo failed:", error);
+  }
+}
+
+/** A signed link to a photo's copy at one width, or to the original if it has none. */
+export async function signedPhotoUrl(storagePath: string, width: PhotoWidth | null) {
+  if (width && /\.jpe?g$/i.test(storagePath)) {
+    try {
+      return await signedFileUrl(photoVariantPath(storagePath, width));
+    } catch {
+      // Uploaded before copies were made (or the copy failed): the original will do.
+    }
+  }
+  return signedFileUrl(storagePath);
+}
+
 /** Read a file from the private bucket (for staff pages and the redaction step). */
 export async function downloadFile(path: string): Promise<Buffer> {
   const { data, error } = await createSupabaseAdminClient()
@@ -85,8 +114,10 @@ export async function downloadFile(path: string): Promise<Buffer> {
 /** Remove files that are no longer referenced. Failures are logged, not thrown. */
 export async function removeFiles(paths: readonly string[]): Promise<void> {
   if (!paths.length) return;
-  const { error } = await createSupabaseAdminClient()
-    .storage.from(storageBucket())
-    .remove([...paths]);
+  // A photo's smaller copies go with it (removing a copy that was never made is harmless).
+  const all = paths.flatMap((p) =>
+    /\.jpe?g$/i.test(p) ? [p, ...PHOTO_WIDTHS.map((w) => photoVariantPath(p, w))] : [p],
+  );
+  const { error } = await createSupabaseAdminClient().storage.from(storageBucket()).remove(all);
   if (error) console.error("Removing stored files failed:", error.message);
 }

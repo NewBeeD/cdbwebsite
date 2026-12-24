@@ -178,6 +178,14 @@ test("projects: editor sets up, lead ticks a milestone and posts news with conse
   const file = await visitor.request.get(src!, { maxRedirects: 0 });
   expect(file.status()).toBe(302);
   expect(file.headers().location).toMatch(/\/storage\/v1\/object\/sign\//);
+  // On the page it is a light WebP copy sized for the grid (Prompt 5.2), and the photo's
+  // link is still the full-size original.
+  expect(src).toMatch(/\?w=480$/);
+  expect(await img.getAttribute("srcset")).toContain("?w=960 960w");
+  const copy = await visitor.request.get(src!);
+  expect(copy.headers()["content-type"]).toBe("image/webp");
+  const original = await visitor.request.get(src!.replace(/\?w=\d+$/, ""));
+  expect(original.headers()["content-type"]).toBe("image/jpeg");
   // Never the names from the consent record.
   await expect(visitor.getByText("SAMPLE Volunteer A")).toHaveCount(0);
   await visitor.close();

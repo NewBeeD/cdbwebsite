@@ -1,3 +1,4 @@
+import { photoSources } from "@/lib/photo-src";
 import type { PublicPhoto } from "@/lib/public-photos";
 
 /** A news post's public photos: small, lazy, each one a link to the full size. */
@@ -11,7 +12,8 @@ export function UpdatePhotos({ photos }: { photos: readonly PublicPhoto[] }) {
             <a href={`/files/${p.id}`} className="block">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={`/files/${p.id}`}
+                {...photoSources(p.id)}
+                sizes="(min-width: 640px) 33vw, 50vw"
                 alt={p.caption ?? "Photo from this update"}
                 loading="lazy"
                 decoding="async"

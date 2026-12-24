@@ -1,4 +1,4 @@
-import NextLink from "next/link";
+import NextLink from "@/components/ui/NextLink";
 import { Suspense } from "react";
 import { BigTextToggle, PaintedBand } from "@/components/ui";
 import { SITE } from "@/lib/site";

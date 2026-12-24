@@ -17,7 +17,7 @@ import type {
 } from "./content-admin";
 import { AUDIT_PAGE_SIZE, auditRange, slugify } from "./content-admin";
 import { getDb, withActor, type DbTx } from "./db";
-import { removeFiles, uploadFile } from "./files.server";
+import { removeFiles, uploadFile, uploadPhoto } from "./files.server";
 import type { CleanImage } from "./upload-images";
 
 // The content admin's reads and writes (Prompt 4.2). Every write runs through withActor, so
@@ -359,7 +359,7 @@ export async function markMilestoneDone(
   photo: { image: CleanImage; details: PhotoInput } | null,
 ) {
   const path = photo ? `photos/projects/${randomUUID()}.jpg` : null;
-  if (photo && path) await uploadFile(path, photo.image.data, photo.image.mimeType);
+  if (photo && path) await uploadPhoto(path, photo.image.data, photo.image.mimeType);
   try {
     return await withActor(staff.id, async (tx) => {
       const m = await milestoneProject(tx, staff, milestoneId);
@@ -565,7 +565,7 @@ export async function addPhoto(
     "projectId" in target
       ? `photos/projects/${target.projectId}/${randomUUID()}.jpg`
       : `photos/updates/${target.updateId}/${randomUUID()}.jpg`;
-  await uploadFile(path, image.data, image.mimeType);
+  await uploadPhoto(path, image.data, image.mimeType);
   try {
     return await withActor(staff.id, async (tx) => {
       if ("projectId" in target) {
@@ -642,7 +642,11 @@ export async function unpublishDocument(staff: Staff, documentId: string) {
 async function deleteDocumentRows(tx: DbTx, ids: readonly string[]): Promise<string[]> {
   if (!ids.length) return [];
   const docs = await tx.document.findMany({
-    where: { id: { in: [...ids] }, kind: { notIn: ["receipt", "bank_statement"] }, reportMonth: null },
+    where: {
+      id: { in: [...ids] },
+      kind: { notIn: ["receipt", "bank_statement"] },
+      reportMonth: null,
+    },
     select: { id: true, storagePath: true },
   });
   const found = docs.map((d) => d.id);
