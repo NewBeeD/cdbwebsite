@@ -25,11 +25,13 @@ type TabsProps = {
 export function Tabs({ label, items, className }: TabsProps) {
   return (
     <nav aria-label={label} className={cx("w-full", className)}>
-      <ul className="flex flex-wrap gap-x-1 border-b-2 border-rule-soft">
+      {/* Each tab carries its own piece of the rule, and the last item stretches it to the edge,
+          so when the tabs wrap on a narrow phone every row still sits on a rule. */}
+      <ul className="flex flex-wrap">
         {items.map((t) => {
           const Anchor = t.plain ? "a" : NextLink;
           return (
-            <li key={t.href}>
+            <li key={t.href} className="border-b-2 border-rule-soft pe-1">
               <Anchor
                 href={t.href}
                 aria-current={t.current ? "page" : undefined}
@@ -51,6 +53,7 @@ export function Tabs({ label, items, className }: TabsProps) {
             </li>
           );
         })}
+        <li aria-hidden="true" className="flex-1 border-b-2 border-rule-soft" />
       </ul>
     </nav>
   );

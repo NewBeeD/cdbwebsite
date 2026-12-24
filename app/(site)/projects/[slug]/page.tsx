@@ -168,7 +168,9 @@ async function ProjectContent({ slug }: { slug: string }) {
       <HelpButtons project={project} className="mt-12" />
 
       <p className="mt-8">
-        <Link href="/projects">Back to every project</Link>
+        <Link href="/projects" className="min-h-11 items-center">
+          Back to every project
+        </Link>
       </p>
 
       <PageFoot

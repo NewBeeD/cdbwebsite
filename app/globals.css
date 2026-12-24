@@ -279,16 +279,27 @@
     .stack-table td {
       display: flex;
       justify-content: space-between;
+      /* The label lines up with the first line of the value, even a 44px link. */
+      align-items: baseline;
       gap: 1rem;
       padding: 0.5rem 0;
       text-align: right;
       border: 0;
+    }
+    /* The value gives way instead: it wraps, even a long name in big text at 320px. */
+    .stack-table td > * {
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
     .stack-table td + td {
       border-top: 1px solid var(--c-rule-soft);
     }
     .stack-table td::before {
       content: attr(data-label);
+      /* A short label keeps its width ("Paid to" never breaks onto two lines); a long one
+         ("Project gifts account") wraps within half the row so the value still fits. */
+      flex-shrink: 0;
+      max-width: 50%;
       text-align: left;
       font-weight: 600;
       color: var(--c-ink-muted);

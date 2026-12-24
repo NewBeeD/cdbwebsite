@@ -184,9 +184,9 @@ export function AdvocacyLog({ project }: { project: ProjectPage }) {
           reply.
         </EmptyState>
       ) : (
-        <ol className="max-w-[70ch] space-y-4">
+        <ol className="max-w-[70ch] divide-y-2 divide-rule-soft border-y-2 border-rule-soft">
           {project.advocacy.map((a) => (
-            <li key={a.id} className="border-s-4 border-rule ps-4">
+            <li key={a.id} className="py-4">
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
                 <When day={a.takenOn} className="font-semibold tabular-nums" />
                 <Tag>{ADVOCACY_TYPE_LABELS[a.type]}</Tag>
@@ -275,8 +275,9 @@ export function MoneyBox({ project }: { project: ProjectPage }) {
               "No money in or out for this project yet."
             ) : (
               <Link href={href} prefetch={false} className="min-h-11 items-center">
-                See all {m.entries} {m.entries === 1 ? "entry" : "entries"} for this project on
-                Every Dollar
+                {m.entries === 1
+                  ? "See this project’s 1 entry on Every Dollar"
+                  : `See all ${m.entries} entries for this project on Every Dollar`}
               </Link>
             )}
           </p>
@@ -288,7 +289,7 @@ export function MoneyBox({ project }: { project: ProjectPage }) {
 
 function Figure({ label, note, children }: { label: string; note?: string; children: ReactNode }) {
   return (
-    <div className="border-b-2 border-rule-soft px-4 py-3 even:border-s-2 sm:border-b-0 sm:even:border-s-0">
+    <div className="border-rule-soft px-4 py-3 even:border-s-2 nth-[-n+2]:border-b-2 sm:even:border-s-0 sm:nth-[-n+2]:border-b-0">
       <dt className="text-sm text-ink-muted">{label}</dt>
       <dd className="mt-0.5 text-lg">
         {children}
@@ -316,7 +317,7 @@ export function Timeline({ project, now }: { project: ProjectPage; now: Date }) 
     <DetailSection id="timeline" title="Timeline">
       <dl className="grid max-w-[65ch] gap-3 sm:grid-cols-3">
         {rows.map(([label, day, none]) => (
-          <div key={label} className="border-s-4 border-rule ps-3">
+          <div key={label} className="border-t-2 border-rule pt-2">
             <dt className="text-sm text-ink-muted">{label}</dt>
             <dd className="font-semibold">
               {day ? (
@@ -437,9 +438,9 @@ export function UpdatesLog({ project }: { project: ProjectPage }) {
       {project.updates.length === 0 ? (
         <p className="text-ink-muted">No updates posted yet.</p>
       ) : (
-        <ol className="max-w-[65ch] space-y-5">
+        <ol className="max-w-[65ch] divide-y-2 divide-rule-soft border-y-2 border-rule-soft">
           {project.updates.map((u) => (
-            <li key={u.slug} className="border-s-4 border-rule ps-4">
+            <li key={u.slug} className="py-5">
               <p className="flex flex-wrap items-center gap-2 text-sm text-ink-muted">
                 <time dateTime={u.publishedAt.toISOString()} className="font-semibold text-ink">
                   {formatDate(u.publishedAt)}

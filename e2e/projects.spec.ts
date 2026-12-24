@@ -92,7 +92,7 @@ test("a project page has every part of the plan, in honest words", async ({ page
   const money = page.getByRole("region", { name: "Money" });
   await expect(money).toContainText("EC$5,000.00");
   await expect(money).toContainText("EC$350.00 in gifts of goods and time");
-  await expect(money.getByRole("link", { name: /See all 1 entry/ })).toHaveAttribute(
+  await expect(money.getByRole("link", { name: /See this project’s 1 entry/ })).toHaveAttribute(
     "href",
     "/every-dollar?project=sample-e2e-court",
   );

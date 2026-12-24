@@ -41,10 +41,7 @@ export async function DonateSteps({ searchParams }: { searchParams: SearchParams
   return (
     <>
       {thanks ? (
-        <p
-          role="status"
-          className="mb-8 rounded-md border-2 border-hull bg-ground-2 px-4 py-3"
-        >
+        <p role="status" className="mb-8 rounded-md border-2 border-hull bg-ground-2 px-4 py-3">
           <strong>Thank you.</strong> Your gift shows on Every Dollar once the treasurer has entered
           it and a second person has approved it.
         </p>
@@ -167,7 +164,7 @@ function HowToGive({ choice }: { choice: DonateChoice }) {
   const forValue = choice.kind === "campaign" ? "campaign" : choice.project.slug;
 
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className="grid gap-x-8 gap-y-8 lg:grid-cols-2">
       <Way title="By bank transfer">
         {account ? (
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
@@ -242,7 +239,8 @@ function HowToGive({ choice }: { choice: DonateChoice }) {
 
 function Way({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="rounded-md border-2 border-rule-soft bg-ground px-4 py-4">
+    // A ruled section, not a box: the notes and reference box inside it stay the only boxes.
+    <section className="border-t-2 border-rule pt-4">
       <h3 className="mb-2 text-xl font-bold">{title}</h3>
       {children}
     </section>

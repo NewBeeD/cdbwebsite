@@ -326,13 +326,13 @@ A ruled panel: 2px soft-rule border, 4px corners, 16px padding, ground or sun-bl
 Filters are links, so each choice is a shareable URL and works without JavaScript. 44px tall, 2px rule border, 4px corners, 15px semibold. Hover turns border and text to action. Selected fills with action paint and shows a tick, so the choice reads without colour. Counts sit in parentheses in regular weight.
 
 ### Tabs
-Tabs are links: each tab is its own URL. 48px tall, 12px sides, on a 2px soft-rule baseline. Current: 4px hull underline, bold ink, `aria-current`. Others: muted ink, rule-coloured underline on hover. Counts sit in a small sun-bleached box.
+Tabs are links: each tab is its own URL. 48px tall, 12px sides, on a 2px soft-rule baseline; when they wrap on a narrow phone, every row sits on its own piece of the rule. Current: 4px hull underline, bold ink, `aria-current`. Others: muted ink, rule-coloured underline on hover. Counts sit in a small sun-bleached box.
 
 ### Status marks
 A 28px painted plate holding a 16px icon, then the label in bold ink with no box around it, so it never looks like a button. The plate's shape carries the stage: dashed outline (Idea), solid outline (Planning), filled (Seeking funds, In progress), filled with an extra outline frame (Completed), filled and hatched (On hold, always followed by its reason), round outline (Advocating). Shared by both brands.
 
 ### Progress bar (signature)
-Calculated from milestones only; there is no way to pass a percentage. A painted percentage above (display size), "3 of 5 done" opposite; then a 28px track (16px in lists) with a 2px data border and one segment per milestone, sized by weight or shared equally, painted solid when done and hatched when not. Beneath it a native disclosure, "Why 60%? Tap to see each step", lists every milestone with a small tick plate and its date. With no milestones the track is all hatch with a plain sentence saying why.
+Calculated from milestones only; there is no way to pass a percentage. A painted percentage above (display size), "3 of 5 done" opposite; then a 28px track (16px in lists) with a 2px data border and one segment per milestone, sized by weight or shared equally, painted solid when done and hatched when not. Beneath it a native disclosure, "Why 60%? Tap to see each step", lists every milestone with a small tick plate and its date. With no milestones there is no track at all (an empty one would read as 0%), only a plain sentence saying why.
 
 ### Action tally
 For advocating projects, in place of a bar: a painted count, "actions taken, last one 12 Jan", and a disclosure listing every action by date.
@@ -378,6 +378,7 @@ The band is the hull colour with an 8px pinstripe below, 12px by 16px padding; i
 - **Don't** add a dark theme; the site is light only for now.
 - **Don't** set body text, labels, buttons or links in the display face.
 - **Don't** put a shadow on a card, notice or table; only sticky bars and open menus lift.
+- **Don't** mark an item with a bar down one side (menu item, log entry, timeline cell); use full-width rules, a tint or a leading icon.
 - **Don't** use the painted band as decoration around ordinary content.
 - **Don't** type a percentage by hand or draw a bar that is not computed from milestones.
 - **Don't** round corners past 8px, except the Advocating plate.

@@ -355,14 +355,17 @@ function Origins({ entries }: { entries: PublicEntry[] }) {
 function EntryCell({ e, correctedBy }: { e: PublicEntry; correctedBy: Map<number, number[]> }) {
   const fixes = correctedBy.get(e.number) ?? [];
   return (
-    <span className="flex flex-col gap-1">
+    <span className="flex flex-col items-end gap-1 text-right @min-[36rem]:items-start @min-[36rem]:text-left">
       <span className="inline-flex flex-wrap items-center gap-1.5 font-semibold tabular-nums">
         #{e.number} {e.isSample ? <SampleTag /> : null}
       </span>
       {e.correctsNumber !== null ? (
         <a
           href={`#entry-${e.correctsNumber}`}
-          className={cx(LINK_CLASSES, "inline-flex min-h-11 items-center self-start text-sm")}
+          className={cx(
+            LINK_CLASSES,
+            "inline-flex min-h-11 items-center self-end text-sm @min-[36rem]:self-start",
+          )}
         >
           Corrects entry #{e.correctsNumber}
         </a>

@@ -17,7 +17,7 @@ export function HomeMoney() {
   return (
     <HomeSection
       id="money"
-      title="Every dollar"
+      title="Every Dollar"
       sub="Campaign money and gifts for named projects. Approved entries only."
     >
       <Suspense fallback={<SectionLoading what="money totals" className="min-h-56" />}>

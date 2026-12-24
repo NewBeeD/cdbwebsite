@@ -63,6 +63,7 @@ const lines = (value: string) => esc(value).replace(/\n/g, "<br>");
 const STYLE = `
 *{box-sizing:border-box}
 body{margin:0;font:1.125rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#111;background:#fff}
+p,li{text-wrap:pretty}
 .w{max-width:42rem;margin:0 auto;padding:0 1rem}
 header{border-bottom:4px solid #111;padding:.75rem 0}
 header p{margin:0}

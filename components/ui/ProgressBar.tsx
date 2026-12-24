@@ -27,9 +27,21 @@ export function ProgressBar({ milestones, label, size = "lg", className }: Progr
   const p = computeProgress(milestones);
   const summary = summariseProgress(p);
 
+  // No milestones, no bar: an empty track would read as 0%, and every bar is worked out from
+  // milestones. Say it in words instead.
+  if (p.total === 0) {
+    return (
+      <p
+        className={cx("w-full border-y border-rule-soft py-2.5 text-sm text-ink-muted", className)}
+      >
+        {summary}. The bar starts when the first milestones are written down.
+      </p>
+    );
+  }
+
   return (
     <div className={cx("w-full", className)}>
-      <div className={cx("flex items-baseline justify-between gap-3", p.total === 0 && "hidden")}>
+      <div className="flex items-baseline justify-between gap-3">
         {size === "lg" ? (
           <span className="paint text-5xl text-data" aria-hidden="true">
             {p.percent}%
@@ -56,77 +68,64 @@ export function ProgressBar({ milestones, label, size = "lg", className }: Progr
           size === "lg" ? "h-7" : "h-4",
         )}
       >
-        {p.total === 0 ? (
-          <span className="h-full w-full bg-[repeating-linear-gradient(90deg,var(--c-track)_0_4px,transparent_4px_8px)]" />
-        ) : (
-          milestones.map((m, i) => (
-            <span
-              key={i}
-              style={{ flexGrow: p.shares[i], flexBasis: 0 }}
-              className={cx(
-                "h-full min-w-1",
-                m.done
-                  ? "bg-data"
-                  : "bg-[repeating-linear-gradient(90deg,var(--c-track)_0_4px,transparent_4px_8px)]",
-              )}
-            />
-          ))
-        )}
+        {milestones.map((m, i) => (
+          <span
+            key={i}
+            style={{ flexGrow: p.shares[i], flexBasis: 0 }}
+            className={cx(
+              "h-full min-w-1",
+              m.done
+                ? "bg-data"
+                : "bg-[repeating-linear-gradient(90deg,var(--c-track)_0_4px,transparent_4px_8px)]",
+            )}
+          />
+        ))}
       </div>
 
-      {p.total === 0 ? (
-        <p className="mt-2 border-y border-rule-soft py-2.5 text-sm text-ink-muted">
-          {summary}. The bar starts when the first milestones are written down.
-        </p>
-      ) : (
-        <details className="group mt-2 border-y border-rule-soft">
-          <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-2 py-1 font-semibold text-action hover:text-action-hover">
-            <span>
-              Why {p.percent}%?{" "}
-              <span className="font-normal text-ink-muted">Tap to see each step</span>
-            </span>
-            <ChevronRightIcon className="shrink-0 transition-transform duration-[var(--dur-base)] ease-out group-open:rotate-90" />
-          </summary>
-          <div className="pb-3">
-            <p className="text-sm text-ink-muted">{summary}:</p>
-            <ol className="mt-2 space-y-1.5">
-              {milestones.map((m, i) => (
-                <li key={i} className="flex items-start gap-2">
-                  <span
-                    className={cx(
-                      "mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-sm border-2 border-data",
-                      m.done ? "bg-data text-on-hull" : "bg-ground",
-                    )}
-                    aria-hidden="true"
-                  >
-                    {m.done ? <CompletedIcon size={14} /> : null}
-                  </span>
-                  <span>
-                    <span className="sr-only">{m.done ? "Done: " : "Not done yet: "}</span>
-                    {m.title}
-                    {m.done && m.doneOn ? (
-                      <span className="text-sm text-ink-muted">
-                        {" "}
-                        (done{" "}
-                        <time dateTime={toDate(m.doneOn).toISOString()}>
-                          {formatDate(m.doneOn)}
-                        </time>
-                        )
-                      </span>
-                    ) : null}
-                    {p.weighted ? (
-                      <span className="text-sm text-ink-muted">
-                        {" "}
-                        {Math.round(p.shares[i])}% of the work
-                      </span>
-                    ) : null}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </details>
-      )}
+      <details className="group mt-2 border-y border-rule-soft">
+        <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-2 py-1 font-semibold text-action hover:text-action-hover">
+          <span>
+            Why {p.percent}%?{" "}
+            <span className="font-normal text-ink-muted">Tap to see each step</span>
+          </span>
+          <ChevronRightIcon className="shrink-0 transition-transform duration-[var(--dur-base)] ease-out group-open:rotate-90" />
+        </summary>
+        <div className="pb-3">
+          <p className="text-sm text-ink-muted">{summary}:</p>
+          <ol className="mt-2 space-y-1.5">
+            {milestones.map((m, i) => (
+              <li key={i} className="flex items-start gap-2">
+                <span
+                  className={cx(
+                    "mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-sm border-2 border-data",
+                    m.done ? "bg-data text-on-hull" : "bg-ground",
+                  )}
+                  aria-hidden="true"
+                >
+                  {m.done ? <CompletedIcon size={14} /> : null}
+                </span>
+                <span>
+                  <span className="sr-only">{m.done ? "Done: " : "Not done yet: "}</span>
+                  {m.title}
+                  {m.done && m.doneOn ? (
+                    <span className="text-sm text-ink-muted">
+                      {" "}
+                      (done{" "}
+                      <time dateTime={toDate(m.doneOn).toISOString()}>{formatDate(m.doneOn)}</time>)
+                    </span>
+                  ) : null}
+                  {p.weighted ? (
+                    <span className="text-sm text-ink-muted">
+                      {" "}
+                      {Math.round(p.shares[i])}% of the work
+                    </span>
+                  ) : null}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </details>
     </div>
   );
 }
@@ -150,11 +149,17 @@ export function ActionTally({ actions, size = "lg", className }: ActionTallyProp
 
   return (
     <div className={cx("w-full", className)}>
-      <p className={cx("flex flex-wrap items-baseline", size === "lg" ? "gap-x-3" : "gap-x-1.5")}>
-        <span className={size === "lg" ? "paint text-5xl text-data" : "font-bold text-data"}>
+      {/* Inline text, not flex: when the line wraps, the count stays with its words. */}
+      <p className={size === "lg" ? "text-base" : "text-sm"}>
+        <span
+          className={cx(
+            "text-data",
+            size === "lg" ? "paint me-1.5 text-5xl" : "text-base font-bold",
+          )}
+        >
           {count}
         </span>{" "}
-        <span className={size === "lg" ? "text-base" : "text-sm"}>
+        <span>
           {count === 1 ? "action" : "actions"} taken
           {last ? (
             <>

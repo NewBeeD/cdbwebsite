@@ -51,7 +51,7 @@ const columns: readonly TableColumn<EntrySummary>[] = [
     render: (e) => (
       <NextLink
         href={`/admin/money/entries/${e.number}`}
-        className="inline-flex min-h-11 min-w-11 items-center font-semibold"
+        className="inline-flex min-h-11 min-w-11 items-center justify-end font-semibold @min-[36rem]:justify-start"
       >
         <span className="sr-only">Open entry </span>#{e.number}
       </NextLink>

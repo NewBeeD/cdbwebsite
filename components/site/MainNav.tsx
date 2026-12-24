@@ -45,11 +45,12 @@ export function NavLinks({
                 href={item.href}
                 aria-current={here ? "page" : undefined}
                 className={cx(
-                  "flex min-h-12 items-center border-l-4 px-4 text-lg no-underline",
+                  "flex min-h-12 items-center px-4 text-lg no-underline",
                   "transition-colors duration-[var(--dur-fast)] ease-out hover:bg-ground-2",
+                  // The page you are on: tinted, bold and not underlined (it is not a way out).
                   here
-                    ? "border-hull font-bold text-ink"
-                    : "border-transparent font-medium text-action underline decoration-[1.5px] underline-offset-[0.2em]",
+                    ? "bg-ground-2 font-bold text-ink"
+                    : "font-medium text-action underline decoration-[1.5px] underline-offset-[0.2em]",
                 )}
               >
                 {item.label}
