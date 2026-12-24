@@ -146,7 +146,7 @@ export async function addUpdatePhoto(prev: FormState, form: FormData): Promise<F
 // ---------------------------------------------------------------------------
 
 export async function publishDocument(prev: FormState, form: FormData): Promise<FormState> {
-  const staff = await requireStaff();
+  const staff = await requireStaff("content");
   const id = idFrom(form, "documentId");
   if (!id) return refused(prev, form, RELOAD);
   const doc = await getDb().document.findUnique({ where: { id }, select: { showsPeople: true } });
@@ -169,7 +169,7 @@ export async function publishDocument(prev: FormState, form: FormData): Promise<
 }
 
 export async function unpublishDocument(prev: FormState, form: FormData): Promise<FormState> {
-  const staff = await requireStaff();
+  const staff = await requireStaff("content");
   const id = idFrom(form, "documentId");
   if (!id) return refused(prev, form, RELOAD);
   try {
@@ -182,7 +182,7 @@ export async function unpublishDocument(prev: FormState, form: FormData): Promis
 }
 
 export async function deleteDocument(prev: FormState, form: FormData): Promise<FormState> {
-  const staff = await requireStaff();
+  const staff = await requireStaff("content");
   const id = idFrom(form, "documentId");
   if (!id) return refused(prev, form, RELOAD);
   try {

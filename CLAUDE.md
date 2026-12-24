@@ -101,6 +101,7 @@ lib/                     server and shared logic; *.test.ts unit tests sit besid
   db.ts                  Prisma client (pg adapter, server-only)
   design/                colour tokens as data (contrast-tested against globals.css), statuses, big-text boot
   progress.ts, money.ts, dates.ts   milestone progress, EC$ cents formatting, Dominica-time dates
+  security-headers.ts    CSP + nosniff, frame DENY, referrer, permissions, HSTS (https only); set in next.config.ts headers(), built from NEXT_PUBLIC_* at build time. Scripts allow 'unsafe-inline' (nonces would break Partial Prerendering); a new third-party script/image/frame origin must be added here
   site.ts                name, slogan, menu, policy links, siteUrl/absoluteUrl, env links (WhatsApp, Facebook)
   metadata.ts            pageMetadata(): title, canonical, Open Graph + Twitter tags for a content page
   og/                    renderShareImage() for opengraph-image files (+ the .woff that Satori needs)
