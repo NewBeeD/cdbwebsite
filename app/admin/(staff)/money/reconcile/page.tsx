@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import NextLink from "next/link";
 import { Banner, Breadcrumbs, Button, Card, SelectField } from "@/components/ui";
+import { CompletedIcon } from "@/components/ui/icons";
 import { canCheckReconciliation, canEnterMoney } from "@/lib/auth/roles";
 import { requireStaff } from "@/lib/auth/staff";
 import { dbDay, formatDateTime } from "@/lib/dates";
@@ -174,7 +175,7 @@ export default async function ReconcilePage({ searchParams }: PageProps<"/admin/
           <ul className="flex flex-col gap-2">
             {checked.map((c) => (
               <li key={c.id}>
-                <span aria-hidden="true">✓ </span>
+                <CompletedIcon size={16} className="mr-1 inline-block align-[-0.15em]" />
                 <strong>
                   {BUCKET_LABELS[c.bucket]}: {monthName(dbDay(c.month))}
                 </strong>{" "}

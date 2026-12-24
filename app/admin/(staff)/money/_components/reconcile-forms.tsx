@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { Banner, Button, TextAreaField, TextField } from "@/components/ui";
+import { CompletedIcon } from "@/components/ui/icons";
 import { formatEcCents } from "@/lib/money";
 import { parseAmount } from "@/lib/money-entry";
 import {
@@ -53,11 +54,14 @@ export function PrepareForm({
         className="max-w-60"
       />
       <p aria-live="polite" className="font-semibold">
-        {difference === null
-          ? null
-          : difference === 0
-            ? "✓ The bank and the books match."
-            : `Difference (bank − books): ${formatEcCents(difference)}. Explain it below.`}
+        {difference === null ? null : difference === 0 ? (
+          <>
+            <CompletedIcon size={18} className="mr-1 inline-block align-[-0.2em]" />
+            The bank and the books match.
+          </>
+        ) : (
+          `Difference (bank − books): ${formatEcCents(difference)}. Explain it below.`
+        )}
       </p>
       <TextAreaField
         name="explanation"

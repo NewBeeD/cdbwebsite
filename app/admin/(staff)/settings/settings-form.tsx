@@ -2,7 +2,7 @@
 
 import NextLink from "next/link";
 import { useActionState, useState } from "react";
-import { Button, TextAreaField, TextField } from "@/components/ui";
+import { Button, TextAreaField, TextField, LINK_CLASSES } from "@/components/ui";
 import { Choice, Fieldset, Result, valueOf, type FormState } from "../_components/form-bits";
 import { saveSettings } from "./actions";
 
@@ -48,7 +48,7 @@ function Fields({
             When it is on, a banner with your message shows at the top of every page, and the very
             light emergency page comes first in the menu. Its shelters, numbers, roads and supplies
             are edited in{" "}
-            <NextLink href="/admin/emergency" className="underline">
+            <NextLink href="/admin/emergency" className={LINK_CLASSES}>
               Emergency page
             </NextLink>
             .

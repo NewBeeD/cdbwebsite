@@ -3,6 +3,7 @@
 import NextLink from "next/link";
 import { useActionState } from "react";
 import { Banner, Button } from "@/components/ui";
+import { CompletedIcon } from "@/components/ui/icons";
 import { formatEcCents } from "@/lib/money";
 import { importSpreadsheet, previewSpreadsheet, type ImportState } from "../actions";
 
@@ -70,7 +71,7 @@ export function ImportForm() {
                 <span className="font-semibold">Line {r.line}: </span>
                 {r.result.ok ? (
                   <>
-                    <span aria-hidden="true">✓ </span>
+                    <CompletedIcon size={16} className="mr-1 inline-block align-[-0.15em]" />
                     {r.result.value.direction === "in" ? "In" : "Out"}, {r.result.value.occurredOn},{" "}
                     {formatEcCents(r.result.value.amountCents)}, {r.result.value.description}
                     {r.donorName ? ` (donor: ${r.donorName})` : ""}

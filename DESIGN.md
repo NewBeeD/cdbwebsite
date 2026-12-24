@@ -317,7 +317,7 @@ Solid painted planks you can press. 2px border, 4px corners, semibold system san
 - **ButtonLink** shares the look for navigation; **ShareOnWhatsApp** is a primary button that is a plain `wa.me` link with the page title, no script.
 
 ### Links
-Underlined action text, always: 1.5px underline at 0.2em offset, thickening to 3px on hover. External links add a small arrow icon and a spoken hint. A plain `<a>` (a jump to `#entry-12`, a file opening in a new tab) takes `LINK_CLASSES`: the CSS reset otherwise leaves it looking like ordinary text. A link standing on its own line (not inside a sentence) is at least 44px tall (`inline-flex min-h-11 items-center`).
+Underlined action text, always: 1.5px underline at 0.2em offset, thickening to 3px on hover. External links add a small arrow icon and a spoken hint. A plain `<a>` (a jump to `#entry-12`, a file opening in a new tab) takes `LINK_CLASSES`: the CSS reset otherwise leaves it looking like ordinary text. A link standing on its own line (not inside a sentence) is at least 44px tall (`inline-flex min-h-11 items-center`). A link given no classes at all gets the same paint from the base styles, so it never reads as plain text; any class opts it out, so a styled link must carry `LINK_CLASSES` or a button look.
 
 ### Cards
 A ruled panel: 2px soft-rule border, 4px corners, 16px padding, ground or sun-bleached fill, no shadow. May carry a registration code above its content. Never nest one card in another.
@@ -360,6 +360,8 @@ The band is the hull colour with an 8px pinstripe below, 12px by 16px padding; i
 - **Empty state:** a dashed rule outline, a folder icon, a bold title and a sentence saying why it is empty and what will appear.
 - **SAMPLE tag:** a 1.5px ink outline, bold uppercase 14px with 0.08em tracking; never coloured. Spoken as "(sample data, not real)".
 - **Big-text toggle:** sets `data-text="big"` and remembers the choice.
+- **File picker:** the native `<input type="file">`, its button painted as a secondary button (2px action border, 44px tall) by the base styles; the chosen file name sits beside it in muted ink.
+- **Inline status marks in text** (approved, waiting, needs redacting) use the drawn icons (`CompletedIcon`, `ClockIcon`, `WarningIcon`), never ✓, ⏳ or ⚠ characters, which Android draws as colour emoji.
 
 ## Do's and Don'ts
 

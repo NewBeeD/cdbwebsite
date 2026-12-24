@@ -13,9 +13,12 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
     <div className="flex min-h-dvh flex-col">
       <PaintedBand as="header">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-1">
           <p className="paint text-2xl leading-none">
-            <NextLink href="/admin" className="text-inherit no-underline">
+            <NextLink
+              href="/admin"
+              className="inline-flex min-h-11 items-center text-inherit no-underline"
+            >
               Admin
             </NextLink>
           </p>

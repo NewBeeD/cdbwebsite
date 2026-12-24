@@ -10,7 +10,7 @@ export function PlanTile({ plan }: { plan: PlanMeta }) {
     <Card as="li" className="flex gap-4">
       <span
         aria-hidden="true"
-        className="paint w-10 shrink-0 border-b-4 border-data text-center text-5xl leading-[0.9] text-data"
+        className="paint w-10 shrink-0 self-start border-b-4 border-data text-center text-5xl leading-[0.9] text-data"
       >
         {plan.number}
       </span>
@@ -18,7 +18,7 @@ export function PlanTile({ plan }: { plan: PlanMeta }) {
         <h3 className="text-lg leading-snug font-bold text-balance">
           <NextLink
             href={`/plan/${plan.slug}`}
-            className="inline-block py-1 text-action underline decoration-[1.5px] underline-offset-[0.2em] hover:text-action-hover hover:decoration-[3px]"
+            className="inline-block py-2 text-action underline decoration-[1.5px] underline-offset-[0.2em] hover:text-action-hover hover:decoration-[3px]"
           >
             <span className="sr-only">Plan {plan.number}: </span>
             {plan.title}

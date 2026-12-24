@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import NextLink from "next/link";
-import { Banner, Card } from "@/components/ui";
+import { Banner, Card, LINK_CLASSES } from "@/components/ui";
 import { canManageContent } from "@/lib/auth/roles";
 import { requireStaff } from "@/lib/auth/staff";
 
@@ -46,7 +46,7 @@ export default async function ContentPage({ searchParams }: PageProps<"/admin/co
         {parts.map((p) => (
           <Card as="li" key={p.href} className="flex flex-col gap-2">
             <h2 className="text-xl font-bold">
-              <NextLink href={p.href} className="underline underline-offset-4">
+              <NextLink href={p.href} className={LINK_CLASSES}>
                 {p.title}
               </NextLink>
             </h2>

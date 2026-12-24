@@ -1,6 +1,15 @@
 import type { Metadata } from "next";
 import NextLink from "next/link";
-import { Banner, ButtonLink, Card, EmptyState, Link, SampleTag, Tag } from "@/components/ui";
+import {
+  Banner,
+  ButtonLink,
+  Card,
+  EmptyState,
+  Link,
+  SampleTag,
+  Tag,
+  LINK_CLASSES,
+} from "@/components/ui";
 import { requireStaff } from "@/lib/auth/staff";
 import { formatDateTime } from "@/lib/dates";
 import {
@@ -99,10 +108,7 @@ export default async function EmergencyAdminPage({ searchParams }: PageProps<"/a
                     {g.items.map((item) => (
                       <li key={item.id} className="flex flex-col gap-2 py-3">
                         <p className="font-bold">
-                          <NextLink
-                            href={`/admin/emergency/${item.id}`}
-                            className="underline underline-offset-4"
-                          >
+                          <NextLink href={`/admin/emergency/${item.id}`} className={LINK_CLASSES}>
                             {item.name}
                           </NextLink>{" "}
                           {item.isSample ? <SampleTag /> : null}

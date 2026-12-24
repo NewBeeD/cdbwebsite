@@ -560,12 +560,14 @@ function BankChecks({ view, ledger }: { view: MoneyView; ledger: Ledger }) {
           ...buckets.map((bucket): TableColumn<(typeof months)[number]> => ({
             key: bucket,
             header: `${BUCKET_LABELS[bucket]} account`,
+            // Holds a sentence when the books differ; stacked, it reads under its label.
+            wide: true,
             render: (m) => {
               const check = m.byBucket.find((b) => b.bucket === bucket)?.check;
               if (!check) return <span className="text-ink-muted">Not checked yet</span>;
               return (
                 <span className="flex flex-col gap-0.5">
-                  <span className="inline-flex items-center gap-1.5 font-semibold">
+                  <span className="inline-flex items-center gap-1.5 font-semibold whitespace-nowrap">
                     <CompletedIcon size={18} className="shrink-0" /> Reconciled
                   </span>
                   {check.differenceCents !== 0 ? (

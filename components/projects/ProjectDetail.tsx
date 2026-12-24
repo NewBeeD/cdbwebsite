@@ -115,8 +115,9 @@ export function MilestoneChecklist({ project }: { project: ProjectPage }) {
       id="milestones"
       title="Milestones"
       sub={
+        // With none yet, the empty state below says so; a second sentence would repeat it.
         p.total === 0
-          ? "None written down yet."
+          ? undefined
           : `${summariseProgress(p)}. The bar above is worked out from this list.`
       }
     >

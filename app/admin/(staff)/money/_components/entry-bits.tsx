@@ -1,5 +1,7 @@
 import NextLink from "next/link";
-import { MoneyAmount, Table, Tag, type TableColumn } from "@/components/ui";
+import { LINK_CLASSES, MoneyAmount, Table, Tag, type TableColumn } from "@/components/ui";
+import { ClockIcon, CompletedIcon, WarningIcon } from "@/components/ui/icons";
+import { cx } from "@/lib/cx";
 import { dbDay, formatDate } from "@/lib/dates";
 import type { EntrySummary } from "@/lib/money-admin.server";
 import { BUCKET_LABELS, type Bucket } from "@/lib/money-entry";
@@ -18,12 +20,14 @@ export function bucketLabel(bucket: Bucket): string {
 
 export function EntryStatus({ status }: { status: "pending" | "approved" }) {
   return status === "approved" ? (
-    <Tag>
-      <span aria-hidden="true">✓ </span>Approved
+    <Tag className="gap-1">
+      <CompletedIcon size={14} className="shrink-0" />
+      Approved
     </Tag>
   ) : (
-    <Tag>
-      <span aria-hidden="true">⏳ </span>Waiting for approval
+    <Tag className="gap-1">
+      <ClockIcon size={14} className="shrink-0" />
+      Waiting for approval
     </Tag>
   );
 }
@@ -32,14 +36,16 @@ export function ReceiptNote({ receipts }: { receipts: EntrySummary["receipts"] }
   if (receipts.originals === 0) return <span className="text-ink-muted">No receipt</span>;
   if (receipts.redacted < receipts.originals) {
     return (
-      <span>
-        <span aria-hidden="true">⚠ </span>Receipt needs redacting
+      <span className="inline-flex items-center gap-1.5 font-semibold">
+        <WarningIcon size={18} className="shrink-0" />
+        Receipt needs redacting
       </span>
     );
   }
   return (
-    <span>
-      <span aria-hidden="true">✓ </span>Receipt redacted
+    <span className="inline-flex items-center gap-1.5">
+      <CompletedIcon size={18} className="shrink-0" />
+      Receipt redacted
     </span>
   );
 }
@@ -51,7 +57,10 @@ const columns: readonly TableColumn<EntrySummary>[] = [
     render: (e) => (
       <NextLink
         href={`/admin/money/entries/${e.number}`}
-        className="inline-flex min-h-11 min-w-11 items-center justify-end font-semibold @min-[36rem]:justify-start"
+        className={cx(
+          LINK_CLASSES,
+          "inline-flex min-h-11 min-w-11 items-center justify-end font-semibold @min-[36rem]:justify-start",
+        )}
       >
         <span className="sr-only">Open entry </span>#{e.number}
       </NextLink>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import NextLink from "next/link";
 import { redirect } from "next/navigation";
-import { Breadcrumbs, EmptyState, Tag } from "@/components/ui";
+import { Breadcrumbs, EmptyState, Tag, LINK_CLASSES } from "@/components/ui";
 import { canManageContent } from "@/lib/auth/roles";
 import { requireStaff } from "@/lib/auth/staff";
 import { FILE_KIND_LABELS, type FileKind } from "@/lib/content-admin";
@@ -64,10 +64,7 @@ export default async function DocumentsAdminPage({
               return (
                 <li key={d.id} className="flex flex-col gap-2 py-3">
                   <p className="font-bold">
-                    <NextLink
-                      href={`/admin/files/${d.id}`}
-                      className="underline underline-offset-4"
-                    >
+                    <NextLink href={`/admin/files/${d.id}`} className={LINK_CLASSES}>
                       {d.title}
                     </NextLink>
                   </p>
@@ -91,7 +88,7 @@ export default async function DocumentsAdminPage({
                   {d.isPublic ? (
                     <p className="text-sm">
                       Public link:{" "}
-                      <NextLink href={`/files/${d.id}`} className="underline">
+                      <NextLink href={`/files/${d.id}`} className={LINK_CLASSES}>
                         /files/{d.id}
                       </NextLink>
                     </p>
@@ -110,14 +107,14 @@ export default async function DocumentsAdminPage({
                         {d.update ? (
                           <NextLink
                             href={`/admin/content/updates/${d.update.id}`}
-                            className="underline"
+                            className={LINK_CLASSES}
                           >
                             post
                           </NextLink>
                         ) : d.project ? (
                           <NextLink
                             href={`/admin/projects/${d.project.slug}`}
-                            className="underline"
+                            className={LINK_CLASSES}
                           >
                             project
                           </NextLink>

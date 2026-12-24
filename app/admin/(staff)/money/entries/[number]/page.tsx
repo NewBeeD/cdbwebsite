@@ -2,7 +2,16 @@ import type { Metadata } from "next";
 import NextLink from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import { Banner, Breadcrumbs, ButtonLink, Card, MoneyAmount, Tag } from "@/components/ui";
+import {
+  Banner,
+  Breadcrumbs,
+  ButtonLink,
+  Card,
+  LINK_CLASSES,
+  MoneyAmount,
+  Tag,
+} from "@/components/ui";
+import { ClockIcon, CompletedIcon, WarningIcon } from "@/components/ui/icons";
 import { canApproveEntry, canEnterMoney } from "@/lib/auth/roles";
 import { requireStaff } from "@/lib/auth/staff";
 import { dbDay, formatDate, formatDateTime } from "@/lib/dates";
@@ -208,12 +217,13 @@ export default async function EntryPage({
                     <p>
                       {r.approvedById ? (
                         <>
-                          <span aria-hidden="true">✓ </span>Redacted copy is public
+                          <CompletedIcon size={16} className="mr-1 inline-block align-[-0.15em]" />
+                          Redacted copy is public
                         </>
                       ) : (
                         <>
-                          <span aria-hidden="true">⏳ </span>Redacted by {r.uploadedBy.displayName}.
-                          Private until approved.
+                          <ClockIcon size={16} className="mr-1 inline-block align-[-0.15em]" />
+                          Redacted by {r.uploadedBy.displayName}. Private until approved.
                         </>
                       )}
                     </p>
@@ -226,12 +236,15 @@ export default async function EntryPage({
                   </>
                 ) : (
                   <p>
-                    <span aria-hidden="true">⚠ </span>
+                    <WarningIcon size={16} className="mr-1 inline-block align-[-0.15em]" />
                     <strong>Needs redacting</strong> before the entry can be approved.
                   </p>
                 )}
                 <p className="text-sm">
-                  <NextLink href={`/admin/files/${o.id}`}>
+                  <NextLink
+                    href={`/admin/files/${o.id}`}
+                    className={`${LINK_CLASSES} inline-flex min-h-11 items-center`}
+                  >
                     See the original (private, staff only)
                   </NextLink>
                 </p>

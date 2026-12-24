@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
 import NextLink from "next/link";
 import { redirect } from "next/navigation";
-import { Banner, Breadcrumbs, ButtonLink, EmptyState, SampleTag, Tag } from "@/components/ui";
+import {
+  Banner,
+  Breadcrumbs,
+  ButtonLink,
+  EmptyState,
+  SampleTag,
+  Tag,
+  LINK_CLASSES,
+} from "@/components/ui";
 import { canManageContent } from "@/lib/auth/roles";
 import { requireStaff } from "@/lib/auth/staff";
 import { getEventList } from "@/lib/content-admin.server";
@@ -22,7 +30,7 @@ export default async function EventsAdminPage({
   const row = (e: (typeof events)[number]) => (
     <li key={e.id} className="flex flex-col gap-1 py-3">
       <p className="font-bold">
-        <NextLink href={`/admin/content/events/${e.id}`} className="underline underline-offset-4">
+        <NextLink href={`/admin/content/events/${e.id}`} className={LINK_CLASSES}>
           {e.title}
         </NextLink>{" "}
         {e.isSample ? <SampleTag /> : null}

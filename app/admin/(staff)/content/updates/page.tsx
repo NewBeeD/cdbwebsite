@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
 import NextLink from "next/link";
-import { Banner, Breadcrumbs, ButtonLink, EmptyState, SampleTag, Tag } from "@/components/ui";
+import {
+  Banner,
+  Breadcrumbs,
+  ButtonLink,
+  EmptyState,
+  SampleTag,
+  Tag,
+  LINK_CLASSES,
+} from "@/components/ui";
 import { requireStaff } from "@/lib/auth/staff";
 import { getUpdateList } from "@/lib/content-admin.server";
 import { formatDate } from "@/lib/dates";
@@ -35,10 +43,7 @@ export default async function UpdatesAdminPage({
           {updates.map((u) => (
             <li key={u.id} className="flex flex-col gap-1 py-3">
               <p className="font-bold">
-                <NextLink
-                  href={`/admin/content/updates/${u.id}`}
-                  className="underline underline-offset-4"
-                >
+                <NextLink href={`/admin/content/updates/${u.id}`} className={LINK_CLASSES}>
                   {u.title}
                 </NextLink>{" "}
                 {u.isSample ? <SampleTag /> : null}

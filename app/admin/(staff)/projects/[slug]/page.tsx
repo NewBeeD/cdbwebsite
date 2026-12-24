@@ -6,6 +6,7 @@ import {
   Breadcrumbs,
   ButtonLink,
   Link,
+  LINK_CLASSES,
   ProgressBar,
   SampleTag,
   StatusBadge,
@@ -120,7 +121,7 @@ export default async function ProjectAdminPage({
                   {m.proofPhoto ? (
                     <p className="text-sm">
                       Proof photo:{" "}
-                      <NextLink href={`/admin/files/${m.proofPhoto.id}`} className="underline">
+                      <NextLink href={`/admin/files/${m.proofPhoto.id}`} className={LINK_CLASSES}>
                         see it
                       </NextLink>{" "}
                       ({m.proofPhoto.isPublic ? "public" : "private"})
@@ -181,7 +182,7 @@ export default async function ProjectAdminPage({
                   {a.attachment ? (
                     <p className="text-sm">
                       Letter:{" "}
-                      <NextLink href={`/admin/files/${a.attachment.id}`} className="underline">
+                      <NextLink href={`/admin/files/${a.attachment.id}`} className={LINK_CLASSES}>
                         {a.attachment.title}
                       </NextLink>{" "}
                       ({a.attachment.isPublic ? "public" : "private"})
@@ -245,10 +246,7 @@ export default async function ProjectAdminPage({
           <ul className="flex flex-col gap-1">
             {project.updates.map((u) => (
               <li key={u.id}>
-                <NextLink
-                  href={`/admin/content/updates/${u.id}`}
-                  className="underline underline-offset-4"
-                >
+                <NextLink href={`/admin/content/updates/${u.id}`} className={LINK_CLASSES}>
                   {u.title}
                 </NextLink>{" "}
                 <Tag>{u.status === "published" ? "Published" : "Draft"}</Tag>

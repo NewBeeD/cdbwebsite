@@ -75,7 +75,8 @@ a:focus,input:focus,select:focus,textarea:focus,button:focus{outline:3px solid #
 .alert{border:4px solid #111;background:#fff2b8;padding:.75rem 1rem;margin:1rem 0}
 .alert strong{display:block;font-size:1.25rem}
 .calm{border:2px solid #555;padding:.75rem 1rem;margin:1rem 0}
-.jump a{display:inline-block;min-height:44px;line-height:44px;margin-right:1rem}
+.jump a,footer a,#backup+p+ul a,header a{display:inline-block;min-height:44px;line-height:44px}
+.jump a{margin-right:1rem}
 ul.l{list-style:none;padding:0;margin:0}
 ul.l li{border-bottom:1px solid #888;padding:.6rem 0}
 .n{font-weight:700}

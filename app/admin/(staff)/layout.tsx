@@ -24,7 +24,10 @@ async function StaffFrame({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+      <section
+        aria-label="Signed in"
+        className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2"
+      >
         <p>
           <span className="font-bold">{staff.displayName}</span>
           <span className="text-ink-muted"> · </span>
@@ -36,7 +39,7 @@ async function StaffFrame({ children }: { children: ReactNode }) {
             Sign out
           </Button>
         </form>
-      </div>
+      </section>
       <AdminNav items={items} />
       <div className="pt-6">{children}</div>
     </>

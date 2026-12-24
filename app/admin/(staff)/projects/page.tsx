@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
 import NextLink from "next/link";
-import { Banner, ButtonLink, Card, EmptyState, SampleTag, StatusBadge } from "@/components/ui";
+import {
+  Banner,
+  ButtonLink,
+  Card,
+  EmptyState,
+  SampleTag,
+  StatusBadge,
+  LINK_CLASSES,
+} from "@/components/ui";
 import { canManageContent } from "@/lib/auth/roles";
 import { requireStaff } from "@/lib/auth/staff";
 import { getProjectList } from "@/lib/content-admin.server";
@@ -51,10 +59,7 @@ export default async function ProjectsAdminPage({ searchParams }: PageProps<"/ad
             return (
               <Card as="li" key={p.id} className="flex flex-col gap-2">
                 <h2 className="text-lg font-bold">
-                  <NextLink
-                    href={`/admin/projects/${p.slug}`}
-                    className="underline underline-offset-4"
-                  >
+                  <NextLink href={`/admin/projects/${p.slug}`} className={LINK_CLASSES}>
                     {p.name}
                   </NextLink>{" "}
                   {p.isSample ? <SampleTag /> : null}

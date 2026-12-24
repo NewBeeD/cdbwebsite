@@ -18,9 +18,18 @@ import {
   WhatAndWhy,
 } from "@/components/projects/ProjectDetail";
 import { PageFoot, PageHeader } from "@/components/site";
-import { ActionTally, Banner, Link, ProgressBar, SampleTag, StatusBadge } from "@/components/ui";
+import {
+  ActionTally,
+  Banner,
+  Link,
+  LINK_CLASSES,
+  ProgressBar,
+  SampleTag,
+  StatusBadge,
+} from "@/components/ui";
 import { PinIcon } from "@/components/ui/icons";
 import { getPlan } from "@/content/manifesto";
+import { cx } from "@/lib/cx";
 import { isPlanSlug } from "@/lib/manifesto";
 import { pageMetadata } from "@/lib/metadata";
 import { placeLabel, toDesignStatus } from "@/lib/places";
@@ -145,7 +154,7 @@ async function ProjectContent({ slug }: { slug: string }) {
             />
           )}
           <p className="mt-2">
-            <a href="#money" className="font-medium text-action underline underline-offset-[0.2em]">
+            <a href="#money" className={cx(LINK_CLASSES, "inline-flex min-h-11 items-center")}>
               See the money box
             </a>
           </p>
