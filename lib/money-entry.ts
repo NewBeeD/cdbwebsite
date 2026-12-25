@@ -204,8 +204,11 @@ export type EntryInput = {
 export type ParseContext = {
   /** "YYYY-MM-DD" in Dominica. */
   today: string;
-  /** Projects that can be chosen; matched by id (the form) or slug (a spreadsheet). */
-  projects: readonly { id: string; slug: string }[];
+  /**
+   * Projects that can be chosen; matched by id (the form) or slug (a spreadsheet). With
+   * `bucket`, an entry must be in its project's own books (the database checks it too).
+   */
+  projects: readonly { id: string; slug: string; bucket?: Bucket }[];
   /** Existing donors that can be chosen by id. */
   donorIds?: ReadonlySet<string>;
 };
@@ -267,7 +270,12 @@ export function parseEntry(f: EntryFields, ctx: ParseContext): ParseResult<Entry
   if (projectRaw) {
     const match = ctx.projects.find((p) => p.id === projectRaw || p.slug === projectRaw);
     if (!match) errors.project = "That project isn't on the list.";
-    else projectId = match.id;
+    else {
+      projectId = match.id;
+      if (bucket && match.bucket && match.bucket !== bucket) {
+        errors.bucket = `This project's money is kept in the ${BUCKET_LABELS[match.bucket]} books. Choose those books, or another project.`;
+      }
+    }
   } else if (bucket === "restricted") {
     errors.project = "Restricted money is always for one project. Choose it.";
   }

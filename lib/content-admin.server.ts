@@ -42,6 +42,7 @@ const OUR_MESSAGES = [
   /Project leads can only change their own projects/,
   /Only an admin can change site settings/,
   /A milestone's proof must be [^."\n]+/,
+  /A project's books can't change [^."\n]+/,
 ];
 
 /** The reason a write was refused, if it is one we can show as it is, else null. */

@@ -113,6 +113,19 @@ describe("parseEntry", () => {
     expect(errorsOf({ ...gift, project: "nope" }).project).toBeDefined();
   });
 
+  it("keeps an entry in its project's own books", () => {
+    const fundProject = {
+      id: "33333333-3333-4333-8333-333333333333",
+      slug: "fund-work",
+      bucket: "fund" as const,
+    };
+    const withBooks = { ...ctx, projects: [fundProject] };
+    const wrong = parseEntry({ ...gift, project: "fund-work" }, withBooks);
+    expect(!wrong.ok && wrong.errors.bucket).toMatch(/Constituency Development Fund books/);
+    const right = parseEntry({ ...gift, bucket: "fund", project: "fund-work" }, withBooks);
+    expect(right.ok && right.value.projectId).toBe(fundProject.id);
+  });
+
   it("refuses future dates, zero amounts and blank descriptions", () => {
     const e = errorsOf({ ...gift, occurredOn: "2026-12-23", amount: "0", description: "  " });
     expect(Object.keys(e).sort()).toEqual(["amount", "description", "occurredOn"]);

@@ -73,12 +73,19 @@ test("money summary: approved campaign and project money only, labelled, never t
   await expect(figure("Raised")).toContainText("≈ US$");
   await expect(money).toContainText(`Plus ${EXPECTED_HOME_MONEY.inKind} in gifts of goods`);
   await expect(money).toContainText("Campaign money and gifts for named projects");
-  await expect(money).toContainText("is not counted here");
   await expect(money).toContainText("sample data for testing, not real money");
   await expect(money.getByRole("link", { name: "See every dollar" })).toHaveAttribute(
     "href",
     "/every-dollar",
   );
+
+  // The Fund's figures: a line of their own, in the Fund's paint, never added in. (Other
+  // specs may add Fund money, so no exact sums.)
+  const fund = money.locator('[data-brand="fund"]');
+  await expect(fund).toContainText("Development Fund’s own books");
+  await expect(fund).toContainText("never added in");
+  await expect(fund).toContainText(/EC\$[\d,.]+ raised, EC\$[\d,.]+ spent/);
+  await expect(fund.getByRole("link", { name: "About the Fund" })).toHaveAttribute("href", "/fund");
 });
 
 test("next event: the next approved one, with an Add to calendar file", async ({

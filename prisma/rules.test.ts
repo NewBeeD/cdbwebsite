@@ -84,8 +84,8 @@ beforeAll(async () => {
   `);
   projectId = (
     await one<{ id: string }>(
-      `INSERT INTO projects (slug, name, villages, summary, status, updated_at)
-       VALUES ('sample-court', 'SAMPLE court', '{bioche}', 'SAMPLE', 'in_progress', now())
+      `INSERT INTO projects (slug, name, villages, summary, status, bucket, updated_at)
+       VALUES ('sample-court', 'SAMPLE court', '{bioche}', 'SAMPLE', 'in_progress', 'restricted', now())
        RETURNING id`,
     )
   ).id;

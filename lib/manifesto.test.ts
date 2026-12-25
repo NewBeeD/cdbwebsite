@@ -74,6 +74,8 @@ describe("the manifesto files", () => {
       frontmatterOf(join(root, "content/plan-overview.mdx")),
     );
     expect(overview.title).toBe("The Plan");
+    const fund = parsePageFrontmatter("fund.mdx", frontmatterOf(join(root, "content/fund.mdx")));
+    expect(fund.title).toBe("The Constituency Development Fund");
   });
 
   it.each(PLAN_SLUGS)("%s is marked as the draft manifesto, not SAMPLE text", (slug) => {

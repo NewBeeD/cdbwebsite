@@ -92,11 +92,17 @@ export type HomeMoney = MoneySummary & {
   /** Campaign and project-gift projects marked Completed (the Fund's are left out too). */
   projectsDone: number;
   projectsDoneSample: boolean;
+  /**
+   * The Fund's own books, read alongside but kept apart: shown on a line of their own and
+   * never added to the figures above.
+   */
+  fund: MoneySummary;
 };
 
 /**
  * Raised, Spent and Balance for the campaign's books: campaign money plus gifts given for
- * named projects. The Fund is left out on purpose; it keeps its own books and page.
+ * named projects. The Fund is left out of those totals on purpose; its own figures come
+ * back separately in `fund`.
  */
 export async function getHomeMoney(): Promise<HomeMoney> {
   "use cache";
@@ -105,14 +111,14 @@ export async function getHomeMoney(): Promise<HomeMoney> {
   const db = getDb();
   const buckets = ["campaign", "restricted"] as const;
   const [groups, sample, reconciled, done, doneSample] = await Promise.all([
+    // One read for all three books, split by bucket below.
     db.transaction.groupBy({
-      by: ["direction", "method"],
-      where: { status: "approved", bucket: { in: [...buckets] } },
+      by: ["bucket", "direction", "method"],
+      where: { status: "approved" },
       _sum: { amountCents: true, feesCents: true },
     }),
-    db.transaction.count({
-      where: { status: "approved", bucket: { in: [...buckets] }, isSample: true },
-    }),
+    // Any sample entry in the box, the Fund's line included, labels the box as sample data.
+    db.transaction.count({ where: { status: "approved", isSample: true } }),
     Promise.all(
       buckets.map((bucket) =>
         db.reconciliation.findFirst({
@@ -126,15 +132,21 @@ export async function getHomeMoney(): Promise<HomeMoney> {
     db.project.count({ where: { status: "completed", bucket: { not: "fund" }, isSample: true } }),
   ]);
 
+  const summarise = (inBooks: (bucket: string) => boolean) =>
+    summariseMoney(
+      groups
+        .filter((g) => inBooks(g.bucket))
+        .map((g) => ({
+          direction: g.direction,
+          method: g.method,
+          amountCents: g._sum.amountCents ?? 0,
+          feesCents: g._sum.feesCents ?? 0,
+        })),
+    );
+
   return {
-    ...summariseMoney(
-      groups.map((g) => ({
-        direction: g.direction,
-        method: g.method,
-        amountCents: g._sum.amountCents ?? 0,
-        feesCents: g._sum.feesCents ?? 0,
-      })),
-    ),
+    ...summarise((b) => (buckets as readonly string[]).includes(b)),
+    fund: summarise((b) => b === "fund"),
     reconciled: reconciled.flatMap((r) =>
       r ? [{ bucket: r.bucket as "campaign" | "restricted", month: r.month }] : [],
     ),

@@ -1,17 +1,18 @@
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { ButtonLink, Link, MoneyAmount, SampleTag } from "@/components/ui";
+import { FundLine } from "@/components/money/FundTotals";
+import { ButtonLink, MoneyAmount, SampleTag } from "@/components/ui";
 import { CompletedIcon } from "@/components/ui/icons";
 import { dbDay, formatDate } from "@/lib/dates";
 import { getHomeMoney, type HomeMoney as HomeMoneyData } from "@/lib/home.server";
 import { monthEnd } from "@/lib/ledger";
 import { formatEcCents } from "@/lib/money";
-import { FUND_HREF, SITE } from "@/lib/site";
 import { HomeSection, SectionLoading, SectionUnavailable } from "./Section";
 
 /**
  * Raised | Spent | Balance for the campaign's books (campaign money plus gifts for named
- * projects), labelled as exactly that. The Fund keeps its own books and is never added in.
+ * projects), labelled as exactly that. The Fund keeps its own books: its figures get a line
+ * of their own below them, in its own paint, and are never added in.
  */
 export function HomeMoney() {
   return (
@@ -23,12 +24,6 @@ export function HomeMoney() {
       <Suspense fallback={<SectionLoading what="money totals" className="min-h-56" />}>
         <MoneyBox />
       </Suspense>
-      <p className="mt-4 max-w-[65ch] text-sm text-ink-muted">
-        The {SITE.fundName} is not counted here. It keeps its own books.{" "}
-        <Link href={FUND_HREF} prefetch={false}>
-          See the Fund
-        </Link>
-      </p>
     </HomeSection>
   );
 }
@@ -63,6 +58,8 @@ async function MoneyBox() {
         />
         <Figure label="Balance" cents={money.balanceCents} note="Raised minus spent" />
       </dl>
+      {/* The Fund's own books: a line of their own, never added to the figures above. */}
+      <FundLine money={money.fund} />
       <div className="flex flex-col gap-3 border-t border-rule-soft px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1 text-sm">
           {money.inKindCents > 0 ? (
