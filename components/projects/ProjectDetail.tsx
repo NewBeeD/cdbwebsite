@@ -17,6 +17,7 @@ import {
 } from "@/lib/projects";
 import { photoSources } from "@/lib/photo-src";
 import type { ProjectPage } from "@/lib/projects.server";
+import { newsHref, newsPostPath } from "@/lib/news";
 import { FUND_HREF, SITE } from "@/lib/site";
 
 // The sections of one project's page (plan, section 4), in the plan's order. Each says
@@ -450,15 +451,33 @@ export function UpdatesLog({ project }: { project: ProjectPage }) {
                 </time>
                 {u.isSample ? <SampleTag /> : null}
               </p>
-              <h3 className="mt-0.5 text-lg font-bold text-balance">{u.title}</h3>
+              <h3 className="mt-0.5 text-lg font-bold text-balance">
+                <Link href={newsPostPath(u.slug)} className="text-ink">
+                  {u.title}
+                </Link>
+              </h3>
               <RichText text={u.body} className="mt-1" />
               <div className="mt-2">
                 <UpdatePhotos photos={u.photos} />
               </div>
+              {u.hasVideo ? (
+                <p className="mt-2">
+                  <Link href={newsPostPath(u.slug)} className="min-h-11 items-center">
+                    Watch the video with this update
+                  </Link>
+                </p>
+              ) : null}
             </li>
           ))}
         </ol>
       )}
+      {project.updates.length > 0 ? (
+        <p className="mt-4">
+          <Link href={newsHref({ project: project.slug })} className="min-h-11 items-center">
+            These updates on the news page
+          </Link>
+        </p>
+      ) : null}
     </DetailSection>
   );
 }

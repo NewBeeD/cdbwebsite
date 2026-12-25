@@ -26,6 +26,12 @@ export function originOf(url: string | undefined): string | null {
 /** Cloudflare Turnstile's script and widget frame (lib/turnstile.ts), when it is on. */
 const TURNSTILE_ORIGIN = "https://challenges.cloudflare.com";
 
+/**
+ * Facebook's video player, framed on a news post only after "Play the video" is pressed
+ * (components/news/FacebookVideo.tsx). Same value as FACEBOOK_FRAME_ORIGIN in lib/news.ts.
+ */
+const FACEBOOK_ORIGIN = "https://www.facebook.com";
+
 export function contentSecurityPolicy(env: Env = process.env): string {
   const dev = env.NODE_ENV === "development";
   const supabase = originOf(env.NEXT_PUBLIC_SUPABASE_URL);
@@ -42,7 +48,7 @@ export function contentSecurityPolicy(env: Env = process.env): string {
     `img-src ${list("'self'", "data:", "blob:", supabase)}`,
     "font-src 'self'",
     `connect-src ${list("'self'", supabase, analytics, turnstile, dev && "ws:")}`,
-    `frame-src ${list(turnstile) || "'none'"}`,
+    `frame-src ${list(turnstile, FACEBOOK_ORIGIN)}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

@@ -174,6 +174,13 @@ enum UpdateStatus {
   @@map("update_status")
 }
 
+enum SignupChannel {
+  email
+  whatsapp
+
+  @@map("signup_channel")
+}
+
 enum EventType {
   sport
   youth
@@ -626,6 +633,9 @@ model Update {
   publishedAt DateTime?    @map("published_at") @db.Timestamptz
   projectId   String?      @map("project_id") @db.Uuid
   villages    Village[]
+  /// A Facebook video shown with the post (https://www.facebook.com/... or https://fb.watch/...).
+  /// Loaded only when tapped, to save data. Database check on the address.
+  videoUrl    String?      @map("video_url")
   authorId    String       @map("author_id") @db.Uuid
   isSample    Boolean      @default(false) @map("is_sample")
   createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamptz
@@ -660,6 +670,36 @@ model ContactMessage {
   @@index([senderHash, createdAt])
   @@index([createdAt])
   @@map("contact_messages")
+}
+
+/// People who asked for news by email or WhatsApp (plan, section 8). PRIVATE: server-only,
+/// closed to the browser, never shown or shared. The consent is stored with the sign-up:
+/// the exact words agreed to and the database's time. Kept as signed up; only confirmedAt
+/// (email link, or the admin for WhatsApp) and stoppedAt may be set, once each. Deletable
+/// for a "forget me" request.
+model Subscriber {
+  id          String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  channel     SignupChannel
+  /// A lower-case email address, or a phone number as digits with a leading + (E.164).
+  contact     String
+  name        String?
+  village     Village?
+  /// The exact sentence the person ticked to agree.
+  consentText String        @map("consent_text")
+  consentedAt DateTime      @default(now()) @map("consented_at") @db.Timestamptz
+  /// Email: when the confirmation link was used. WhatsApp: when the admin added the number.
+  confirmedAt DateTime?     @map("confirmed_at") @db.Timestamptz
+  stoppedAt   DateTime?     @map("stopped_at") @db.Timestamptz
+  /// SHA-256 of the secret in the confirm and stop links. Never the secret itself.
+  tokenHash   String        @unique @map("token_hash")
+  /// HMAC of the sender's IP address, only for the rate limit. Never the address itself.
+  senderHash  String        @map("sender_hash")
+  createdAt   DateTime      @default(now()) @map("created_at") @db.Timestamptz
+
+  @@unique([channel, contact])
+  @@index([senderHash, createdAt])
+  @@index([createdAt])
+  @@map("subscribers")
 }
 
 /// A line on the emergency page: a shelter, an emergency number, a road or a supply point.

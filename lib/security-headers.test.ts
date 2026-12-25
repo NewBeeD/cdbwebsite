@@ -25,11 +25,17 @@ describe("contentSecurityPolicy", () => {
       "base-uri 'self'",
       "form-action 'self'",
       "frame-ancestors 'none'",
-      "frame-src 'none'",
+      "frame-src https://www.facebook.com",
       "upgrade-insecure-requests",
     ]) {
       expect(csp).toContain(part);
     }
+  });
+
+  it("frames only Facebook's video player (news posts), and no script from it", () => {
+    const csp = contentSecurityPolicy(prod);
+    expect(csp).toMatch(/frame-src https:\/\/www\.facebook\.com(;|$)/);
+    expect(csp).not.toMatch(/script-src [^;]*facebook/);
   });
 
   it("allows signed Storage links for photos, and no eval in production", () => {

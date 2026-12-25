@@ -185,6 +185,7 @@ export type ProjectPage = ProjectCardData & {
     body: string;
     publishedAt: Date;
     isSample: boolean;
+    hasVideo: boolean;
     photos: PublicPhoto[];
   }[];
   /** The newest public change to anything on this project's page. */
@@ -283,6 +284,7 @@ export async function getProjectPage(slug: string): Promise<ProjectPage | null> 
           body: true,
           publishedAt: true,
           isSample: true,
+          videoUrl: true,
           updatedAt: true,
           photos: {
             where: publicPhotoWhere(),
@@ -395,6 +397,7 @@ export async function getProjectPage(slug: string): Promise<ProjectPage | null> 
               body: u.body,
               publishedAt: u.publishedAt,
               isSample: u.isSample,
+              hasVideo: u.videoUrl !== null,
               photos: u.photos.map((p) => ({ id: p.id, caption: p.caption })),
             },
           ]

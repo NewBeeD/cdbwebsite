@@ -1,6 +1,7 @@
 /**
  * The content admin's rules (migration *_content_admin), proved inside the database: who may
  * change projects, milestones, posts, photos, events and site settings, whatever the app does.
+ * Also the news rules (migration *_news): a post's video address and the private sign-up list.
  */
 import type { PGlite, Transaction } from "@electric-sql/pglite";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -426,5 +427,142 @@ describe("past government promises", () => {
     await expect(
       as(U.lead, (tx) => addPast(tx, { url: "https://example.com/sample" })),
     ).rejects.toThrow(/Only an admin or editor can change past promises/);
+  });
+});
+
+describe("news posts' videos", () => {
+  it("take only a Facebook video address", async () => {
+    const res = await as(U.editor, (tx) => addUpdate(tx, null, U.editor, "sample-video-post"));
+    const id = res.rows[0].id;
+    const setVideo = (url: string) =>
+      as(U.editor, (tx) => tx.query(`UPDATE updates SET video_url = $2 WHERE id = $1`, [id, url]));
+    await setVideo("https://www.facebook.com/SamplePage/videos/1234567890/");
+    await setVideo("https://fb.watch/AbC123/");
+    for (const bad of [
+      "http://www.facebook.com/SamplePage/videos/1",
+      "https://www.youtube.com/watch?v=abc",
+      "https://evil.example/facebook.com/videos/1",
+      'https://www.facebook.com/x"><script>',
+    ]) {
+      await expect(setVideo(bad)).rejects.toThrow(/updates_video_url_facebook/);
+    }
+  });
+});
+
+describe("news sign-ups", () => {
+  let n = 0;
+  const signUp = (channel: string, contact: string, extra: Record<string, unknown> = {}) => {
+    n += 1;
+    const cols = [
+      "channel",
+      "contact",
+      "consent_text",
+      "token_hash",
+      "sender_hash",
+      ...Object.keys(extra),
+    ];
+    const vals = [
+      channel,
+      contact,
+      "SAMPLE consent words",
+      `${"t".repeat(40)}${n}`,
+      "sample-hash",
+      ...Object.values(extra),
+    ];
+    return db.query<{ id: string; consented_at: Date }>(
+      `INSERT INTO subscribers (${cols.join(", ")})
+       VALUES (${vals.map((_, i) => `$${i + 1}`).join(", ")}) RETURNING id, consented_at`,
+      vals,
+    );
+  };
+
+  it("keep the shape of an email or WhatsApp number, one row per person", async () => {
+    await signUp("email", "sample.one@example.test");
+    await signUp("whatsapp", "+17675550101");
+    await expect(signUp("email", "Sample.Two@Example.test")).rejects.toThrow(
+      /subscribers_contact_shape/,
+    );
+    await expect(signUp("email", "not-an-email")).rejects.toThrow(/subscribers_contact_shape/);
+    await expect(signUp("whatsapp", "767 555 0102")).rejects.toThrow(/subscribers_contact_shape/);
+    await expect(signUp("email", "sample.one@example.test")).rejects.toThrow(/unique/i);
+  });
+
+  it("need the consent words, stamped by the database's clock, and start unconfirmed", async () => {
+    await expect(
+      db.query(
+        `INSERT INTO subscribers (channel, contact, consent_text, token_hash, sender_hash)
+         VALUES ('email', 'sample.three@example.test', ' ', $1, 'h')`,
+        ["x".repeat(40)],
+      ),
+    ).rejects.toThrow(/subscribers_consent_text_present/);
+    const res = await signUp("email", "sample.four@example.test", {
+      consented_at: "2020-01-01T00:00:00Z",
+    });
+    expect(res.rows[0].consented_at.getFullYear()).toBeGreaterThan(2020);
+    await expect(
+      signUp("email", "sample.five@example.test", { confirmed_at: new Date().toISOString() }),
+    ).rejects.toThrow(/not confirmed or stopped yet/);
+  });
+
+  it("are kept as given: only confirming and stopping happen, once each", async () => {
+    const { id } = (await signUp("email", "sample.six@example.test")).rows[0];
+    await expect(
+      db.query(`UPDATE subscribers SET contact = 'sample.other@example.test' WHERE id = $1`, [id]),
+    ).rejects.toThrow(/kept as given/);
+    // The email link confirms (no staff actor).
+    await db.query(`UPDATE subscribers SET confirmed_at = '2000-01-01' WHERE id = $1`, [id]);
+    const row = await db.query<{ confirmed_at: Date }>(
+      `SELECT confirmed_at FROM subscribers WHERE id = $1`,
+      [id],
+    );
+    expect(row.rows[0].confirmed_at.getFullYear()).toBeGreaterThan(2000);
+    await expect(
+      db.query(`UPDATE subscribers SET confirmed_at = NULL WHERE id = $1`, [id]),
+    ).rejects.toThrow(/recorded once/);
+    await db.query(`UPDATE subscribers SET stopped_at = now() WHERE id = $1`, [id]);
+    await expect(
+      db.query(`UPDATE subscribers SET stopped_at = NULL WHERE id = $1`, [id]),
+    ).rejects.toThrow(/was stopped/);
+  });
+
+  it("have a WhatsApp number confirmed by an admin only, and stopped for someone by an admin only", async () => {
+    const { id } = (await signUp("whatsapp", "+17675550103")).rows[0];
+    await expect(
+      db.query(`UPDATE subscribers SET confirmed_at = now() WHERE id = $1`, [id]),
+    ).rejects.toThrow(/Only an admin confirms a WhatsApp number/);
+    await expect(
+      as(U.editor, (tx) =>
+        tx.query(`UPDATE subscribers SET confirmed_at = now() WHERE id = $1`, [id]),
+      ),
+    ).rejects.toThrow(/Only an admin confirms/);
+    await as(U.admin, (tx) =>
+      tx.query(`UPDATE subscribers SET confirmed_at = now() WHERE id = $1`, [id]),
+    );
+    await expect(
+      as(U.editor, (tx) =>
+        tx.query(`UPDATE subscribers SET stopped_at = now() WHERE id = $1`, [id]),
+      ),
+    ).rejects.toThrow(/Only an admin can stop/);
+    await as(U.admin, (tx) =>
+      tx.query(`UPDATE subscribers SET stopped_at = now() WHERE id = $1`, [id]),
+    );
+  });
+
+  it("are deleted only by the admin (or the site itself, replacing an old sign-up)", async () => {
+    const { id } = (await signUp("email", "sample.seven@example.test")).rows[0];
+    await expect(
+      as(U.editor, (tx) => tx.query(`DELETE FROM subscribers WHERE id = $1`, [id])),
+    ).rejects.toThrow(/Only an admin can delete/);
+    await as(U.admin, (tx) => tx.query(`DELETE FROM subscribers WHERE id = $1`, [id]));
+    const { id: id2 } = (await signUp("email", "sample.eight@example.test")).rows[0];
+    await db.query(`DELETE FROM subscribers WHERE id = $1`, [id2]);
+  });
+
+  it("are closed to the browser roles", async () => {
+    const grants = await db.query<{ n: number }>(
+      `SELECT count(*)::int AS n FROM information_schema.role_table_grants
+       WHERE table_name = 'subscribers' AND grantee IN ('anon', 'authenticated')`,
+    );
+    expect(grants.rows[0].n).toBe(0);
   });
 });

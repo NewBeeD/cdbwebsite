@@ -23,6 +23,7 @@ export type VillageUpdate = {
   body: string;
   publishedAt: Date;
   isSample: boolean;
+  hasVideo: boolean;
   project: { slug: string; name: string } | null;
   photos: PublicPhoto[];
 };
@@ -58,6 +59,7 @@ export async function getVillageUpdates(village: Village): Promise<VillageUpdate
       body: true,
       publishedAt: true,
       isSample: true,
+      videoUrl: true,
       project: { select: { slug: true, name: true } },
       photos: {
         where: publicPhotoWhere(),
@@ -66,7 +68,9 @@ export async function getVillageUpdates(village: Village): Promise<VillageUpdate
       },
     },
   });
-  return rows.flatMap((r) => (r.publishedAt ? [{ ...r, publishedAt: r.publishedAt }] : []));
+  return rows.flatMap(({ videoUrl, ...r }) =>
+    r.publishedAt ? [{ ...r, publishedAt: r.publishedAt, hasVideo: videoUrl !== null }] : [],
+  );
 }
 
 /** The newest public photos from the village's projects (consent checked on read). */

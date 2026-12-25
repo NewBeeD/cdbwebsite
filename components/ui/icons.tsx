@@ -194,3 +194,10 @@ export const DownloadIcon = (p: IconProps) => (
     <path d="M5 20h14" />
   </Svg>
 );
+
+export const PlayIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M10 8.5v7l6-3.5-6-3.5Z" />
+  </Svg>
+);

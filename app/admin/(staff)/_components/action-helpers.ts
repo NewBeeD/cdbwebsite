@@ -78,6 +78,8 @@ export const NOTICES = {
   published: "Published: it shows on the website now.",
   hidden: "Hidden: it is private again.",
   deleted: "Deleted.",
+  "signup-added": "Marked as added to the WhatsApp broadcast list.",
+  "signup-stopped": "Stopped: they get no more news.",
 } as const;
 
 export type NoticeCode = keyof typeof NOTICES;

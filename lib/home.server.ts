@@ -199,6 +199,7 @@ export type HomeUpdate = {
   body: string;
   publishedAt: Date;
   isSample: boolean;
+  hasVideo: boolean;
   project: { slug: string; name: string } | null;
   photos: PublicPhoto[];
 };
@@ -216,6 +217,7 @@ export async function getLatestUpdate(): Promise<HomeUpdate | null> {
       body: true,
       publishedAt: true,
       isSample: true,
+      videoUrl: true,
       project: { select: { slug: true, name: true } },
       photos: {
         where: publicPhotoWhere(),
@@ -224,7 +226,9 @@ export async function getLatestUpdate(): Promise<HomeUpdate | null> {
       },
     },
   });
-  return row?.publishedAt ? { ...row, publishedAt: row.publishedAt } : null;
+  if (!row?.publishedAt) return null;
+  const { videoUrl, ...rest } = row;
+  return { ...rest, publishedAt: row.publishedAt, hasVideo: videoUrl !== null };
 }
 
 /** One approved event by its slug, for "Add to calendar". */

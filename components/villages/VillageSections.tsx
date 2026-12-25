@@ -11,6 +11,7 @@ import { getPlan } from "@/content/manifesto";
 import { formatDate, formatEventWhen } from "@/lib/dates";
 import { EVENT_TYPE_LABELS, eventAnchor, eventWhere, splitEvents } from "@/lib/events";
 import { isPlanSlug } from "@/lib/manifesto";
+import { newsHref, newsPostPath } from "@/lib/news";
 import { photoSources } from "@/lib/photo-src";
 import type { Village } from "@/lib/places";
 import { trackerHref } from "@/lib/projects";
@@ -270,30 +271,49 @@ export async function VillageNews({ village }: { village: Village }) {
     );
   }
   return (
-    <ol className="space-y-4">
-      {updates.map((u) => (
-        <li key={u.slug}>
-          <article className="flex flex-col gap-2 rounded-md border-2 border-rule-soft bg-ground p-4">
-            <div className="flex flex-wrap items-start justify-between gap-2">
-              <h3 className="text-lg leading-snug font-bold text-balance">{u.title}</h3>
-              {u.isSample ? <SampleTag /> : null}
-            </div>
-            <p className="text-sm text-ink-muted">
-              Posted <time dateTime={u.publishedAt.toISOString()}>{formatDate(u.publishedAt)}</time>
-            </p>
-            <RichText text={u.body} />
-            <UpdatePhotos photos={u.photos} />
-            {u.project ? (
-              <p className="pt-1">
-                <Link href={`/projects/${u.project.slug}`} className="min-h-11 items-center">
-                  About this project: {u.project.name}
-                </Link>
+    <>
+      <ol className="space-y-4">
+        {updates.map((u) => (
+          <li key={u.slug}>
+            <article className="flex flex-col gap-2 rounded-md border-2 border-rule-soft bg-ground p-4">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <h3 className="text-lg leading-snug font-bold text-balance">
+                  <Link href={newsPostPath(u.slug)} className="text-ink">
+                    {u.title}
+                  </Link>
+                </h3>
+                {u.isSample ? <SampleTag /> : null}
+              </div>
+              <p className="text-sm text-ink-muted">
+                Posted{" "}
+                <time dateTime={u.publishedAt.toISOString()}>{formatDate(u.publishedAt)}</time>
               </p>
-            ) : null}
-          </article>
-        </li>
-      ))}
-    </ol>
+              <RichText text={u.body} />
+              <UpdatePhotos photos={u.photos} />
+              {u.hasVideo ? (
+                <p>
+                  <Link href={newsPostPath(u.slug)} className="min-h-11 items-center">
+                    Watch the video with this update
+                  </Link>
+                </p>
+              ) : null}
+              {u.project ? (
+                <p className="pt-1">
+                  <Link href={`/projects/${u.project.slug}`} className="min-h-11 items-center">
+                    About this project: {u.project.name}
+                  </Link>
+                </p>
+              ) : null}
+            </article>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-4">
+        <Link href={newsHref({ village })} className="min-h-11 items-center">
+          All news from {VILLAGE_PAGE_NAMES[village]}
+        </Link>
+      </p>
+    </>
   );
 }
 

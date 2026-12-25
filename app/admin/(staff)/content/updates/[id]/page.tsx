@@ -72,6 +72,7 @@ export default async function UpdateAdminPage({
           body: update.body,
           projectId: update.projectId,
           villages: update.villages,
+          videoUrl: update.videoUrl,
           published,
           isSample: update.isSample,
         }}

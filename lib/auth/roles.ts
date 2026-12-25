@@ -65,6 +65,7 @@ export type Section =
   | "content"
   | "promises"
   | "messages"
+  | "subscribers"
   | "emergency"
   | "checks"
   | "settings"
@@ -122,6 +123,12 @@ export const SECTIONS: Record<Section, SectionInfo> = {
     description: "Messages sent through the contact form (private).",
     roles: ["admin"],
   },
+  subscribers: {
+    href: "/admin/subscribers",
+    label: "News sign-ups",
+    description: "People who asked for news by email or WhatsApp (private).",
+    roles: ["admin"],
+  },
   emergency: {
     href: "/admin/emergency",
     label: "Emergency page",
@@ -162,6 +169,7 @@ export const SECTION_ORDER: readonly Section[] = [
   "content",
   "promises",
   "messages",
+  "subscribers",
   "checks",
   "emergency",
   "settings",

@@ -39,6 +39,11 @@ export const SAMPLE_NAMES = {
   pastRecap: "SAMPLE text. Forty people filled twelve bags.",
   eventContact: "SAMPLE Contact Person",
   update: "SAMPLE: The court fence is up",
+  /** An older post with a Facebook video, tagged Dublanc, about no project. */
+  videoUpdate: "SAMPLE: Meet a Dublanc baker",
+  videoUrl: "https://www.facebook.com/SamplePage/videos/1234567890/",
+  /** A draft: must never show. */
+  draftUpdate: "SAMPLE: Not published yet",
   partner: "SAMPLE Hardware Supplier",
   problem: "SAMPLE: The floor needs more cement than costed",
   thanked: "SAMPLE Thanked Volunteer",
@@ -431,6 +436,14 @@ export async function seedPublicSample(db: PGlite): Promise<void> {
        VALUES ('sample-e2e-fence', $1, 'SAMPLE text. Three workers finished the fence.',
                'published', '2026-09-27T12:00:00Z', $2, '{bioche}', $3, true)`,
       [SAMPLE_NAMES.update, projectIds.court, editor],
+    );
+    await tx.query(
+      `INSERT INTO updates (slug, title, body, status, published_at, villages, video_url,
+                            author_id, is_sample)
+       VALUES ('sample-e2e-baker', $1, 'SAMPLE text. **Fresh bread** every morning in Dublanc.',
+               'published', '2026-09-20T12:00:00Z', '{dublanc}', $2, $3, true),
+              ('sample-e2e-draft', $4, 'SAMPLE text.', 'draft', NULL, '{dublanc}', NULL, $3, true)`,
+      [SAMPLE_NAMES.videoUpdate, SAMPLE_NAMES.videoUrl, editor, SAMPLE_NAMES.draftUpdate],
     );
 
     // The court's page: budget, a partner, a volunteer day, an open problem, thank-yous.

@@ -48,6 +48,7 @@ export type UpdateFormInitial = {
   body: string;
   projectId: string | null;
   villages: string[];
+  videoUrl: string | null;
   published: boolean;
   isSample: boolean;
 };
@@ -103,6 +104,15 @@ export function UpdateForm({
         placeholder={needsProject ? "Choose one of your projects" : "Not about one project"}
         options={projects.map((p) => ({ value: p.id, label: p.name }))}
         error={errors.projectId}
+      />
+      <TextField
+        name="videoUrl"
+        type="url"
+        label="Facebook video (optional)"
+        hint="On Facebook, open the video, press Share, then Copy link, and paste it here. It shows on the post's page and plays only when someone taps it, to save their data."
+        inputMode="url"
+        defaultValue={valueOf(state, "videoUrl", initial?.videoUrl)}
+        error={errors.videoUrl}
       />
       <CheckboxGroup legend="Villages it is about (optional)">
         {VILLAGES.map((v) => (

@@ -778,6 +778,7 @@ export async function getUpdateAdmin(id: string) {
       publishedAt: true,
       projectId: true,
       villages: true,
+      videoUrl: true,
       isSample: true,
       updatedAt: true,
       project: { select: { leadId: true, slug: true, name: true } },
@@ -793,7 +794,8 @@ export async function createUpdate(staff: Staff, input: UpdateInput): Promise<{ 
   return withActor(staff.id, async (tx) => {
     await editableProject(tx, staff, input.projectId);
     const slug = await freeSlug(
-      async (s) => (await tx.update.count({ where: { slug: s } })) > 0,
+      // "subscription" is a page of its own (/news/subscription), never a post.
+      async (s) => s === "subscription" || (await tx.update.count({ where: { slug: s } })) > 0,
       slugify(input.title),
     );
     return tx.update.create({
@@ -803,6 +805,7 @@ export async function createUpdate(staff: Staff, input: UpdateInput): Promise<{ 
         body: input.body,
         projectId: input.projectId,
         villages: input.villages,
+        videoUrl: input.videoUrl,
         status: input.publish ? "published" : "draft",
         publishedAt: input.publish ? new Date() : null,
         authorId: staff.id,
@@ -829,6 +832,7 @@ export async function saveUpdate(staff: Staff, id: string, input: UpdateInput) {
         body: input.body,
         projectId: input.projectId,
         villages: input.villages,
+        videoUrl: input.videoUrl,
         status: input.publish ? "published" : "draft",
         // The first publishing day stays the post's date.
         publishedAt: input.publish ? (current.publishedAt ?? new Date()) : current.publishedAt,

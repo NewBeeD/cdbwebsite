@@ -11,6 +11,8 @@ const WRITES = [
   "**/reports.spec.ts",
   "**/emergency-admin.spec.ts",
   "**/promises-admin.spec.ts",
+  // Not public data, but sign-ups share one rate limit, so they run one file at a time.
+  "**/news-signup.spec.ts",
 ];
 /** Page weight and timings on slow 3G (Prompt 5.2): run alone, last. */
 const PERF = ["**/performance.spec.ts"];

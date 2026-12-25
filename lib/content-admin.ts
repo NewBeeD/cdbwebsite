@@ -5,6 +5,7 @@
 import { STATUS_LABELS } from "./design/status";
 import { EVENT_TYPE_LABELS, type EventType } from "./events";
 import { parseAmount, parseDay, VILLAGES, type VillageValue } from "./money-entry";
+import { parseVideoUrl } from "./news";
 import { toDesignStatus, type DbProjectStatus } from "./places";
 
 export type FieldErrors = Record<string, string>;
@@ -434,6 +435,8 @@ export type UpdateInput = {
   body: string;
   projectId: string | null;
   villages: VillageValue[];
+  /** A Facebook video link (lib/news.ts parseVideoUrl), or null. */
+  videoUrl: string | null;
   publish: boolean;
   isSample: boolean;
 };
@@ -460,6 +463,13 @@ export function parseUpdate(
   } else if (!projectId && ctx.needsProject) {
     errors.projectId = "Choose which of your projects the post is about.";
   }
+  const rawVideo = field(form, "videoUrl").trim();
+  let videoUrl: string | null = null;
+  if (rawVideo) {
+    const video = parseVideoUrl(rawVideo);
+    if (video.ok) videoUrl = video.url;
+    else errors.videoUrl = video.error;
+  }
   if (Object.keys(errors).length) return { ok: false, errors };
   return {
     ok: true,
@@ -468,6 +478,7 @@ export function parseUpdate(
       body,
       projectId,
       villages: villagesFrom(form),
+      videoUrl,
       publish: field(form, "intent") === "publish",
       isSample: ticked(form, "isSample"),
     },

@@ -45,6 +45,7 @@ describe("sections by role", () => {
       "content",
       "promises",
       "messages",
+      "subscribers",
       "checks",
       "emergency",
       "settings",
