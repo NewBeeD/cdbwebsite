@@ -240,3 +240,191 @@ describe("site settings", () => {
     expect(log.rows[0].actor_id).toBe(U.admin);
   });
 });
+
+// Promise tracker (migration *_promises).
+describe("promises", () => {
+  const addPromise = (tx: Transaction, slug: string, extra = "") =>
+    tx.query<{ id: string }>(
+      `INSERT INTO promises (slug, title, villages, is_sample${extra ? ", " + extra.split("=")[0] : ""})
+       VALUES ($1, 'SAMPLE promise', '{bioche}', true${extra ? ", " + extra.split("=")[1] : ""})
+       RETURNING id`,
+      [slug],
+    );
+
+  it("start with the manifesto's promises for every village, all Not started", async () => {
+    const res = await db.query<{ village: string; n: number; started: number }>(
+      `SELECT v AS village, count(*)::int AS n,
+              count(*) FILTER (WHERE status <> 'not_started')::int AS started
+       FROM promises, unnest(villages) v WHERE NOT is_sample GROUP BY v ORDER BY v`,
+    );
+    expect(res.rows).toEqual([
+      { village: "colihaut", n: 7, started: 0 },
+      { village: "dublanc", n: 10, started: 0 },
+      { village: "bioche", n: 4, started: 0 },
+    ]);
+    const syndicate = await db.query<{ n: number }>(
+      `SELECT count(*)::int AS n FROM promises WHERE syndicate`,
+    );
+    expect(syndicate.rows[0].n).toBe(4);
+  });
+
+  it("are changed only by an admin or editor", async () => {
+    await as(U.editor, (tx) => addPromise(tx, "sample-by-editor"));
+    for (const who of [U.lead, U.treasurer]) {
+      await expect(as(who, (tx) => addPromise(tx, `sample-by-${who.slice(-2)}`))).rejects.toThrow(
+        /Only an admin or editor can change promises/,
+      );
+    }
+  });
+
+  it("need a reason to be marked Changed, and keep every change in their history", async () => {
+    const { rows } = await as(U.editor, (tx) => addPromise(tx, "sample-history"));
+    const id = rows[0].id;
+    await expect(
+      as(U.editor, (tx) => tx.query(`UPDATE promises SET status = 'changed' WHERE id = $1`, [id])),
+    ).rejects.toThrow(/promises_changed_needs_reason/);
+    await expect(
+      as(U.editor, (tx) =>
+        tx.query(`UPDATE promises SET status = 'changed', reason = '  ' WHERE id = $1`, [id]),
+      ),
+    ).rejects.toThrow(/promises_changed_needs_reason/);
+    await as(U.editor, (tx) =>
+      tx.query(
+        `UPDATE promises SET status = 'working_on_it', reason = 'SAMPLE started' WHERE id = $1`,
+        [id],
+      ),
+    );
+    // Moving it is not a change to the promise: no history row.
+    await as(U.admin, (tx) => tx.query(`UPDATE promises SET position = 5 WHERE id = $1`, [id]));
+    await as(U.admin, (tx) =>
+      tx.query(
+        `UPDATE promises SET status = 'changed', reason = 'SAMPLE now a bigger court',
+           title = 'SAMPLE promise, reworded' WHERE id = $1`,
+        [id],
+      ),
+    );
+    const history = await db.query<{
+      status: string;
+      reason: string | null;
+      title: string;
+      changed_by: string | null;
+    }>(
+      `SELECT status, reason, title, changed_by FROM promise_changes
+       WHERE promise_id = $1 ORDER BY changed_at`,
+      [id],
+    );
+    expect(history.rows).toEqual([
+      { status: "not_started", reason: null, title: "SAMPLE promise", changed_by: U.editor },
+      {
+        status: "working_on_it",
+        reason: "SAMPLE started",
+        title: "SAMPLE promise",
+        changed_by: U.editor,
+      },
+      {
+        status: "changed",
+        reason: "SAMPLE now a bigger court",
+        title: "SAMPLE promise, reworded",
+        changed_by: U.admin,
+      },
+    ]);
+  });
+
+  it("are never deleted, and their history is written by the database only", async () => {
+    const { rows } = await as(U.editor, (tx) => addPromise(tx, "sample-kept"));
+    const id = rows[0].id;
+    for (const who of [U.admin, U.editor]) {
+      await expect(
+        as(who, (tx) => tx.query(`DELETE FROM promises WHERE id = $1`, [id])),
+      ).rejects.toThrow(/A promise is never deleted/);
+    }
+    await expect(db.query(`DELETE FROM promises WHERE id = $1`, [id])).rejects.toThrow(
+      /never deleted/,
+    );
+    await expect(
+      as(U.admin, (tx) =>
+        tx.query(
+          `INSERT INTO promise_changes (promise_id, status, title) VALUES ($1, 'done', 'SAMPLE')`,
+          [id],
+        ),
+      ),
+    ).rejects.toThrow(/history is written by the database only/);
+    await expect(
+      db.query(`UPDATE promise_changes SET reason = 'x' WHERE promise_id = $1`, [id]),
+    ).rejects.toThrow(/append-only/);
+    await expect(
+      db.query(`DELETE FROM promise_changes WHERE promise_id = $1`, [id]),
+    ).rejects.toThrow(/append-only/);
+  });
+
+  it("keep to the plans, and Syndicate's promises sit in Dublanc", async () => {
+    await expect(
+      as(U.editor, (tx) => addPromise(tx, "sample-bad-plan", "plan_slug='no-such-plan'")),
+    ).rejects.toThrow(/promises_plan_known/);
+    await expect(
+      as(U.editor, (tx) => addPromise(tx, "sample-bad-syndicate", "syndicate=true")),
+    ).rejects.toThrow(/promises_syndicate_in_dublanc/);
+  });
+});
+
+describe("past government promises", () => {
+  const addPast = (
+    tx: Transaction,
+    source: { url?: string | null; doc?: string | null },
+    saidOn = "2019-07-01",
+  ) =>
+    tx.query(
+      `INSERT INTO past_promises (title, said_by, said_on, source_url, source_document_id, source_label, is_sample)
+       VALUES ('SAMPLE promise', 'SAMPLE office', $1, $2, $3, 'SAMPLE source', true)`,
+      [saidOn, source.url ?? null, source.doc ?? null],
+    );
+
+  it("are accepted only with a source and a date", async () => {
+    await as(U.editor, (tx) => addPast(tx, { url: "https://example.com/sample-budget" }));
+    await expect(as(U.editor, (tx) => addPast(tx, {}))).rejects.toThrow(
+      /past_promises_need_source/,
+    );
+    await expect(as(U.editor, (tx) => addPast(tx, { url: "not a link" }))).rejects.toThrow(
+      /past_promises_source_url_shape/,
+    );
+    await expect(
+      as(U.editor, (tx) =>
+        tx.query(
+          `INSERT INTO past_promises (title, said_by, source_url, source_label)
+           VALUES ('SAMPLE', 'SAMPLE', 'https://example.com', 'SAMPLE')`,
+        ),
+      ),
+    ).rejects.toThrow(/said_on/);
+    await expect(
+      as(U.editor, (tx) => addPast(tx, { url: "https://example.com/x" }, "2999-01-01")),
+    ).rejects.toThrow(/can't be in the future/);
+  });
+
+  it("take a document source only when it is a public document", async () => {
+    const privateDoc = await as(U.editor, (tx) =>
+      tx.query<{ id: string }>(
+        `INSERT INTO documents (kind, title, storage_path, mime_type, uploaded_by, updated_at)
+         VALUES ('report', 'SAMPLE budget', 'sample/budget.pdf', 'application/pdf', $1, now())
+         RETURNING id`,
+        [U.editor],
+      ),
+    );
+    const doc = privateDoc.rows[0].id;
+    await expect(as(U.editor, (tx) => addPast(tx, { doc }))).rejects.toThrow(
+      /source must be a public document/,
+    );
+    await as(U.editor, (tx) =>
+      tx.query(
+        `UPDATE documents SET is_public = true, approved_by = $2, approved_at = now() WHERE id = $1`,
+        [doc, U.editor],
+      ),
+    );
+    await as(U.editor, (tx) => addPast(tx, { doc }));
+  });
+
+  it("are changed only by an admin or editor", async () => {
+    await expect(
+      as(U.lead, (tx) => addPast(tx, { url: "https://example.com/sample" })),
+    ).rejects.toThrow(/Only an admin or editor can change past promises/);
+  });
+});

@@ -24,10 +24,10 @@ import { newestDate } from "@/lib/last-updated";
 import { pageMetadata } from "@/lib/metadata";
 import type { Village } from "@/lib/places";
 import { SITE } from "@/lib/site";
-import { VILLAGE_PROMISES } from "@/lib/village-promises";
 import {
   isVillage,
   VILLAGE_PAGE_NAMES,
+  VILLAGE_TAGLINES,
   VILLAGES,
   VILLAGES_HREF,
   villagePath,
@@ -63,12 +63,12 @@ const SECTIONS = [
 /**
  * One village's page (plan, section 9): only that village's projects, promises, events and
  * news, plus what people here have asked for, its local groups and businesses. The words,
- * needs and groups live in content/villages/<village>.mdx; projects, events, news and
- * photos stream in from the database, each section on its own.
+ * needs and groups live in content/villages/<village>.mdx; projects, promises, events, news
+ * and photos stream in from the database, each section on its own.
  *
  * The village comes from the URL, so it is read inside Suspense: one shared shell serves
  * every link to this route. All three villages are prerendered (generateStaticParams), so
- * a first visit still gets the whole page, words and promises included, in its HTML.
+ * a first visit still gets the whole page's words in its HTML.
  */
 export default function VillagePage({ params }: PageProps<"/villages/[village]">) {
   return (
@@ -84,7 +84,7 @@ function VillageContent({ village }: { village: string }) {
   if (!isVillage(village)) notFound();
   const content = getVillageContent(village);
   const name = VILLAGE_PAGE_NAMES[village];
-  const tagline = VILLAGE_PROMISES.find((p) => p.village === village)?.tagline;
+  const tagline = VILLAGE_TAGLINES[village];
   const { Content } = content;
 
   return (
@@ -134,7 +134,11 @@ function VillageContent({ village }: { village: string }) {
         </HomeSection>
 
         <HomeSection id="promises" title="What we promised here" sub="From the draft manifesto">
-          <VillagePromiseList village={village} />
+          <Suspense fallback={<SectionLoading what="promises" className="min-h-48" />}>
+            <Suspense fallback={<SectionLoading what="promises" className="min-h-48" />}>
+              <VillagePromiseList village={village} />
+            </Suspense>
+          </Suspense>
         </HomeSection>
 
         <HomeSection id="events" title="Events" sub={<Kweyol phrase={KWEYOL.together} />}>

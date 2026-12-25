@@ -6,8 +6,13 @@ import { ChevronRightIcon } from "@/components/ui/icons";
 import { KWEYOL } from "@/lib/kweyol";
 import { pageMetadata } from "@/lib/metadata";
 import { SITE } from "@/lib/site";
-import { VILLAGE_PROMISES } from "@/lib/village-promises";
-import { VILLAGE_PAGE_NAMES, VILLAGES, VILLAGES_HREF, villagePath } from "@/lib/villages";
+import {
+  VILLAGE_PAGE_NAMES,
+  VILLAGE_TAGLINES,
+  VILLAGES,
+  VILLAGES_HREF,
+  villagePath,
+} from "@/lib/villages";
 
 const TITLE = "Villages";
 const DESCRIPTION =
@@ -34,7 +39,7 @@ export default function VillagesPage() {
       />
       <ul className="grid gap-4 md:grid-cols-3">
         {VILLAGES.map((v) => {
-          const tagline = VILLAGE_PROMISES.find((p) => p.village === v)?.tagline;
+          const tagline = VILLAGE_TAGLINES[v];
           return (
             <li key={v}>
               <NextLink

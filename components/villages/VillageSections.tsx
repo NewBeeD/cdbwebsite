@@ -14,7 +14,9 @@ import { isPlanSlug } from "@/lib/manifesto";
 import { photoSources } from "@/lib/photo-src";
 import type { Village } from "@/lib/places";
 import { trackerHref } from "@/lib/projects";
-import { VILLAGE_PROMISES } from "@/lib/village-promises";
+import { groupForVillage, PROMISE_GAPS, promisesHref } from "@/lib/promises";
+import { getPublicPromises } from "@/lib/promises.server";
+import { PromiseList } from "@/components/promises/PromiseList";
 import {
   GROUP_KIND_LABELS,
   VILLAGE_PAGE_NAMES,
@@ -29,7 +31,8 @@ import {
 } from "@/lib/villages.server";
 
 // The sections of a village page (plan, section 9). The ones from the database stream in,
-// each on its own; the written ones (promises, needs, groups) are in the static shell.
+// each on its own (promises too, now that they carry a status); the written ones (needs,
+// groups) are in the static shell.
 
 const planTitle = (slug: string | null) => (slug && isPlanSlug(slug) ? getPlan(slug).title : null);
 
@@ -124,45 +127,41 @@ export async function VillageProjects({ village }: { village: Village }) {
   );
 }
 
-/** The manifesto's promises for this village, in its own words and order. */
-export function VillagePromiseList({ village }: { village: Village }) {
-  const v = VILLAGE_PROMISES.find((p) => p.village === village);
-  if (!v) return null;
+/**
+ * The manifesto's promises for this village, in its own words and order, each with its
+ * status today (promise tracker). Syndicate's are its own group on Dublanc's page.
+ */
+export async function VillagePromiseList({ village }: { village: Village }) {
+  await connection();
+  let promises;
+  try {
+    promises = await getPublicPromises();
+  } catch (error) {
+    console.error(`Village ${village}: could not load promises`, error);
+    return <SectionUnavailable what="promises" />;
+  }
+  const groups = groupForVillage(promises, village);
+  if (groups.length === 0) {
+    return (
+      <EmptyState title="No promises written down here yet">
+        The manifesto&rsquo;s promises for {VILLAGE_PAGE_NAMES[village]} show here, with what has
+        happened since.
+      </EmptyState>
+    );
+  }
   return (
     <>
-      {v.groups.map((g) => (
-        <div key={g.heading} className="mt-4 first:mt-0">
-          {v.groups.length > 1 ? <h3 className="text-lg font-bold">{g.heading}:</h3> : null}
-          <ul className="mt-2 divide-y-2 divide-rule-soft border-y-2 border-rule-soft">
-            {g.promises.map((p) => {
-              const plan = p.plan ? getPlan(p.plan) : null;
-              return (
-                <li
-                  key={p.title}
-                  className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-                >
-                  <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold">
-                    {p.title}
-                    {g.syndicate ? <Tag>Syndicate commitment</Tag> : null}
-                  </p>
-                  {plan ? (
-                    <NextLink
-                      href={`/plan/${plan.slug}`}
-                      className="inline-flex min-h-11 shrink-0 items-center text-sm font-medium text-action underline underline-offset-[0.2em] hover:text-action-hover sm:min-h-0"
-                    >
-                      <span className="sr-only">{p.title}: </span>
-                      Plan {plan.number}: {plan.title}
-                    </NextLink>
-                  ) : null}
-                </li>
-              );
-            })}
-          </ul>
+      {groups.map((g) => (
+        <div key={g.key} className="mt-4 first:mt-0">
+          {groups.length > 1 ? <h3 className="mb-2 text-lg font-bold">{g.heading}:</h3> : null}
+          <PromiseList promises={g.promises} syndicate={g.syndicate} />
         </div>
       ))}
       <p className="mt-4 max-w-[65ch] text-pretty text-ink-muted">
         Progress on each promise shows in the projects above.{" "}
-        <Link href={`/plan/villages#${village}`}>All four communities&rsquo; promises</Link>
+        <Link href={promisesHref({ village })}>
+          Every promise for {VILLAGE_PAGE_NAMES[village]}, in the promise tracker
+        </Link>
       </p>
     </>
   );
@@ -306,7 +305,7 @@ export function VillageNeeds({
   village: Village;
   needs: readonly VillageNeed[];
 }) {
-  const toConfirm = VILLAGE_PROMISES.find((p) => p.village === village)?.toConfirm;
+  const toConfirm = PROMISE_GAPS[village];
   return (
     <>
       {needs.length > 0 ? (

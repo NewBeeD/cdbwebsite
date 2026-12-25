@@ -11,6 +11,7 @@ import { parsePageFrontmatter } from "@/lib/content";
 import { KWEYOL } from "@/lib/kweyol";
 import { newestPlanUpdate } from "@/lib/manifesto";
 import { pageMetadata } from "@/lib/metadata";
+import { PROMISES_PATH } from "@/lib/promises";
 import { SITE } from "@/lib/site";
 
 const page = parsePageFrontmatter("plan-overview.mdx", frontmatter);
@@ -81,6 +82,24 @@ export default function PlanPage() {
         <p className="mt-3">
           <Link href="/plan/villages" className="min-h-11 items-center">
             See the promises for each community
+          </Link>
+        </p>
+      </section>
+
+      <section
+        aria-labelledby="tracker-title"
+        className="mt-4 rounded-md bg-ground-2 px-4 py-5 sm:px-6"
+      >
+        <h2 id="tracker-title" className="text-2xl font-bold">
+          What I said vs. what&rsquo;s happened
+        </h2>
+        <p className="mt-2 max-w-[60ch] text-pretty">
+          Every promise, with where it stands today: not started, working on it, advocating, done,
+          or changed, and if it changed, why.
+        </p>
+        <p className="mt-3">
+          <Link href={PROMISES_PATH} className="min-h-11 items-center">
+            Open the promise tracker
           </Link>
         </p>
       </section>

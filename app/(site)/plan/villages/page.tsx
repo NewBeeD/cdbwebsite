@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
-import NextLink from "@/components/ui/NextLink";
+import { connection } from "next/server";
+import { Suspense } from "react";
 import { DraftNotice } from "@/components/content/DraftNotice";
 import { Todo } from "@/components/content/Marks";
+import { SectionLoading, SectionUnavailable } from "@/components/home/Section";
+import { PromiseList } from "@/components/promises/PromiseList";
 import { Kweyol, PageFoot, PageHeader } from "@/components/site";
-import { Link, Tag } from "@/components/ui";
-import { getPlan } from "@/content/manifesto";
+import { Link } from "@/components/ui";
 import { KWEYOL } from "@/lib/kweyol";
 import { pageMetadata } from "@/lib/metadata";
+import type { Village } from "@/lib/places";
+import { groupForVillage, PROMISE_GAPS, PROMISES_PATH, promisesHref } from "@/lib/promises";
+import { getPublicPromises } from "@/lib/promises.server";
 import { SITE } from "@/lib/site";
-import { VILLAGE_PROMISES } from "@/lib/village-promises";
-import { villagePath } from "@/lib/villages";
+import { VILLAGE_PAGE_NAMES, VILLAGE_TAGLINES, VILLAGES, villagePath } from "@/lib/villages";
 
 const TITLE = "Our four communities";
 const DESCRIPTION =
@@ -21,12 +25,13 @@ export const metadata: Metadata = pageMetadata({
   path: "/plan/villages",
 });
 
-/** When the words on this page (and lib/village-promises.ts) last changed. */
-const COPY_UPDATED = "2026-12-22";
+/** When the words on this page last changed. */
+const COPY_UPDATED = "2026-12-25";
 
 /**
- * "Our four communities" from the manifesto, community by community. Syndicate sits in
- * Dublanc's section, and its promises always say "Syndicate commitment".
+ * "Our four communities" from the manifesto, community by community, each promise with its
+ * status today (from the promise tracker). Syndicate sits in Dublanc's section, and its
+ * promises always say "Syndicate commitment".
  */
 export default function VillagePromisesPage() {
   return (
@@ -39,17 +44,17 @@ export default function VillagePromisesPage() {
         ]}
         kicker={<Kweyol phrase={KWEYOL.everyVillage} />}
         title={TITLE}
-        lead="Every community has its own story and its own needs. Here is what we will do in each."
+        lead="Every community has its own story and its own needs. Here is what we will do in each, and where each promise stands."
       >
         <nav aria-label="Jump to a community" className="mt-4">
           <ul className="flex flex-wrap gap-2">
-            {VILLAGE_PROMISES.map((v) => (
-              <li key={v.village}>
+            {VILLAGES.map((v) => (
+              <li key={v}>
                 <a
-                  href={`#${v.village}`}
+                  href={`#${v}`}
                   className="inline-flex min-h-11 items-center rounded-md border-2 border-rule px-3 font-semibold text-action hover:border-action"
                 >
-                  {v.heading}
+                  {VILLAGE_PAGE_NAMES[v]}
                 </a>
               </li>
             ))}
@@ -59,56 +64,22 @@ export default function VillagePromisesPage() {
       <DraftNotice />
 
       <div className="space-y-12">
-        {VILLAGE_PROMISES.map((v) => (
-          <section
-            key={v.village}
-            id={v.village}
-            aria-labelledby={`${v.village}-title`}
-            className="scroll-mt-4"
-          >
-            <h2 id={`${v.village}-title`} className="text-2xl font-bold">
-              {v.heading}
+        {VILLAGES.map((v) => (
+          <section key={v} id={v} aria-labelledby={`${v}-title`} className="scroll-mt-4">
+            <h2 id={`${v}-title`} className="text-2xl font-bold">
+              {VILLAGE_PAGE_NAMES[v]}
             </h2>
-            <p className="mt-1 max-w-[60ch] text-lg text-pretty italic">{v.tagline}</p>
-            {v.groups.map((g) => (
-              <div key={g.heading} className="mt-5">
-                <h3 className="text-lg font-bold">{g.heading}:</h3>
-                <ul className="mt-2 divide-y-2 divide-rule-soft border-y-2 border-rule-soft">
-                  {g.promises.map((p) => {
-                    const plan = p.plan ? getPlan(p.plan) : null;
-                    return (
-                      <li
-                        key={p.title}
-                        className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-                      >
-                        <div>
-                          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold">
-                            {p.title}
-                            {g.syndicate ? <Tag>Syndicate commitment</Tag> : null}
-                          </p>
-                          {p.detail ? (
-                            <p className="mt-1 max-w-[60ch] text-pretty">{p.detail}</p>
-                          ) : null}
-                        </div>
-                        {plan ? (
-                          <NextLink
-                            href={`/plan/${plan.slug}`}
-                            className="inline-flex min-h-11 shrink-0 items-center text-sm font-medium text-action underline underline-offset-[0.2em] hover:text-action-hover sm:min-h-0"
-                          >
-                            <span className="sr-only">{p.title}: </span>
-                            Plan {plan.number}: {plan.title}
-                          </NextLink>
-                        ) : null}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            ))}
-            {v.toConfirm ? <Todo>{v.toConfirm}</Todo> : null}
-            <p className="mt-3">
-              <Link href={villagePath(v.village)} className="min-h-11 items-center">
-                {v.heading}: projects, events and news
+            <p className="mt-1 max-w-[60ch] text-lg text-pretty italic">{VILLAGE_TAGLINES[v]}</p>
+            <Suspense fallback={<SectionLoading what="promises" className="mt-5 min-h-40" />}>
+              <Promises village={v} />
+            </Suspense>
+            {PROMISE_GAPS[v] ? <Todo>{PROMISE_GAPS[v]}</Todo> : null}
+            <p className="mt-3 flex flex-col gap-x-6 sm:flex-row sm:flex-wrap">
+              <Link href={villagePath(v)} className="min-h-11 items-center">
+                {VILLAGE_PAGE_NAMES[v]}: projects, events and news
+              </Link>
+              <Link href={promisesHref({ village: v })} className="min-h-11 items-center">
+                In the promise tracker
               </Link>
             </p>
           </section>
@@ -117,15 +88,40 @@ export default function VillagePromisesPage() {
 
       <p className="mt-10 max-w-[65ch] text-pretty text-ink-muted">
         These promises carry no number targets. Progress is shown in the{" "}
-        <Link href="/projects">project tracker</Link>. Read each plan in full in{" "}
+        <Link href="/projects">project tracker</Link>, and every promise&rsquo;s status and history
+        in the <Link href={PROMISES_PATH}>promise tracker</Link>. Read each plan in full in{" "}
         <Link href="/plan">The Plan</Link>.
       </p>
 
       <PageFoot
         path="/plan/villages"
         shareText={`${TITLE}: ${SITE.name}`}
+        sources={["promises"]}
         contentUpdated={COPY_UPDATED}
       />
+    </>
+  );
+}
+
+async function Promises({ village }: { village: Village }) {
+  await connection();
+  let promises;
+  try {
+    promises = await getPublicPromises();
+  } catch (error) {
+    console.error(`Our four communities: could not load ${village}'s promises`, error);
+    return <SectionUnavailable what="promises" />;
+  }
+  // The whole constituency's promises are listed once, in the tracker, not under each village.
+  const groups = groupForVillage(promises, village).filter((g) => g.key !== "constituency");
+  return (
+    <>
+      {groups.map((g) => (
+        <div key={g.key} className="mt-5">
+          <h3 className="mb-2 text-lg font-bold">{g.heading}:</h3>
+          <PromiseList promises={g.promises} syndicate={g.syndicate} />
+        </div>
+      ))}
     </>
   );
 }

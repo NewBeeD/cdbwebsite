@@ -10,7 +10,6 @@ import {
   PLAN_SLUGS,
   planNumber,
 } from "./manifesto";
-import { VILLAGE_PROMISES } from "./village-promises";
 
 const root = join(import.meta.dirname, "..");
 const manifestoDir = join(root, "content/manifesto");
@@ -162,35 +161,5 @@ describe("plan helpers", () => {
       "2026-03-01",
     );
     expect(newestPlanUpdate([])).toBeNull();
-  });
-});
-
-describe("our four communities", () => {
-  it("lists Colihaut, Dublanc and Syndicate, then Bioche, as in the manifesto", () => {
-    expect(VILLAGE_PROMISES.map((v) => v.heading)).toEqual([
-      "Colihaut",
-      "Dublanc and Syndicate",
-      "Bioche",
-    ]);
-  });
-
-  it("keeps Syndicate's promises in their own group, marked as Syndicate commitments", () => {
-    const groups = VILLAGE_PROMISES.flatMap((v) => v.groups);
-    const syndicate = groups.filter((g) => g.syndicate);
-    expect(syndicate).toHaveLength(1);
-    expect(syndicate[0].heading).toBe("What we will do in Syndicate");
-    expect(syndicate[0].promises.map((p) => p.title)).toEqual([
-      "Electricity for Syndicate",
-      "Better roads for Syndicate",
-      "Support for farmers: inputs, tools, training and markets",
-      "Online selling for Syndicate's produce",
-    ]);
-  });
-
-  it("names no promise twice in a community", () => {
-    for (const v of VILLAGE_PROMISES) {
-      const titles = v.groups.flatMap((g) => g.promises.map((p) => p.title));
-      expect(new Set(titles).size).toBe(titles.length);
-    }
   });
 });

@@ -31,7 +31,7 @@ export const ROLE_DESCRIPTIONS: Record<Role, string> = {
   project_lead: "Updates milestones and news for their own projects.",
   reviewer: "Approves money entries (the second sign-off).",
   board_member: "Approves Fund money and checks Fund reconciliations.",
-  volunteer: "Reads and answers \"Check on someone\" requests in an emergency.",
+  volunteer: 'Reads and answers "Check on someone" requests in an emergency.',
 };
 
 /**
@@ -63,6 +63,7 @@ export type Section =
   | "reports"
   | "projects"
   | "content"
+  | "promises"
   | "messages"
   | "emergency"
   | "checks"
@@ -109,6 +110,12 @@ export const SECTIONS: Record<Section, SectionInfo> = {
     description: "News posts, events and documents.",
     roles: ["admin", "editor", "project_lead"],
   },
+  promises: {
+    href: "/admin/promises",
+    label: "Promises",
+    description: "The promise tracker, and the record of past government promises.",
+    roles: ["admin", "editor"],
+  },
   messages: {
     href: "/admin/messages",
     label: "Messages",
@@ -153,6 +160,7 @@ export const SECTION_ORDER: readonly Section[] = [
   "reports",
   "projects",
   "content",
+  "promises",
   "messages",
   "checks",
   "emergency",

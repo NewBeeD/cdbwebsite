@@ -1,6 +1,7 @@
 import type { ComponentType, ReactNode, SVGProps } from "react";
 import { cx } from "@/lib/cx";
 import { STATUS_LABELS, type ProjectStatus } from "@/lib/design/status";
+import { PROMISE_STATUS_LABELS, PROMISE_STATUS_PLATES, type PromiseStatus } from "@/lib/promises";
 import {
   AdvocatingIcon,
   CompletedIcon,
@@ -72,6 +73,38 @@ export function StatusBadge({ status, reason, className }: StatusBadgeProps) {
         <span className="sr-only">Status: </span>
         {STATUS_LABELS[status]}
         {status === "on-hold" && reason ? <span className="font-medium">: {reason}</span> : null}
+      </span>
+    </span>
+  );
+}
+
+/**
+ * A promise's status (promise tracker): the plate of the project status it reads like
+ * (Not started = Idea's dashed outline, Done = Completed, Changed = On hold's stripes),
+ * with the promise's own words.
+ */
+export function PromiseStatusBadge({
+  status,
+  className,
+}: {
+  status: PromiseStatus;
+  className?: string;
+}) {
+  const plate = PROMISE_STATUS_PLATES[status];
+  const Icon = ICONS[plate];
+  return (
+    <span
+      className={cx(
+        "inline-flex max-w-full items-center gap-2 text-sm leading-tight font-bold text-ink",
+        className,
+      )}
+    >
+      <span className={cx("inline-flex size-7 shrink-0 items-center justify-center", PLATE[plate])}>
+        <Icon size={16} strokeWidth={2.5} />
+      </span>
+      <span>
+        <span className="sr-only">Status: </span>
+        {PROMISE_STATUS_LABELS[status]}
       </span>
     </span>
   );

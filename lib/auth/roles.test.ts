@@ -43,6 +43,7 @@ describe("sections by role", () => {
       "reports",
       "projects",
       "content",
+      "promises",
       "messages",
       "checks",
       "emergency",
@@ -54,7 +55,13 @@ describe("sections by role", () => {
 
   it("keeps check requests for the admin and volunteers, and asks volunteers for two-factor", () => {
     expect(sectionsFor(["volunteer"])).toEqual(["dashboard", "checks"]);
-    for (const role of ["treasurer", "editor", "project_lead", "reviewer", "board_member"] as Role[]) {
+    for (const role of [
+      "treasurer",
+      "editor",
+      "project_lead",
+      "reviewer",
+      "board_member",
+    ] as Role[]) {
       expect(canAccess([role], "checks")).toBe(false);
     }
     expect(requiresTwoFactor(["volunteer"])).toBe(true);
@@ -82,6 +89,7 @@ describe("sections by role", () => {
       "reports",
       "projects",
       "content",
+      "promises",
       "emergency",
     ]);
   });

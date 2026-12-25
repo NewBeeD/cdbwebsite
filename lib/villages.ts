@@ -21,6 +21,14 @@ export function villagePath(village: Village): string {
   return `${VILLAGES_HREF}/${village}`;
 }
 
+/** The manifesto's one line about each community ("Our four communities"). */
+export const VILLAGE_TAGLINES: Record<Village, string> = {
+  colihaut: "A proud fishing village with beauty in its hills and strength in its people.",
+  dublanc:
+    "A village of fishers and sportsmen by the sea, and a growing farming community in the hills above it.",
+  bioche: "Small in size, big in heart. The village where I was raised.",
+};
+
 /** The page's name: Dublanc's always includes Syndicate. */
 export const VILLAGE_PAGE_NAMES: Record<Village, string> = {
   colihaut: "Colihaut",
@@ -137,7 +145,8 @@ export function parseVillageFrontmatter(village: Village, raw: unknown): Village
 /**
  * The newest public change to anything a village page shows ($1 = the village): its
  * projects and their milestones, advocacy, approved money and public photos, its approved
- * events, and published posts tagged with it or about one of its projects. Private or
+ * events, published posts tagged with it or about one of its projects, and its promises
+ * (and the whole constituency's). Private or
  * unapproved rows never count.
  */
 export const VILLAGE_LATEST_CHANGE_SQL = `
@@ -153,5 +162,7 @@ SELECT GREATEST(
   (SELECT max(updated_at) FROM events WHERE approved AND village = $1::village),
   (SELECT max(u.updated_at) FROM updates u
      WHERE u.status = 'published'
-       AND ($1::village = ANY (u.villages) OR u.project_id IN (SELECT id FROM vp)))
+       AND ($1::village = ANY (u.villages) OR u.project_id IN (SELECT id FROM vp))),
+  (SELECT max(p.updated_at) FROM promises p
+     WHERE $1::village = ANY (p.villages) OR cardinality(p.villages) = 0)
 ) AS latest`;

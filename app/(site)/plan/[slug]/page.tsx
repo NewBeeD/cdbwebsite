@@ -6,6 +6,7 @@ import { SampleNotice } from "@/components/content/SampleNotice";
 import { ChangeHistory } from "@/components/plan/ChangeHistory";
 import { LinkedProjects } from "@/components/plan/LinkedProjects";
 import { PlanDownloads } from "@/components/plan/PlanDownloads";
+import { PlanPromises } from "@/components/plan/PlanPromises";
 import { PageFoot, PageHeader } from "@/components/site";
 import { PinIcon } from "@/components/ui/icons";
 import { getPlan, PLANS } from "@/content/manifesto";
@@ -85,6 +86,7 @@ export default async function PlanDetailPage({ params }: PageProps<"/plan/[slug]
         <Content />
       </div>
 
+      <PlanPromises slug={slug} />
       <LinkedProjects slug={slug} />
       <ChangeHistory changes={plan.changes} />
 
@@ -98,7 +100,7 @@ export default async function PlanDetailPage({ params }: PageProps<"/plan/[slug]
       <PageFoot
         path={path}
         shareText={`${plan.title}: ${SITE.name}'s plan`}
-        sources={["projects", "milestones", "advocacy"]}
+        sources={["projects", "milestones", "advocacy", "promises"]}
         contentUpdated={plan.lastUpdated}
       />
     </>

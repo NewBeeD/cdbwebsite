@@ -6,7 +6,12 @@ const baseURL = `http://localhost:${E2E_PORT}`;
 const PHONE = { ...devices["Pixel 5"], viewport: { width: 360, height: 740 } };
 const DESKTOP = { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } };
 /** Specs that change public data other specs count (or switch emergency mode on). */
-const WRITES = ["**/content-admin.spec.ts", "**/reports.spec.ts", "**/emergency-admin.spec.ts"];
+const WRITES = [
+  "**/content-admin.spec.ts",
+  "**/reports.spec.ts",
+  "**/emergency-admin.spec.ts",
+  "**/promises-admin.spec.ts",
+];
 /** Page weight and timings on slow 3G (Prompt 5.2): run alone, last. */
 const PERF = ["**/performance.spec.ts"];
 

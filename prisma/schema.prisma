@@ -219,6 +219,17 @@ enum CheckOutcome {
   @@map("check_outcome")
 }
 
+/// Promise tracker (Prompt 7.2). Changed always needs a reason (database check).
+enum PromiseStatus {
+  not_started
+  working_on_it
+  advocating
+  done
+  changed
+
+  @@map("promise_status")
+}
+
 enum DocumentKind {
   receipt
   bank_statement
@@ -313,6 +324,7 @@ model Project {
   volunteerDays   VolunteerSession[]
   volunteerThanks VolunteerThanks[]
   problems        ProjectProblem[]
+  promises        ManifestoPromise[]
 
   @@index([status])
   @@map("projects")
@@ -780,6 +792,7 @@ model Document {
   recDrafts       ReconciliationDraft[] @relation("RecDraftStatement")
   consents        Consent[]             @relation("ConsentEvidence")
   photoConsent    Consent?              @relation("PhotoConsent", fields: [photoConsentId], references: [id], onDelete: Restrict)
+  pastPromises    PastPromise[]
 
   @@index([transactionId])
   @@index([updateId])
@@ -805,4 +818,81 @@ model AuditLog {
   @@index([at])
   @@index([actorId, at])
   @@map("audit_log")
+}
+
+/// A promise from the manifesto (plan, section 6). Never deleted: a dropped promise is marked
+/// Changed with its reason. Every change to status, reason or wording is kept in
+/// promise_changes by the database (migration *_promises). Named ManifestoPromise because
+/// "Promise" would clash with JavaScript's own.
+model ManifestoPromise {
+  id          String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug        String        @unique
+  title       String
+  detail      String?
+  /// One of the eight plans (lib/manifesto.ts PLAN_SLUGS; database check).
+  planSlug    String?       @map("plan_slug")
+  /// Empty = the whole constituency.
+  villages    Village[]     @default([])
+  /// A Syndicate commitment (Syndicate is part of Dublanc; database check).
+  syndicate   Boolean       @default(false)
+  projectId   String?       @map("project_id") @db.Uuid
+  status      PromiseStatus @default(not_started)
+  /// Why, or what has happened. Required when status = changed (database check).
+  reason      String?
+  position    Int           @default(0)
+  isSample    Boolean       @default(false) @map("is_sample")
+  createdAt   DateTime      @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+  updatedById String?       @map("updated_by") @db.Uuid
+
+  project Project?        @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  changes PromiseChange[]
+
+  @@index([position])
+  @@index([projectId])
+  @@map("promises")
+}
+
+/// A promise as it stood after it was added or changed. Written by the database only,
+/// append-only. `changedBy` is private (the public sees dates, never staff names).
+model PromiseChange {
+  id          String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  promiseId   String        @map("promise_id") @db.Uuid
+  changedAt   DateTime      @default(now()) @map("changed_at") @db.Timestamptz
+  status      PromiseStatus
+  reason      String?
+  title       String
+  detail      String?
+  changedById String?       @map("changed_by") @db.Uuid
+
+  promise ManifestoPromise @relation(fields: [promiseId], references: [id], onDelete: Restrict)
+
+  @@index([promiseId, changedAt])
+  @@map("promise_changes")
+}
+
+/// The optional record of past government promises for the constituency. Only with a date
+/// and a source: a web link or a public document (database checks). No opinions.
+model PastPromise {
+  id               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  title            String
+  /// Who made it, as a public office or body ("Government of Dominica, Budget address").
+  saidBy           String    @map("said_by")
+  saidOn           DateTime  @map("said_on") @db.Date
+  villages         Village[] @default([])
+  sourceUrl        String?   @map("source_url")
+  sourceDocumentId String?   @map("source_document_id") @db.Uuid
+  /// What the source is, e.g. "Budget address 2019, page 12".
+  sourceLabel      String    @map("source_label")
+  /// Factual: what has happened since, with no opinion.
+  note             String?
+  isSample         Boolean   @default(false) @map("is_sample")
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt        DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+  updatedById      String?   @map("updated_by") @db.Uuid
+
+  sourceDocument Document? @relation(fields: [sourceDocumentId], references: [id], onDelete: Restrict)
+
+  @@index([saidOn])
+  @@map("past_promises")
 }

@@ -13,6 +13,10 @@ export const PAGE_DATA_SOURCES = {
   updates: `SELECT max(updated_at) FROM updates WHERE status = 'published'`,
   events: `SELECT max(updated_at) FROM events WHERE approved`,
   reports: `SELECT max(approved_at) FROM documents WHERE report_month IS NOT NULL AND is_public`,
+  /** The promise tracker: promises and their history. */
+  promises: `SELECT GREATEST((SELECT max(updated_at) FROM promises), (SELECT max(changed_at) FROM promise_changes))`,
+  /** The record of past government promises. */
+  pastPromises: `SELECT max(updated_at) FROM past_promises`,
   /** The emergency page: its items, and the emergency switch and message (once saved by someone). */
   emergency: `SELECT GREATEST((SELECT max(updated_at) FROM emergency_items), (SELECT max(updated_at) FROM site_settings WHERE updated_by IS NOT NULL))`,
 } as const;
