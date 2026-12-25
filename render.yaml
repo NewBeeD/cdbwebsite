@@ -1,0 +1,94 @@
+# Render Blueprint: production for the Danphil Daniel site (docs/RUNBOOK.md).
+#
+# FOR NOW: one FREE Web Service. The free instance sleeps after 15 minutes without visitors
+# and takes about a minute to wake, and it has no pre-deploy step, so migrations run in the
+# build command. Moving to paid later: docs/RUNBOOK.md, "Moving to a paid instance".
+#
+# The scheduled jobs (weekly export, nightly check, report reminder) are GitHub Actions
+# (.github/workflows/scheduled.yml), because Render Cron Jobs have no free plan.
+#
+# Secrets are `sync: false`: Render asks for them once when the Blueprint is first applied
+# and never reads them from this file. Never put a real value here.
+# Deploys come from `main`, only after GitHub CI (.github/workflows/ci.yml) passes.
+
+services:
+  - type: web
+    name: danphil-site
+    runtime: node
+    # TODO-CONFIRM: free for now. Paid ("starter") never sleeps: change this line, drop
+    # `npm run db:deploy &&` from buildCommand and uncomment preDeployCommand.
+    plan: free
+    # Closest Render region to Dominica.
+    region: virginia
+    branch: main
+    autoDeployTrigger: checksPass
+    # npm ci also runs `prisma generate` (postinstall). Migrations (never the seed) run
+    # before the build: if one fails, the deploy stops and the old version keeps running.
+    # A migration that succeeds is applied even if the build after it fails, so test every
+    # migration on dev first. `npm run build` copies public/ and .next/static/ into
+    # .next/standalone/ so the Node server serves them itself.
+    buildCommand: npm ci && npm run db:deploy && npm run build
+    # Paid instances only:
+    # preDeployCommand: npm run db:deploy
+    startCommand: node .next/standalone/server.js
+    healthCheckPath: /api/health
+    # TODO-CONFIRM: the domain is not bought yet. Once it is, uncomment, apply the
+    # Blueprint, add the DNS records Render shows, and set NEXT_PUBLIC_SITE_URL to it.
+    # Render issues and renews the HTTPS certificate itself (free instances too).
+    # domains:
+    #   - danphildaniel.example
+    #   - www.danphildaniel.example
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      # Database (Supabase production project). DATABASE_URL = transaction pooler (6543),
+      # DIRECT_URL = direct / session connection (5432), used only for migrations.
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      # Supabase Auth + Storage
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: documents
+      # Site. NEXT_PUBLIC_* values are baked in at build time: change one, then redeploy.
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
+      - key: NEXT_PUBLIC_WHATSAPP_CHANNEL_URL
+        sync: false
+      - key: NEXT_PUBLIC_FACEBOOK_URL
+        sync: false
+      # Email (contact form notices and error alerts)
+      - key: EMAIL_PROVIDER
+        value: resend
+      - key: EMAIL_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: ADMIN_NOTIFY_EMAIL
+        sync: false
+      # Spam protection (optional)
+      - key: NEXT_PUBLIC_TURNSTILE_SITE_KEY
+        sync: false
+      - key: TURNSTILE_SECRET_KEY
+        sync: false
+      # Analytics (optional; lib/analytics.ts)
+      - key: NEXT_PUBLIC_ANALYTICS_PROVIDER
+        sync: false
+      - key: NEXT_PUBLIC_ANALYTICS_SCRIPT_URL
+        sync: false
+      - key: NEXT_PUBLIC_ANALYTICS_DOMAIN
+        sync: false
+      - key: NEXT_PUBLIC_ANALYTICS_WEBSITE_ID
+        sync: false
+      # Error alerts (instrumentation.ts). Optional webhook in addition to email.
+      - key: ERROR_ALERT_WEBHOOK_URL
+        sync: false
+      # Feature flags
+      - key: FEATURE_ONLINE_PAYMENTS
+        value: "false"

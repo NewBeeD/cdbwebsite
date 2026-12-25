@@ -59,7 +59,7 @@ export function ContactForm({
       ) : null}
 
       {transactionRef ? (
-        <p className="rounded-md border-2 border-hull bg-ground-2 px-4 py-3">
+        <p className="rounded-md bg-ground-2 px-4 py-3">
           You are asking about money entry <strong>#{transactionRef}</strong> on Every Dollar. Tell
           us what you would like to know.
         </p>

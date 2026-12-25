@@ -9,13 +9,13 @@ type LinkProps = ComponentProps<typeof NextLink> & {
 };
 
 /**
- * The text-link paint, for a plain <a> (a jump to #entry-12, a file that opens in a new tab).
- * Without it the CSS reset leaves a bare <a> looking like ordinary text. The paint is the
+ * The text-link look, for a plain <a> (a jump to #entry-12, a file that opens in a new tab).
+ * Without it the CSS reset leaves a bare <a> looking like ordinary text. The look is the
  * .link class in app/globals.css.
  */
 export const LINK_CLASSES = "link";
 
-/** Underlined text link in action paint. Always underlined: never colour alone. */
+/** Underlined text link in action blue. Always underlined: never colour alone. */
 export function Link({ external = false, className, children, ...rest }: LinkProps) {
   return (
     <NextLink

@@ -1,41 +1,41 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-22T00:32:38.494Z",
+  "generatedAt": "2026-12-24T22:25:16.781Z",
   "title": "Design System: Danphil Daniel, Colihaut Constituency",
   "extensions": {
     "colorMeta": {
       "ground": {
         "role": "neutral",
-        "displayName": "Hull White",
-        "canonical": "#fbfaf6",
-        "oklch": "oklch(98.5% 0.0054 95.1)",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100% 0 89.9)",
         "brand": "campaign",
         "tonalRamp": [
-          "oklch(15% 0.0019 95.1)",
-          "oklch(26% 0.0029 95.1)",
-          "oklch(37% 0.0048 95.1)",
-          "oklch(48% 0.0054 95.1)",
-          "oklch(59% 0.0054 95.1)",
-          "oklch(70% 0.0054 95.1)",
-          "oklch(82% 0.0032 95.1)",
-          "oklch(95% 0.0019 95.1)"
+          "oklch(15% 0 89.9)",
+          "oklch(26% 0 89.9)",
+          "oklch(37% 0 89.9)",
+          "oklch(48% 0 89.9)",
+          "oklch(59% 0 89.9)",
+          "oklch(70% 0 89.9)",
+          "oklch(82% 0 89.9)",
+          "oklch(95% 0 89.9)"
         ]
       },
       "ground-2": {
         "role": "neutral",
-        "displayName": "Sun-Bleached",
-        "canonical": "#efede6",
-        "oklch": "oklch(94.6% 0.0096 93.6)",
+        "displayName": "Record Field",
+        "canonical": "#eef3f9",
+        "oklch": "oklch(96.2% 0.0097 252.8)",
         "brand": "campaign",
         "tonalRamp": [
-          "oklch(15% 0.0033 93.6)",
-          "oklch(26% 0.0051 93.6)",
-          "oklch(37% 0.0086 93.6)",
-          "oklch(48% 0.0096 93.6)",
-          "oklch(59% 0.0096 93.6)",
-          "oklch(70% 0.0096 93.6)",
-          "oklch(82% 0.0057 93.6)",
-          "oklch(95% 0.0033 93.6)"
+          "oklch(15% 0.0034 252.8)",
+          "oklch(26% 0.0068 252.8)",
+          "oklch(37% 0.0097 252.8)",
+          "oklch(48% 0.0097 252.8)",
+          "oklch(59% 0.0097 252.8)",
+          "oklch(70% 0.0097 252.8)",
+          "oklch(82% 0.0068 252.8)",
+          "oklch(95% 0.0034 252.8)"
         ]
       },
       "ink": {
@@ -46,153 +46,153 @@
         "brand": "campaign",
         "tonalRamp": [
           "oklch(15% 0.0036 248.4)",
-          "oklch(26% 0.0055 248.4)",
-          "oklch(37% 0.0093 248.4)",
+          "oklch(26% 0.0072 248.4)",
+          "oklch(37% 0.0103 248.4)",
           "oklch(48% 0.0103 248.4)",
           "oklch(59% 0.0103 248.4)",
           "oklch(70% 0.0103 248.4)",
-          "oklch(82% 0.0062 248.4)",
+          "oklch(82% 0.0072 248.4)",
           "oklch(95% 0.0036 248.4)"
         ]
       },
       "ink-muted": {
         "role": "neutral",
         "displayName": "Muted Ink",
-        "canonical": "#3d4a56",
-        "oklch": "oklch(40.2% 0.0263 246.4)",
+        "canonical": "#3d4a5c",
+        "oklch": "oklch(40.5% 0.0347 256.6)",
         "brand": "campaign",
         "tonalRamp": [
-          "oklch(15% 0.0092 246.4)",
-          "oklch(26% 0.014 246.4)",
-          "oklch(37% 0.0236 246.4)",
-          "oklch(48% 0.0263 246.4)",
-          "oklch(59% 0.0263 246.4)",
-          "oklch(70% 0.0263 246.4)",
-          "oklch(82% 0.0158 246.4)",
-          "oklch(95% 0.0092 246.4)"
+          "oklch(15% 0.0122 256.6)",
+          "oklch(26% 0.0243 256.6)",
+          "oklch(37% 0.0347 256.6)",
+          "oklch(48% 0.0347 256.6)",
+          "oklch(59% 0.0347 256.6)",
+          "oklch(70% 0.0347 256.6)",
+          "oklch(82% 0.0243 256.6)",
+          "oklch(95% 0.0122 256.6)"
         ]
       },
       "rule": {
         "role": "neutral",
         "displayName": "Rule",
-        "canonical": "#75828e",
-        "oklch": "oklch(60% 0.0239 246.1)",
+        "canonical": "#6b7a90",
+        "oklch": "oklch(57.5% 0.0384 257.9)",
         "brand": "campaign",
         "tonalRamp": [
-          "oklch(15% 0.0084 246.1)",
-          "oklch(26% 0.0127 246.1)",
-          "oklch(37% 0.0215 246.1)",
-          "oklch(48% 0.0239 246.1)",
-          "oklch(59% 0.0239 246.1)",
-          "oklch(70% 0.0239 246.1)",
-          "oklch(82% 0.0143 246.1)",
-          "oklch(95% 0.0084 246.1)"
+          "oklch(15% 0.0134 257.9)",
+          "oklch(26% 0.0269 257.9)",
+          "oklch(37% 0.0384 257.9)",
+          "oklch(48% 0.0384 257.9)",
+          "oklch(59% 0.0384 257.9)",
+          "oklch(70% 0.0384 257.9)",
+          "oklch(82% 0.0269 257.9)",
+          "oklch(95% 0.0134 257.9)"
         ]
       },
       "rule-soft": {
         "role": "neutral",
         "displayName": "Soft Rule",
-        "canonical": "#d5dbe0",
-        "oklch": "oklch(88.8% 0.0095 242.9)",
+        "canonical": "#d9e1ea",
+        "oklch": "oklch(90.6% 0.015 251.2)",
         "brand": "campaign",
         "tonalRamp": [
-          "oklch(15% 0.0033 242.9)",
-          "oklch(26% 0.0051 242.9)",
-          "oklch(37% 0.0085 242.9)",
-          "oklch(48% 0.0095 242.9)",
-          "oklch(59% 0.0095 242.9)",
-          "oklch(70% 0.0095 242.9)",
-          "oklch(82% 0.0057 242.9)",
-          "oklch(95% 0.0033 242.9)"
+          "oklch(15% 0.0053 251.2)",
+          "oklch(26% 0.0105 251.2)",
+          "oklch(37% 0.015 251.2)",
+          "oklch(48% 0.015 251.2)",
+          "oklch(59% 0.015 251.2)",
+          "oklch(70% 0.015 251.2)",
+          "oklch(82% 0.0105 251.2)",
+          "oklch(95% 0.0053 251.2)"
         ]
       },
-      "hull": {
+      "night": {
         "role": "primary",
-        "displayName": "Night Hull",
-        "canonical": "#0f2a47",
-        "oklch": "oklch(28.1% 0.063 252.4)",
+        "displayName": "Night Blue",
+        "canonical": "#0d2240",
+        "oklch": "oklch(25.3% 0.063 257.6)",
         "brand": "campaign",
         "tonalRamp": [
-          "oklch(15% 0.022 252.4)",
-          "oklch(26% 0.0336 252.4)",
-          "oklch(37% 0.0567 252.4)",
-          "oklch(48% 0.063 252.4)",
-          "oklch(59% 0.063 252.4)",
-          "oklch(70% 0.063 252.4)",
-          "oklch(82% 0.0378 252.4)",
-          "oklch(95% 0.022 252.4)"
+          "oklch(15% 0.0221 257.6)",
+          "oklch(26% 0.0441 257.6)",
+          "oklch(37% 0.063 257.6)",
+          "oklch(48% 0.063 257.6)",
+          "oklch(59% 0.063 257.6)",
+          "oklch(70% 0.063 257.6)",
+          "oklch(82% 0.0441 257.6)",
+          "oklch(95% 0.0221 257.6)"
         ]
       },
-      "on-hull": {
+      "on-night": {
         "role": "neutral",
-        "displayName": "On Hull",
-        "canonical": "#fbfaf6",
-        "oklch": "oklch(98.5% 0.0054 95.1)",
+        "displayName": "On Night",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100% 0 89.9)",
         "brand": "campaign",
         "tonalRamp": [
-          "oklch(15% 0.0019 95.1)",
-          "oklch(26% 0.0029 95.1)",
-          "oklch(37% 0.0048 95.1)",
-          "oklch(48% 0.0054 95.1)",
-          "oklch(59% 0.0054 95.1)",
-          "oklch(70% 0.0054 95.1)",
-          "oklch(82% 0.0032 95.1)",
-          "oklch(95% 0.0019 95.1)"
+          "oklch(15% 0 89.9)",
+          "oklch(26% 0 89.9)",
+          "oklch(37% 0 89.9)",
+          "oklch(48% 0 89.9)",
+          "oklch(59% 0 89.9)",
+          "oklch(70% 0 89.9)",
+          "oklch(82% 0 89.9)",
+          "oklch(95% 0 89.9)"
         ]
       },
-      "stripe": {
+      "night-soft": {
         "role": "secondary",
-        "displayName": "Sky Pinstripe",
-        "canonical": "#bfd9ec",
-        "oklch": "oklch(87.2% 0.0383 239.7)",
+        "displayName": "Night Soft",
+        "canonical": "#b9d0f0",
+        "oklch": "oklch(85.1% 0.0513 256.7)",
         "brand": "campaign",
         "tonalRamp": [
-          "oklch(15% 0.0134 239.7)",
-          "oklch(26% 0.0204 239.7)",
-          "oklch(37% 0.0345 239.7)",
-          "oklch(48% 0.0383 239.7)",
-          "oklch(59% 0.0383 239.7)",
-          "oklch(70% 0.0383 239.7)",
-          "oklch(82% 0.023 239.7)",
-          "oklch(95% 0.0134 239.7)"
+          "oklch(15% 0.0179 256.7)",
+          "oklch(26% 0.0359 256.7)",
+          "oklch(37% 0.0513 256.7)",
+          "oklch(48% 0.0513 256.7)",
+          "oklch(59% 0.0513 256.7)",
+          "oklch(70% 0.0513 256.7)",
+          "oklch(82% 0.0359 256.7)",
+          "oklch(95% 0.0179 256.7)"
         ]
       },
       "action": {
         "role": "primary",
-        "displayName": "Harbour Blue",
-        "canonical": "#1a4e8c",
-        "oklch": "oklch(42.5% 0.1164 255.2)",
+        "displayName": "Action Blue",
+        "canonical": "#2563c9",
+        "oklch": "oklch(51.9% 0.1712 260)",
         "brand": "campaign",
         "tonalRamp": [
-          "oklch(15% 0.0407 255.2)",
-          "oklch(26% 0.0621 255.2)",
-          "oklch(37% 0.1047 255.2)",
-          "oklch(48% 0.1164 255.2)",
-          "oklch(59% 0.1164 255.2)",
-          "oklch(70% 0.1164 255.2)",
-          "oklch(82% 0.0698 255.2)",
-          "oklch(95% 0.0407 255.2)"
+          "oklch(15% 0.0599 260)",
+          "oklch(26% 0.1198 260)",
+          "oklch(37% 0.1712 260)",
+          "oklch(48% 0.1712 260)",
+          "oklch(59% 0.1712 260)",
+          "oklch(70% 0.1712 260)",
+          "oklch(82% 0.1198 260)",
+          "oklch(95% 0.0599 260)"
         ]
       },
       "action-hover": {
-        "role": "primary",
-        "displayName": "Deep Harbour",
-        "canonical": "#123a6a",
-        "oklch": "oklch(34.9% 0.0947 255.2)",
+        "role": "neutral",
+        "displayName": "Deep Action",
+        "canonical": "#1a4fa8",
+        "oklch": "oklch(44.8% 0.1539 260.3)",
         "brand": "campaign",
         "tonalRamp": [
-          "oklch(15% 0.0331 255.2)",
-          "oklch(26% 0.0505 255.2)",
-          "oklch(37% 0.0852 255.2)",
-          "oklch(48% 0.0947 255.2)",
-          "oklch(59% 0.0947 255.2)",
-          "oklch(70% 0.0947 255.2)",
-          "oklch(82% 0.0568 255.2)",
-          "oklch(95% 0.0331 255.2)"
+          "oklch(15% 0.0539 260.3)",
+          "oklch(26% 0.1077 260.3)",
+          "oklch(37% 0.1539 260.3)",
+          "oklch(48% 0.1539 260.3)",
+          "oklch(59% 0.1539 260.3)",
+          "oklch(70% 0.1539 260.3)",
+          "oklch(82% 0.1077 260.3)",
+          "oklch(95% 0.0539 260.3)"
         ]
       },
       "on-action": {
-        "role": "primary",
+        "role": "neutral",
         "displayName": "On Action",
         "canonical": "#ffffff",
         "oklch": "oklch(100% 0 89.9)",
@@ -210,70 +210,104 @@
       },
       "data": {
         "role": "primary",
-        "displayName": "Data (Night Hull)",
-        "canonical": "#0f2a47",
-        "oklch": "oklch(28.1% 0.063 252.4)",
+        "displayName": "Data (Night Blue)",
+        "canonical": "#0d2240",
+        "oklch": "oklch(25.3% 0.063 257.6)",
         "brand": "campaign",
         "tonalRamp": [
-          "oklch(15% 0.022 252.4)",
-          "oklch(26% 0.0336 252.4)",
-          "oklch(37% 0.0567 252.4)",
-          "oklch(48% 0.063 252.4)",
-          "oklch(59% 0.063 252.4)",
-          "oklch(70% 0.063 252.4)",
-          "oklch(82% 0.0378 252.4)",
-          "oklch(95% 0.022 252.4)"
+          "oklch(15% 0.0221 257.6)",
+          "oklch(26% 0.0441 257.6)",
+          "oklch(37% 0.063 257.6)",
+          "oklch(48% 0.063 257.6)",
+          "oklch(59% 0.063 257.6)",
+          "oklch(70% 0.063 257.6)",
+          "oklch(82% 0.0441 257.6)",
+          "oklch(95% 0.0221 257.6)"
         ]
       },
       "track": {
         "role": "secondary",
         "displayName": "Track",
-        "canonical": "#e1e8ef",
-        "oklch": "oklch(92.8% 0.0121 248)",
+        "canonical": "#e3eaf3",
+        "oklch": "oklch(93.4% 0.0143 254.6)",
         "brand": "campaign",
         "tonalRamp": [
-          "oklch(15% 0.0042 248)",
-          "oklch(26% 0.0065 248)",
-          "oklch(37% 0.0109 248)",
-          "oklch(48% 0.0121 248)",
-          "oklch(59% 0.0121 248)",
-          "oklch(70% 0.0121 248)",
-          "oklch(82% 0.0073 248)",
-          "oklch(95% 0.0042 248)"
+          "oklch(15% 0.005 254.6)",
+          "oklch(26% 0.01 254.6)",
+          "oklch(37% 0.0143 254.6)",
+          "oklch(48% 0.0143 254.6)",
+          "oklch(59% 0.0143 254.6)",
+          "oklch(70% 0.0143 254.6)",
+          "oklch(82% 0.01 254.6)",
+          "oklch(95% 0.005 254.6)"
+        ]
+      },
+      "money-in": {
+        "role": "secondary",
+        "displayName": "Money In",
+        "canonical": "#2563c9",
+        "oklch": "oklch(51.9% 0.1712 260)",
+        "brand": "campaign",
+        "tonalRamp": [
+          "oklch(15% 0.0599 260)",
+          "oklch(26% 0.1198 260)",
+          "oklch(37% 0.1712 260)",
+          "oklch(48% 0.1712 260)",
+          "oklch(59% 0.1712 260)",
+          "oklch(70% 0.1712 260)",
+          "oklch(82% 0.1198 260)",
+          "oklch(95% 0.0599 260)"
+        ]
+      },
+      "money-out": {
+        "role": "secondary",
+        "displayName": "Money Out Copper",
+        "canonical": "#a8623a",
+        "oklch": "oklch(56.7% 0.106 49.2)",
+        "brand": "campaign",
+        "tonalRamp": [
+          "oklch(15% 0.0371 49.2)",
+          "oklch(26% 0.0742 49.2)",
+          "oklch(37% 0.106 49.2)",
+          "oklch(48% 0.106 49.2)",
+          "oklch(59% 0.106 49.2)",
+          "oklch(70% 0.106 49.2)",
+          "oklch(82% 0.0742 49.2)",
+          "oklch(95% 0.0371 49.2)"
         ]
       },
       "fund-ground": {
         "role": "neutral",
-        "displayName": "Fund Hull White",
-        "canonical": "#faf8f5",
-        "oklch": "oklch(98% 0.0045 78.3)",
+        "displayName": "Fund White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100% 0 89.9)",
         "brand": "fund",
         "tonalRamp": [
-          "oklch(15% 0.0016 78.3)",
-          "oklch(26% 0.0024 78.3)",
-          "oklch(37% 0.0041 78.3)",
-          "oklch(48% 0.0045 78.3)",
-          "oklch(59% 0.0045 78.3)",
-          "oklch(70% 0.0045 78.3)",
-          "oklch(82% 0.0027 78.3)",
-          "oklch(95% 0.0016 78.3)"
+          "oklch(15% 0 89.9)",
+          "oklch(26% 0 89.9)",
+          "oklch(37% 0 89.9)",
+          "oklch(48% 0 89.9)",
+          "oklch(59% 0 89.9)",
+          "oklch(70% 0 89.9)",
+          "oklch(82% 0 89.9)",
+          "oklch(95% 0 89.9)"
         ]
       },
       "fund-ground-2": {
         "role": "neutral",
-        "displayName": "Fund Sun-Bleached",
-        "canonical": "#eeeaef",
-        "oklch": "oklch(94.2% 0.0079 319.4)",
+        "displayName": "Fund Record Field",
+        "canonical": "#f3eff6",
+        "oklch": "oklch(95.7% 0.0102 311.2)",
         "brand": "fund",
         "tonalRamp": [
-          "oklch(15% 0.0028 319.4)",
-          "oklch(26% 0.0042 319.4)",
-          "oklch(37% 0.0071 319.4)",
-          "oklch(48% 0.0079 319.4)",
-          "oklch(59% 0.0079 319.4)",
-          "oklch(70% 0.0079 319.4)",
-          "oklch(82% 0.0047 319.4)",
-          "oklch(95% 0.0028 319.4)"
+          "oklch(15% 0.0036 311.2)",
+          "oklch(26% 0.0071 311.2)",
+          "oklch(37% 0.0102 311.2)",
+          "oklch(48% 0.0102 311.2)",
+          "oklch(59% 0.0102 311.2)",
+          "oklch(70% 0.0102 311.2)",
+          "oklch(82% 0.0071 311.2)",
+          "oklch(95% 0.0036 311.2)"
         ]
       },
       "fund-ink": {
@@ -284,12 +318,12 @@
         "brand": "fund",
         "tonalRamp": [
           "oklch(15% 0.006 307.5)",
-          "oklch(26% 0.0091 307.5)",
-          "oklch(37% 0.0153 307.5)",
+          "oklch(26% 0.0119 307.5)",
+          "oklch(37% 0.017 307.5)",
           "oklch(48% 0.017 307.5)",
           "oklch(59% 0.017 307.5)",
           "oklch(70% 0.017 307.5)",
-          "oklch(82% 0.0102 307.5)",
+          "oklch(82% 0.0119 307.5)",
           "oklch(95% 0.006 307.5)"
         ]
       },
@@ -301,50 +335,50 @@
         "brand": "fund",
         "tonalRamp": [
           "oklch(15% 0.0105 306.3)",
-          "oklch(26% 0.016 306.3)",
-          "oklch(37% 0.027 306.3)",
+          "oklch(26% 0.021 306.3)",
+          "oklch(37% 0.03 306.3)",
           "oklch(48% 0.03 306.3)",
           "oklch(59% 0.03 306.3)",
           "oklch(70% 0.03 306.3)",
-          "oklch(82% 0.018 306.3)",
+          "oklch(82% 0.021 306.3)",
           "oklch(95% 0.0105 306.3)"
         ]
       },
       "fund-rule": {
         "role": "neutral",
         "displayName": "Fund Rule",
-        "canonical": "#857b8d",
-        "oklch": "oklch(59.8% 0.0293 310.2)",
+        "canonical": "#7d7386",
+        "oklch": "oklch(57.1% 0.0311 309)",
         "brand": "fund",
         "tonalRamp": [
-          "oklch(15% 0.0103 310.2)",
-          "oklch(26% 0.0156 310.2)",
-          "oklch(37% 0.0264 310.2)",
-          "oklch(48% 0.0293 310.2)",
-          "oklch(59% 0.0293 310.2)",
-          "oklch(70% 0.0293 310.2)",
-          "oklch(82% 0.0176 310.2)",
-          "oklch(95% 0.0103 310.2)"
+          "oklch(15% 0.0109 309)",
+          "oklch(26% 0.0217 309)",
+          "oklch(37% 0.0311 309)",
+          "oklch(48% 0.0311 309)",
+          "oklch(59% 0.0311 309)",
+          "oklch(70% 0.0311 309)",
+          "oklch(82% 0.0217 309)",
+          "oklch(95% 0.0109 309)"
         ]
       },
       "fund-rule-soft": {
         "role": "neutral",
         "displayName": "Fund Soft Rule",
-        "canonical": "#dcd5df",
-        "oklch": "oklch(88.2% 0.0155 316)",
+        "canonical": "#e0d8e4",
+        "oklch": "oklch(89.2% 0.0183 314.7)",
         "brand": "fund",
         "tonalRamp": [
-          "oklch(15% 0.0054 316)",
-          "oklch(26% 0.0083 316)",
-          "oklch(37% 0.0139 316)",
-          "oklch(48% 0.0155 316)",
-          "oklch(59% 0.0155 316)",
-          "oklch(70% 0.0155 316)",
-          "oklch(82% 0.0093 316)",
-          "oklch(95% 0.0054 316)"
+          "oklch(15% 0.0064 314.7)",
+          "oklch(26% 0.0128 314.7)",
+          "oklch(37% 0.0183 314.7)",
+          "oklch(48% 0.0183 314.7)",
+          "oklch(59% 0.0183 314.7)",
+          "oklch(70% 0.0183 314.7)",
+          "oklch(82% 0.0128 314.7)",
+          "oklch(95% 0.0064 314.7)"
         ]
       },
-      "fund-hull": {
+      "fund-night": {
         "role": "primary",
         "displayName": "Fund Aubergine",
         "canonical": "#3a2244",
@@ -352,46 +386,46 @@
         "brand": "fund",
         "tonalRamp": [
           "oklch(15% 0.0234 315.4)",
-          "oklch(26% 0.0356 315.4)",
-          "oklch(37% 0.06 315.4)",
+          "oklch(26% 0.0467 315.4)",
+          "oklch(37% 0.0667 315.4)",
           "oklch(48% 0.0667 315.4)",
           "oklch(59% 0.0667 315.4)",
           "oklch(70% 0.0667 315.4)",
-          "oklch(82% 0.04 315.4)",
+          "oklch(82% 0.0467 315.4)",
           "oklch(95% 0.0234 315.4)"
         ]
       },
-      "fund-on-hull": {
+      "fund-on-night": {
         "role": "neutral",
-        "displayName": "Fund On Hull",
-        "canonical": "#faf8f5",
-        "oklch": "oklch(98% 0.0045 78.3)",
+        "displayName": "Fund On Night",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100% 0 89.9)",
         "brand": "fund",
         "tonalRamp": [
-          "oklch(15% 0.0016 78.3)",
-          "oklch(26% 0.0024 78.3)",
-          "oklch(37% 0.0041 78.3)",
-          "oklch(48% 0.0045 78.3)",
-          "oklch(59% 0.0045 78.3)",
-          "oklch(70% 0.0045 78.3)",
-          "oklch(82% 0.0027 78.3)",
-          "oklch(95% 0.0016 78.3)"
+          "oklch(15% 0 89.9)",
+          "oklch(26% 0 89.9)",
+          "oklch(37% 0 89.9)",
+          "oklch(48% 0 89.9)",
+          "oklch(59% 0 89.9)",
+          "oklch(70% 0 89.9)",
+          "oklch(82% 0 89.9)",
+          "oklch(95% 0 89.9)"
         ]
       },
-      "fund-stripe": {
+      "fund-night-soft": {
         "role": "secondary",
-        "displayName": "Lilac Pinstripe",
+        "displayName": "Fund Night Soft",
         "canonical": "#e3d2e8",
         "oklch": "oklch(88.4% 0.0349 318.5)",
         "brand": "fund",
         "tonalRamp": [
           "oklch(15% 0.0122 318.5)",
-          "oklch(26% 0.0186 318.5)",
-          "oklch(37% 0.0314 318.5)",
+          "oklch(26% 0.0244 318.5)",
+          "oklch(37% 0.0349 318.5)",
           "oklch(48% 0.0349 318.5)",
           "oklch(59% 0.0349 318.5)",
           "oklch(70% 0.0349 318.5)",
-          "oklch(82% 0.021 318.5)",
+          "oklch(82% 0.0244 318.5)",
           "oklch(95% 0.0122 318.5)"
         ]
       },
@@ -403,34 +437,34 @@
         "brand": "fund",
         "tonalRamp": [
           "oklch(15% 0.0369 314.7)",
-          "oklch(26% 0.0562 314.7)",
-          "oklch(37% 0.0948 314.7)",
+          "oklch(26% 0.0737 314.7)",
+          "oklch(37% 0.1053 314.7)",
           "oklch(48% 0.1053 314.7)",
           "oklch(59% 0.1053 314.7)",
           "oklch(70% 0.1053 314.7)",
-          "oklch(82% 0.0632 314.7)",
+          "oklch(82% 0.0737 314.7)",
           "oklch(95% 0.0369 314.7)"
         ]
       },
       "fund-action-hover": {
-        "role": "primary",
-        "displayName": "Fund Deep Plum",
+        "role": "neutral",
+        "displayName": "Deep Plum",
         "canonical": "#47285a",
         "oklch": "oklch(34% 0.0909 311.1)",
         "brand": "fund",
         "tonalRamp": [
           "oklch(15% 0.0318 311.1)",
-          "oklch(26% 0.0485 311.1)",
-          "oklch(37% 0.0818 311.1)",
+          "oklch(26% 0.0636 311.1)",
+          "oklch(37% 0.0909 311.1)",
           "oklch(48% 0.0909 311.1)",
           "oklch(59% 0.0909 311.1)",
           "oklch(70% 0.0909 311.1)",
-          "oklch(82% 0.0545 311.1)",
+          "oklch(82% 0.0636 311.1)",
           "oklch(95% 0.0318 311.1)"
         ]
       },
       "fund-on-action": {
-        "role": "primary",
+        "role": "neutral",
         "displayName": "Fund On Action",
         "canonical": "#ffffff",
         "oklch": "oklch(100% 0 89.9)",
@@ -448,18 +482,18 @@
       },
       "fund-data": {
         "role": "primary",
-        "displayName": "Fund Data (Aubergine)",
+        "displayName": "Data (Aubergine)",
         "canonical": "#3a2244",
         "oklch": "oklch(29.9% 0.0667 315.4)",
         "brand": "fund",
         "tonalRamp": [
           "oklch(15% 0.0234 315.4)",
-          "oklch(26% 0.0356 315.4)",
-          "oklch(37% 0.06 315.4)",
+          "oklch(26% 0.0467 315.4)",
+          "oklch(37% 0.0667 315.4)",
           "oklch(48% 0.0667 315.4)",
           "oklch(59% 0.0667 315.4)",
           "oklch(70% 0.0667 315.4)",
-          "oklch(82% 0.04 315.4)",
+          "oklch(82% 0.0467 315.4)",
           "oklch(95% 0.0234 315.4)"
         ]
       },
@@ -471,13 +505,47 @@
         "brand": "fund",
         "tonalRamp": [
           "oklch(15% 0.0059 316.9)",
-          "oklch(26% 0.0091 316.9)",
-          "oklch(37% 0.0153 316.9)",
+          "oklch(26% 0.0119 316.9)",
+          "oklch(37% 0.017 316.9)",
           "oklch(48% 0.017 316.9)",
           "oklch(59% 0.017 316.9)",
           "oklch(70% 0.017 316.9)",
-          "oklch(82% 0.0102 316.9)",
+          "oklch(82% 0.0119 316.9)",
           "oklch(95% 0.0059 316.9)"
+        ]
+      },
+      "fund-money-in": {
+        "role": "secondary",
+        "displayName": "Fund Money In",
+        "canonical": "#74509a",
+        "oklch": "oklch(50.3% 0.1192 305)",
+        "brand": "fund",
+        "tonalRamp": [
+          "oklch(15% 0.0417 305)",
+          "oklch(26% 0.0835 305)",
+          "oklch(37% 0.1192 305)",
+          "oklch(48% 0.1192 305)",
+          "oklch(59% 0.1192 305)",
+          "oklch(70% 0.1192 305)",
+          "oklch(82% 0.0835 305)",
+          "oklch(95% 0.0417 305)"
+        ]
+      },
+      "fund-money-out": {
+        "role": "secondary",
+        "displayName": "Fund Money Out Copper",
+        "canonical": "#a8623a",
+        "oklch": "oklch(56.7% 0.106 49.2)",
+        "brand": "fund",
+        "tonalRamp": [
+          "oklch(15% 0.0371 49.2)",
+          "oklch(26% 0.0742 49.2)",
+          "oklch(37% 0.106 49.2)",
+          "oklch(48% 0.106 49.2)",
+          "oklch(59% 0.106 49.2)",
+          "oklch(70% 0.106 49.2)",
+          "oklch(82% 0.0742 49.2)",
+          "oklch(95% 0.0371 49.2)"
         ]
       },
       "status-idea": {
@@ -488,12 +556,12 @@
         "brand": "shared",
         "tonalRamp": [
           "oklch(15% 0.0066 245.3)",
-          "oklch(26% 0.0101 245.3)",
-          "oklch(37% 0.0171 245.3)",
+          "oklch(26% 0.0133 245.3)",
+          "oklch(37% 0.019 245.3)",
           "oklch(48% 0.019 245.3)",
           "oklch(59% 0.019 245.3)",
           "oklch(70% 0.019 245.3)",
-          "oklch(82% 0.0114 245.3)",
+          "oklch(82% 0.0133 245.3)",
           "oklch(95% 0.0066 245.3)"
         ]
       },
@@ -505,12 +573,12 @@
         "brand": "shared",
         "tonalRamp": [
           "oklch(15% 0.0092 246.4)",
-          "oklch(26% 0.014 246.4)",
-          "oklch(37% 0.0236 246.4)",
+          "oklch(26% 0.0184 246.4)",
+          "oklch(37% 0.0263 246.4)",
           "oklch(48% 0.0263 246.4)",
           "oklch(59% 0.0263 246.4)",
           "oklch(70% 0.0263 246.4)",
-          "oklch(82% 0.0158 246.4)",
+          "oklch(82% 0.0184 246.4)",
           "oklch(95% 0.0092 246.4)"
         ]
       },
@@ -522,12 +590,12 @@
         "brand": "shared",
         "tonalRamp": [
           "oklch(15% 0.0287 67.4)",
-          "oklch(26% 0.0437 67.4)",
-          "oklch(37% 0.0737 67.4)",
+          "oklch(26% 0.0573 67.4)",
+          "oklch(37% 0.0819 67.4)",
           "oklch(48% 0.0819 67.4)",
           "oklch(59% 0.0819 67.4)",
           "oklch(70% 0.0819 67.4)",
-          "oklch(82% 0.0491 67.4)",
+          "oklch(82% 0.0573 67.4)",
           "oklch(95% 0.0287 67.4)"
         ]
       },
@@ -539,12 +607,12 @@
         "brand": "shared",
         "tonalRamp": [
           "oklch(15% 0.0176 215.2)",
-          "oklch(26% 0.0268 215.2)",
-          "oklch(37% 0.0452 215.2)",
+          "oklch(26% 0.0351 215.2)",
+          "oklch(37% 0.0502 215.2)",
           "oklch(48% 0.0502 215.2)",
           "oklch(59% 0.0502 215.2)",
           "oklch(70% 0.0502 215.2)",
-          "oklch(82% 0.0301 215.2)",
+          "oklch(82% 0.0351 215.2)",
           "oklch(95% 0.0176 215.2)"
         ]
       },
@@ -556,12 +624,12 @@
         "brand": "shared",
         "tonalRamp": [
           "oklch(15% 0.0036 248.4)",
-          "oklch(26% 0.0055 248.4)",
-          "oklch(37% 0.0093 248.4)",
+          "oklch(26% 0.0072 248.4)",
+          "oklch(37% 0.0103 248.4)",
           "oklch(48% 0.0103 248.4)",
           "oklch(59% 0.0103 248.4)",
           "oklch(70% 0.0103 248.4)",
-          "oklch(82% 0.0062 248.4)",
+          "oklch(82% 0.0072 248.4)",
           "oklch(95% 0.0036 248.4)"
         ]
       },
@@ -573,12 +641,12 @@
         "brand": "shared",
         "tonalRamp": [
           "oklch(15% 0.0257 40.1)",
-          "oklch(26% 0.0391 40.1)",
-          "oklch(37% 0.066 40.1)",
+          "oklch(26% 0.0513 40.1)",
+          "oklch(37% 0.0733 40.1)",
           "oklch(48% 0.0733 40.1)",
           "oklch(59% 0.0733 40.1)",
           "oklch(70% 0.0733 40.1)",
-          "oklch(82% 0.044 40.1)",
+          "oklch(82% 0.0513 40.1)",
           "oklch(95% 0.0257 40.1)"
         ]
       },
@@ -590,12 +658,12 @@
         "brand": "shared",
         "tonalRamp": [
           "oklch(15% 0.0036 248.4)",
-          "oklch(26% 0.0055 248.4)",
-          "oklch(37% 0.0093 248.4)",
+          "oklch(26% 0.0072 248.4)",
+          "oklch(37% 0.0103 248.4)",
           "oklch(48% 0.0103 248.4)",
           "oklch(59% 0.0103 248.4)",
           "oklch(70% 0.0103 248.4)",
-          "oklch(82% 0.0062 248.4)",
+          "oklch(82% 0.0072 248.4)",
           "oklch(95% 0.0036 248.4)"
         ]
       },
@@ -607,12 +675,12 @@
         "brand": "shared",
         "tonalRamp": [
           "oklch(15% 0.0081 75.9)",
-          "oklch(26% 0.0124 75.9)",
-          "oklch(37% 0.0209 75.9)",
+          "oklch(26% 0.0163 75.9)",
+          "oklch(37% 0.0233 75.9)",
           "oklch(48% 0.0233 75.9)",
           "oklch(59% 0.0233 75.9)",
           "oklch(70% 0.0233 75.9)",
-          "oklch(82% 0.014 75.9)",
+          "oklch(82% 0.0163 75.9)",
           "oklch(95% 0.0081 75.9)"
         ]
       },
@@ -624,12 +692,12 @@
         "brand": "shared",
         "tonalRamp": [
           "oklch(15% 0.0267 66.8)",
-          "oklch(26% 0.0407 66.8)",
-          "oklch(37% 0.0687 66.8)",
+          "oklch(26% 0.0535 66.8)",
+          "oklch(37% 0.0764 66.8)",
           "oklch(48% 0.0764 66.8)",
           "oklch(59% 0.0764 66.8)",
           "oklch(70% 0.0764 66.8)",
-          "oklch(82% 0.0458 66.8)",
+          "oklch(82% 0.0535 66.8)",
           "oklch(95% 0.0267 66.8)"
         ]
       },
@@ -641,12 +709,12 @@
         "brand": "shared",
         "tonalRamp": [
           "oklch(15% 0.0342 72.3)",
-          "oklch(26% 0.052 72.3)",
-          "oklch(37% 0.0878 72.3)",
+          "oklch(26% 0.0683 72.3)",
+          "oklch(37% 0.0976 72.3)",
           "oklch(48% 0.0976 72.3)",
           "oklch(59% 0.0976 72.3)",
           "oklch(70% 0.0976 72.3)",
-          "oklch(82% 0.0585 72.3)",
+          "oklch(82% 0.0683 72.3)",
           "oklch(95% 0.0342 72.3)"
         ]
       },
@@ -658,12 +726,12 @@
         "brand": "shared",
         "tonalRamp": [
           "oklch(15% 0.0071 28.9)",
-          "oklch(26% 0.0108 28.9)",
-          "oklch(37% 0.0182 28.9)",
+          "oklch(26% 0.0141 28.9)",
+          "oklch(37% 0.0202 28.9)",
           "oklch(48% 0.0202 28.9)",
           "oklch(59% 0.0202 28.9)",
           "oklch(70% 0.0202 28.9)",
-          "oklch(82% 0.0121 28.9)",
+          "oklch(82% 0.0141 28.9)",
           "oklch(95% 0.0071 28.9)"
         ]
       },
@@ -675,12 +743,12 @@
         "brand": "shared",
         "tonalRamp": [
           "oklch(15% 0.0443 31.6)",
-          "oklch(26% 0.0675 31.6)",
-          "oklch(37% 0.1139 31.6)",
+          "oklch(26% 0.0886 31.6)",
+          "oklch(37% 0.1266 31.6)",
           "oklch(48% 0.1266 31.6)",
           "oklch(59% 0.1266 31.6)",
           "oklch(70% 0.1266 31.6)",
-          "oklch(82% 0.076 31.6)",
+          "oklch(82% 0.0886 31.6)",
           "oklch(95% 0.0443 31.6)"
         ]
       },
@@ -692,12 +760,12 @@
         "brand": "shared",
         "tonalRamp": [
           "oklch(15% 0.0394 32.6)",
-          "oklch(26% 0.06 32.6)",
-          "oklch(37% 0.1013 32.6)",
+          "oklch(26% 0.0788 32.6)",
+          "oklch(37% 0.1125 32.6)",
           "oklch(48% 0.1125 32.6)",
           "oklch(59% 0.1125 32.6)",
           "oklch(70% 0.1125 32.6)",
-          "oklch(82% 0.0675 32.6)",
+          "oklch(82% 0.0788 32.6)",
           "oklch(95% 0.0394 32.6)"
         ]
       },
@@ -709,12 +777,12 @@
         "brand": "shared",
         "tonalRamp": [
           "oklch(15% 0.0036 248.4)",
-          "oklch(26% 0.0055 248.4)",
-          "oklch(37% 0.0093 248.4)",
+          "oklch(26% 0.0072 248.4)",
+          "oklch(37% 0.0103 248.4)",
           "oklch(48% 0.0103 248.4)",
           "oklch(59% 0.0103 248.4)",
           "oklch(70% 0.0103 248.4)",
-          "oklch(82% 0.0062 248.4)",
+          "oklch(82% 0.0072 248.4)",
           "oklch(95% 0.0036 248.4)"
         ]
       },
@@ -738,106 +806,81 @@
     },
     "typographyMeta": {
       "display": {
-        "displayName": "Painted Display",
-        "purpose": "Big painted percentage and action count."
+        "displayName": "Display",
+        "purpose": "Danphil's name on wide screens, big progress percentages, the action count."
       },
       "headline": {
-        "displayName": "Painted Code",
-        "purpose": "Registration codes and page titles in the band."
+        "displayName": "Headline",
+        "purpose": "Inner page titles in night blue; the home name on phones."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Project and page headings in system sans."
+        "purpose": "Home section titles, money totals, the slogan and masthead name on wide screens."
       },
-      "subtitle": {
-        "displayName": "Subtitle",
-        "purpose": "Card and empty-state headings."
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "The three record-row figures."
+      },
+      "quote": {
+        "displayName": "Quote",
+        "purpose": "Danphil's first-person note in night blue."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Reading text, 65ch measure."
+        "purpose": "Reading text in the system sans."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Breadcrumbs, chips, status labels, money labels, help text."
+        "purpose": "Breadcrumbs, chips, status labels, help text, Kweyol lines under headings."
       },
       "caption": {
         "displayName": "Caption",
-        "purpose": "SAMPLE tag and smallest notes."
-      }
-    },
-    "brands": {
-      "selector": "data-brand",
-      "campaign": {
-        "paintCase": "uppercase",
-        "paintTracking": "0.01em",
-        "bandStripe": "var(--c-stripe) 0 4px, var(--c-hull) 4px 8px"
-      },
-      "fund": {
-        "paintCase": "none",
-        "paintTracking": "0",
-        "bandStripe": "var(--c-stripe) 0 2px, var(--c-hull) 2px 4px, var(--c-stripe) 4px 6px, var(--c-hull) 6px 8px",
-        "tagline": "Independent of any party or government"
-      }
-    },
-    "typeScale": {
-      "variable": "--type-scale",
-      "normal": 1,
-      "big": 1.25,
-      "bigSelector": "[data-text=\"big\"]",
-      "ratio": "~1.2 from 17px",
-      "steps": {
-        "xs": "0.875rem",
-        "sm": "0.9375rem",
-        "base": "1.0625rem",
-        "lg": "1.25rem",
-        "xl": "1.5rem",
-        "2xl": "1.8125rem",
-        "3xl": "2.1875rem",
-        "4xl": "2.625rem",
-        "5xl": "3.125rem"
+        "purpose": "Record labels, the SAMPLE tag, the smallest notes."
       }
     },
     "shadows": [
       {
         "name": "lift",
         "value": "0 1px 2px rgb(16 20 24 / 0.08), 0 6px 16px -4px rgb(16 20 24 / 0.14)",
-        "purpose": "Things that float over the page, such as open menus."
+        "purpose": "Things that float over the page: the open menu panel."
       },
       {
         "name": "lift-up",
         "value": "0 -1px 2px rgb(16 20 24 / 0.08), 0 -6px 16px -4px rgb(16 20 24 / 0.14)",
-        "purpose": "Bars fixed to the bottom edge (sticky foot); the shadow falls upward."
+        "purpose": "Bars fixed to the bottom edge: the sticky foot."
       }
     ],
     "motion": [
       {
-        "name": "ease-out",
-        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "The only easing: exponential ease-out for state changes."
-      },
-      {
         "name": "dur-fast",
         "value": "150ms",
-        "purpose": "Colour and border changes on buttons, links, chips, tabs."
+        "purpose": "Colour changes on buttons, chips, tabs, links."
       },
       {
         "name": "dur-base",
         "value": "200ms",
-        "purpose": "Disclosure chevron rotation."
+        "purpose": "The disclosure chevron turning."
       },
       {
         "name": "dur-slow",
         "value": "250ms",
-        "purpose": "Ceiling for any transition."
+        "purpose": "The longest any state change runs."
       },
       {
-        "name": "reduced-motion",
-        "value": "0.01ms",
-        "purpose": "All durations under prefers-reduced-motion: reduce."
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Every transition. All durations drop to 0.01ms under reduced motion."
       }
     ],
     "breakpoints": [
+      {
+        "name": "xs",
+        "value": "360px"
+      },
+      {
+        "name": "xs2",
+        "value": "400px"
+      },
       {
         "name": "sm",
         "value": "640px"
@@ -851,18 +894,25 @@
         "value": "1024px"
       },
       {
-        "name": "table-stack (container)",
-        "value": "36rem"
+        "name": "table-stack",
+        "value": "36rem (container)"
       }
     ],
-    "focus": {
-      "value": "3px solid var(--c-action)",
-      "offset": "2px",
-      "onBand": "3px solid var(--c-stripe)"
+    "typeScale": {
+      "ratio": 1.2,
+      "bigTextMultiplier": 1.25,
+      "variable": "--type-scale"
     },
-    "hatching": {
-      "track": "repeating-linear-gradient(90deg, var(--c-track) 0 4px, transparent 4px 8px)",
-      "hazard": "repeating-linear-gradient(-45deg, #ffffff 0 8px, #101418 8px 16px)"
+    "brandSwitch": {
+      "attribute": "data-brand",
+      "values": [
+        "campaign",
+        "fund"
+      ],
+      "displayTracking": {
+        "campaign": "-0.025em",
+        "fund": "0"
+      }
     }
   },
   "components": [
@@ -870,113 +920,111 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Action paint for the main thing to press on a view.",
-      "html": "<button class=\"ds-btn ds-btn-primary\">Share on WhatsApp</button>",
-      "css": ".ds-btn{--c-ground:#fbfaf6;--c-ground-2:#efede6;--c-ink:#101418;--c-ink-muted:#3d4a56;--c-rule:#75828e;--c-rule-soft:#d5dbe0;--c-hull:#0f2a47;--c-on-hull:#fbfaf6;--c-stripe:#bfd9ec;--c-action:#1a4e8c;--c-action-hover:#123a6a;--c-on-action:#ffffff;--c-data:#0f2a47;--c-track:#e1e8ef;--dur-fast:150ms;--dur-base:200ms;--ease-out:cubic-bezier(0.16,1,0.3,1);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 20px;border:2px solid var(--c-action);border-radius:4px;font:600 17px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;text-decoration:none;cursor:pointer;transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out);} .ds-btn-primary{background:var(--c-action);color:var(--c-on-action);} .ds-btn-primary:hover{background:var(--c-action-hover);border-color:var(--c-action-hover);} .ds-btn:active{transform:translateY(1px);} .ds-btn:focus-visible{outline:3px solid var(--c-action);outline-offset:2px;}"
+      "description": "The main action on a page: action blue fill, white text, 48px.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">See the projects</button>",
+      "css": ":host{--c-ground:#ffffff;--c-ground-2:#eef3f9;--c-ink:#101418;--c-ink-muted:#3d4a5c;--c-rule:#6b7a90;--c-rule-soft:#d9e1ea;--c-night:#0d2240;--c-on-night:#ffffff;--c-night-soft:#b9d0f0;--c-action:#2563c9;--c-action-hover:#1a4fa8;--c-on-action:#ffffff;--c-data:#0d2240;--c-track:#e3eaf3;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--c-ink)}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 20px;border:2px solid var(--c-action);border-radius:8px;font:inherit;font-size:17px;font-weight:600;text-decoration:none;cursor:pointer;transition:background-color 150ms cubic-bezier(0.16,1,0.3,1),border-color 150ms cubic-bezier(0.16,1,0.3,1),color 150ms cubic-bezier(0.16,1,0.3,1)}.ds-btn:focus-visible{outline:3px solid var(--c-action);outline-offset:2px}.ds-btn:active{transform:translateY(1px)}.ds-btn-primary{background:var(--c-action);color:var(--c-on-action)}.ds-btn-primary:hover{background:var(--c-action-hover);border-color:var(--c-action-hover)}"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Outlined action for a second choice.",
-      "html": "<button class=\"ds-btn2\">See all projects</button>",
-      "css": ".ds-btn2{--c-ground:#fbfaf6;--c-ground-2:#efede6;--c-ink:#101418;--c-ink-muted:#3d4a56;--c-rule:#75828e;--c-rule-soft:#d5dbe0;--c-hull:#0f2a47;--c-on-hull:#fbfaf6;--c-stripe:#bfd9ec;--c-action:#1a4e8c;--c-action-hover:#123a6a;--c-on-action:#ffffff;--c-data:#0f2a47;--c-track:#e1e8ef;--dur-fast:150ms;--dur-base:200ms;--ease-out:cubic-bezier(0.16,1,0.3,1);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 20px;border:2px solid var(--c-action);border-radius:4px;font:600 17px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;text-decoration:none;cursor:pointer;transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out);background:var(--c-ground);color:var(--c-action);} .ds-btn2:hover{background:var(--c-ground-2);} .ds-btn2:active{transform:translateY(1px);} .ds-btn2:focus-visible{outline:3px solid var(--c-action);outline-offset:2px;}"
+      "description": "A second choice beside a primary: white fill, action border and text.",
+      "html": "<button class=\"ds-btn ds-btn-secondary\">Donate</button>",
+      "css": ":host{--c-ground:#ffffff;--c-ground-2:#eef3f9;--c-ink:#101418;--c-ink-muted:#3d4a5c;--c-rule:#6b7a90;--c-rule-soft:#d9e1ea;--c-night:#0d2240;--c-on-night:#ffffff;--c-night-soft:#b9d0f0;--c-action:#2563c9;--c-action-hover:#1a4fa8;--c-on-action:#ffffff;--c-data:#0d2240;--c-track:#e3eaf3;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--c-ink)}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 20px;border:2px solid var(--c-action);border-radius:8px;font:inherit;font-size:17px;font-weight:600;text-decoration:none;cursor:pointer;transition:background-color 150ms cubic-bezier(0.16,1,0.3,1),border-color 150ms cubic-bezier(0.16,1,0.3,1),color 150ms cubic-bezier(0.16,1,0.3,1)}.ds-btn:focus-visible{outline:3px solid var(--c-action);outline-offset:2px}.ds-btn:active{transform:translateY(1px)}.ds-btn-secondary{background:var(--c-ground);color:var(--c-action)}.ds-btn-secondary:hover{background:var(--c-ground-2)}"
     },
     {
       "name": "Quiet Button",
       "kind": "button",
       "refersTo": "button-quiet",
-      "description": "Underlined action text with no plank, for low-weight actions.",
-      "html": "<button class=\"ds-btn3\">Show less</button>",
-      "css": ".ds-btn3{--c-ground:#fbfaf6;--c-ground-2:#efede6;--c-ink:#101418;--c-ink-muted:#3d4a56;--c-rule:#75828e;--c-rule-soft:#d5dbe0;--c-hull:#0f2a47;--c-on-hull:#fbfaf6;--c-stripe:#bfd9ec;--c-action:#1a4e8c;--c-action-hover:#123a6a;--c-on-action:#ffffff;--c-data:#0f2a47;--c-track:#e1e8ef;--dur-fast:150ms;--dur-base:200ms;--ease-out:cubic-bezier(0.16,1,0.3,1);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 20px;border:2px solid var(--c-action);border-radius:4px;font:600 17px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;text-decoration:none;cursor:pointer;transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out);border-color:transparent;background:transparent;color:var(--c-action);text-decoration:underline;} .ds-btn3:hover{background:var(--c-ground-2);} .ds-btn3:active{transform:translateY(1px);} .ds-btn3:focus-visible{outline:3px solid var(--c-action);outline-offset:2px;}"
+      "description": "A low-key action: underlined action text, no border.",
+      "html": "<button class=\"ds-btn ds-btn-quiet\">Cancel</button>",
+      "css": ":host{--c-ground:#ffffff;--c-ground-2:#eef3f9;--c-ink:#101418;--c-ink-muted:#3d4a5c;--c-rule:#6b7a90;--c-rule-soft:#d9e1ea;--c-night:#0d2240;--c-on-night:#ffffff;--c-night-soft:#b9d0f0;--c-action:#2563c9;--c-action-hover:#1a4fa8;--c-on-action:#ffffff;--c-data:#0d2240;--c-track:#e3eaf3;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--c-ink)}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 20px;border:2px solid var(--c-action);border-radius:8px;font:inherit;font-size:17px;font-weight:600;text-decoration:none;cursor:pointer;transition:background-color 150ms cubic-bezier(0.16,1,0.3,1),border-color 150ms cubic-bezier(0.16,1,0.3,1),color 150ms cubic-bezier(0.16,1,0.3,1)}.ds-btn:focus-visible{outline:3px solid var(--c-action);outline-offset:2px}.ds-btn:active{transform:translateY(1px)}.ds-btn-quiet{background:transparent;border-color:transparent;color:var(--c-action);text-decoration:underline}.ds-btn-quiet:hover{background:var(--c-ground-2)}"
     },
     {
-      "name": "Filter Chips",
+      "name": "Masthead Band",
+      "kind": "nav",
+      "refersTo": "band",
+      "description": "The flat night-blue masthead with name, slogan and pill Menu.",
+      "html": "<header class=\"ds-band\"><div><a class=\"ds-band-name\" href=\"#\">Danphil Daniel</a><p class=\"ds-band-slogan\">Less talk. More service.</p></div><button class=\"ds-band-menu\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><path d=\"M4 7h16M4 12h16M4 17h16\"/></svg>Menu</button></header>",
+      "css": ":host{--c-ground:#ffffff;--c-ground-2:#eef3f9;--c-ink:#101418;--c-ink-muted:#3d4a5c;--c-rule:#6b7a90;--c-rule-soft:#d9e1ea;--c-night:#0d2240;--c-on-night:#ffffff;--c-night-soft:#b9d0f0;--c-action:#2563c9;--c-action-hover:#1a4fa8;--c-on-action:#ffffff;--c-data:#0d2240;--c-track:#e3eaf3;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--c-ink)}.ds-band{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--c-night);color:var(--c-on-night);padding:10px 16px}.ds-band-name{font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:800;letter-spacing:-0.025em;display:inline-flex;min-height:44px;align-items:center;font-size:20px;line-height:1;color:var(--c-on-night);text-decoration:none}.ds-band-slogan{margin:-4px 0 0;font-size:14px;font-weight:600;color:var(--c-night-soft)}.ds-band-menu{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:2px solid var(--c-on-night);border-radius:9999px;background:transparent;color:var(--c-on-night);font:inherit;font-weight:600;cursor:pointer}.ds-band-menu:hover{background:rgb(255 255 255 / 0.1)}.ds-band-menu:focus-visible,.ds-band-name:focus-visible{outline:3px solid var(--c-on-night);outline-offset:2px}"
+    },
+    {
+      "name": "Record Row",
+      "kind": "custom",
+      "refersTo": "record-row",
+      "description": "Signature: three approved figures under Danphil's words, linking to Every Dollar.",
+      "html": "<a class=\"ds-record\" href=\"#\"><dl class=\"ds-record-grid\"><div><dt>Projects done</dt><dd>3</dd></div><div><dt>Raised</dt><dd>5,840</dd></div><div><dt>Spent</dt><dd>2,719</dd></div></dl><p class=\"ds-record-foot\"><span>EC$, to the nearest dollar. Approved entries only.</span><span class=\"ds-record-link\">Every dollar &rsaquo;</span></p></a>",
+      "css": ":host{--c-ground:#ffffff;--c-ground-2:#eef3f9;--c-ink:#101418;--c-ink-muted:#3d4a5c;--c-rule:#6b7a90;--c-rule-soft:#d9e1ea;--c-night:#0d2240;--c-on-night:#ffffff;--c-night-soft:#b9d0f0;--c-action:#2563c9;--c-action-hover:#1a4fa8;--c-on-action:#ffffff;--c-data:#0d2240;--c-track:#e3eaf3;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--c-ink)}.ds-record{display:block;max-width:360px;border-radius:8px;background:var(--c-ground-2);color:var(--c-ink);text-decoration:none;transition:background-color 150ms cubic-bezier(0.16,1,0.3,1)}.ds-record:hover{background:var(--c-track)}.ds-record:focus-visible{outline:3px solid var(--c-action);outline-offset:2px}.ds-record-grid{display:grid;grid-template-columns:repeat(3,1fr);margin:0}.ds-record-grid>div{padding:8px 10px}.ds-record-grid>div+div{border-left:1px solid var(--c-rule-soft)}.ds-record dt{font-size:14px;font-weight:600;color:var(--c-ink-muted)}.ds-record dd{font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:800;letter-spacing:-0.025em;margin:0;font-size:20px;line-height:1.25;color:var(--c-data);white-space:nowrap}.ds-record-foot{display:flex;justify-content:space-between;gap:8px;margin:0;border-top:1px solid var(--c-rule-soft);padding:6px 10px;font-size:14px;color:var(--c-ink-muted)}.ds-record-link{flex-shrink:0;font-weight:600;color:var(--c-action);text-decoration:underline}"
+    },
+    {
+      "name": "Filter Chip",
       "kind": "chip",
       "refersTo": "chip",
-      "description": "Filters as links; selected is filled with a tick.",
-      "html": "<div class=\"ds-chips\"><a href=\"#\" class=\"ds-chip ds-chip-on\" aria-current=\"true\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg>Bioche</a><a href=\"#\" class=\"ds-chip\">Colihaut <span class=\"ds-n\">(4)</span></a><a href=\"#\" class=\"ds-chip\">Dublanc</a></div>",
-      "css": ".ds-chips{--c-ground:#fbfaf6;--c-ground-2:#efede6;--c-ink:#101418;--c-ink-muted:#3d4a56;--c-rule:#75828e;--c-rule-soft:#d5dbe0;--c-hull:#0f2a47;--c-on-hull:#fbfaf6;--c-stripe:#bfd9ec;--c-action:#1a4e8c;--c-action-hover:#123a6a;--c-on-action:#ffffff;--c-data:#0f2a47;--c-track:#e1e8ef;--dur-fast:150ms;--dur-base:200ms;--ease-out:cubic-bezier(0.16,1,0.3,1);display:flex;flex-wrap:wrap;gap:8px;} .ds-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:2px solid var(--c-rule);border-radius:4px;background:var(--c-ground);color:var(--c-ink);font:600 15px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;text-decoration:none;transition:color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out);} .ds-chip:hover{border-color:var(--c-action);color:var(--c-action);} .ds-chip-on{border-color:var(--c-action);background:var(--c-action);color:var(--c-on-action);} .ds-chip-on:hover{background:var(--c-action-hover);color:var(--c-on-action);} .ds-chip:focus-visible{outline:3px solid var(--c-action);outline-offset:2px;} .ds-n{font-weight:400;}"
-    },
-    {
-      "name": "Tabs",
-      "kind": "nav",
-      "refersTo": "tab",
-      "description": "Tabs as links; the current tab has a 4px hull underline.",
-      "html": "<nav class=\"ds-tabs\"><a href=\"#\" class=\"ds-tab ds-tab-on\" aria-current=\"page\">Campaign</a><a href=\"#\" class=\"ds-tab\">Fund</a><a href=\"#\" class=\"ds-tab\">Restricted</a></nav>",
-      "css": ".ds-tabs{--c-ground:#fbfaf6;--c-ground-2:#efede6;--c-ink:#101418;--c-ink-muted:#3d4a56;--c-rule:#75828e;--c-rule-soft:#d5dbe0;--c-hull:#0f2a47;--c-on-hull:#fbfaf6;--c-stripe:#bfd9ec;--c-action:#1a4e8c;--c-action-hover:#123a6a;--c-on-action:#ffffff;--c-data:#0f2a47;--c-track:#e1e8ef;--dur-fast:150ms;--dur-base:200ms;--ease-out:cubic-bezier(0.16,1,0.3,1);display:flex;gap:4px;border-bottom:2px solid var(--c-rule-soft);} .ds-tab{display:inline-flex;align-items:center;min-height:48px;margin-bottom:-2px;padding:0 12px;border-bottom:4px solid transparent;color:var(--c-ink-muted);font:500 17px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;text-decoration:none;transition:color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out);} .ds-tab:hover{border-color:var(--c-rule);color:var(--c-ink);} .ds-tab-on{border-color:var(--c-hull);color:var(--c-ink);font-weight:700;} .ds-tab:focus-visible{outline:3px solid var(--c-action);outline-offset:2px;}"
+      "description": "Filters as link pills; selected fills action blue and shows a tick.",
+      "html": "<div class=\"ds-chips\"><a class=\"ds-chip ds-chip-on\" href=\"#\" aria-current=\"true\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12l5 5 9-10\"/></svg>Bioche <span class=\"ds-count\">(4)</span></a><a class=\"ds-chip\" href=\"#\">Dublanc <span class=\"ds-count\">(2)</span></a></div>",
+      "css": ":host{--c-ground:#ffffff;--c-ground-2:#eef3f9;--c-ink:#101418;--c-ink-muted:#3d4a5c;--c-rule:#6b7a90;--c-rule-soft:#d9e1ea;--c-night:#0d2240;--c-on-night:#ffffff;--c-night-soft:#b9d0f0;--c-action:#2563c9;--c-action-hover:#1a4fa8;--c-on-action:#ffffff;--c-data:#0d2240;--c-track:#e3eaf3;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--c-ink)}.ds-chips{display:flex;flex-wrap:wrap;gap:8px}.ds-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:2px solid var(--c-rule);border-radius:9999px;background:var(--c-ground);color:var(--c-ink);font-size:15px;font-weight:600;text-decoration:none;transition:color 150ms cubic-bezier(0.16,1,0.3,1),border-color 150ms cubic-bezier(0.16,1,0.3,1)}.ds-chip:hover{border-color:var(--c-action);color:var(--c-action)}.ds-chip:focus-visible{outline:3px solid var(--c-action);outline-offset:2px}.ds-chip-on,.ds-chip-on:hover{border-color:var(--c-action);background:var(--c-action);color:var(--c-on-action)}.ds-chip-on:hover{background:var(--c-action-hover)}.ds-count{font-weight:400}"
     },
     {
       "name": "Card",
       "kind": "card",
       "refersTo": "card",
-      "description": "A ruled panel with an optional painted registration code; no shadow.",
-      "html": "<article class=\"ds-card\"><span class=\"ds-code\">BIO-01</span><p class=\"ds-card-t\">Basketball court rehab</p><p class=\"ds-card-b\">Resurface the court and replace the hoops.</p></article>",
-      "css": ".ds-card{--c-ground:#fbfaf6;--c-ground-2:#efede6;--c-ink:#101418;--c-ink-muted:#3d4a56;--c-rule:#75828e;--c-rule-soft:#d5dbe0;--c-hull:#0f2a47;--c-on-hull:#fbfaf6;--c-stripe:#bfd9ec;--c-action:#1a4e8c;--c-action-hover:#123a6a;--c-on-action:#ffffff;--c-data:#0f2a47;--c-track:#e1e8ef;--dur-fast:150ms;--dur-base:200ms;--ease-out:cubic-bezier(0.16,1,0.3,1);padding:16px;border:2px solid var(--c-rule-soft);border-radius:4px;background:var(--c-ground);color:var(--c-ink);font:400 17px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;} .ds-code{display:inline-block;margin-bottom:8px;border-bottom:4px solid var(--c-data);color:var(--c-data);font:800 24px/0.9 'Big Shoulders Display', 'Arial Narrow', system-ui, sans-serif;text-transform:uppercase;letter-spacing:0.01em;} .ds-card-t{margin:0;font-weight:700;font-size:20px;} .ds-card-b{margin:4px 0 0;color:var(--c-ink-muted);}"
-    },
-    {
-      "name": "Status Mark",
-      "kind": "custom",
-      "refersTo": "status-plate",
-      "description": "Painted plate whose shape carries the stage, then the label in ink.",
-      "html": "<span class=\"ds-status\"><span class=\"ds-plate ds-plate-filled\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M4 12h12M12 6l6 6-6 6\"/></svg></span>In progress</span> <span class=\"ds-status\"><span class=\"ds-plate ds-plate-dashed\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"10\" r=\"5\"/><path d=\"M10 19h4\"/></svg></span>Idea</span>",
-      "css": ".ds-status{display:inline-flex;align-items:center;gap:8px;margin-right:16px;color:#101418;font:700 15px/1.25 system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;} .ds-plate{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;box-sizing:border-box;border-radius:2px;border:2px solid;} .ds-plate-filled{border-color:#1f4a54;background:#1f4a54;color:#fff;} .ds-plate-dashed{border-style:dashed;border-color:#59636c;color:#59636c;}"
+      "description": "A plain hairline panel, 8px corners, no shadow.",
+      "html": "<article class=\"ds-card\"><h3>Bioche basketball court rehab</h3><p>Bring the court back into use for youths and the community.</p></article>",
+      "css": ":host{--c-ground:#ffffff;--c-ground-2:#eef3f9;--c-ink:#101418;--c-ink-muted:#3d4a5c;--c-rule:#6b7a90;--c-rule-soft:#d9e1ea;--c-night:#0d2240;--c-on-night:#ffffff;--c-night-soft:#b9d0f0;--c-action:#2563c9;--c-action-hover:#1a4fa8;--c-on-action:#ffffff;--c-data:#0d2240;--c-track:#e3eaf3;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--c-ink)}.ds-card{max-width:360px;border:1px solid var(--c-rule-soft);border-radius:8px;background:var(--c-ground);padding:16px}.ds-card h3{margin:0 0 4px;font-size:20px;font-weight:700}.ds-card p{margin:0;font-size:17px;line-height:1.55}"
     },
     {
       "name": "Progress Bar",
       "kind": "custom",
       "refersTo": "progress-track",
-      "description": "Milestone segments, painted when done, hatched when not, with a tap-to-explain row.",
-      "html": "<div class=\"ds-prog\"><div class=\"ds-prog-top\"><span class=\"ds-pct\">60%</span><span class=\"ds-done\">3 of 5 done</span></div><div class=\"ds-track\" role=\"meter\" aria-valuenow=\"60\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"Progress\"><span class=\"ds-seg ds-on\"></span><span class=\"ds-seg ds-on\"></span><span class=\"ds-seg ds-on\"></span><span class=\"ds-seg\"></span><span class=\"ds-seg\"></span></div><details class=\"ds-why\"><summary>Why 60%? <span>Tap to see each step</span></summary><p>3 of 5 milestones done.</p></details></div>",
-      "css": ".ds-prog{--c-ground:#fbfaf6;--c-ground-2:#efede6;--c-ink:#101418;--c-ink-muted:#3d4a56;--c-rule:#75828e;--c-rule-soft:#d5dbe0;--c-hull:#0f2a47;--c-on-hull:#fbfaf6;--c-stripe:#bfd9ec;--c-action:#1a4e8c;--c-action-hover:#123a6a;--c-on-action:#ffffff;--c-data:#0f2a47;--c-track:#e1e8ef;--dur-fast:150ms;--dur-base:200ms;--ease-out:cubic-bezier(0.16,1,0.3,1);font:400 17px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;color:var(--c-ink);} .ds-prog-top{display:flex;align-items:baseline;justify-content:space-between;} .ds-pct{font:800 50px/0.95 'Big Shoulders Display', 'Arial Narrow', system-ui, sans-serif;color:var(--c-data);} .ds-done{font-size:15px;color:var(--c-ink-muted);} .ds-track{display:flex;gap:2px;height:28px;box-sizing:border-box;margin-top:8px;padding:2px;border:2px solid var(--c-data);border-radius:2px;background:var(--c-ground);} .ds-seg{flex:1;background:repeating-linear-gradient(90deg,var(--c-track) 0 4px,transparent 4px 8px);} .ds-on{background:var(--c-data);} .ds-why{margin-top:8px;border-top:1px solid var(--c-rule-soft);border-bottom:1px solid var(--c-rule-soft);} .ds-why summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--c-action);font-weight:600;list-style:none;} .ds-why summary:hover{color:var(--c-action-hover);} .ds-why summary:focus-visible{outline:3px solid var(--c-action);outline-offset:2px;} .ds-why summary span{margin-left:6px;font-weight:400;color:var(--c-ink-muted);} .ds-why p{margin:0 0 12px;font-size:15px;color:var(--c-ink-muted);}"
+      "description": "Milestone-computed pill track; one segment per milestone.",
+      "html": "<div class=\"ds-prog\"><div class=\"ds-prog-head\"><span class=\"ds-prog-pct\">40%</span><span>2 of 5 done</span></div><div class=\"ds-track\" role=\"meter\" aria-valuenow=\"40\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"Progress\"><span class=\"ds-seg ds-done\"></span><span class=\"ds-seg ds-done\"></span><span class=\"ds-seg\"></span><span class=\"ds-seg\"></span><span class=\"ds-seg\"></span></div></div>",
+      "css": ":host{--c-ground:#ffffff;--c-ground-2:#eef3f9;--c-ink:#101418;--c-ink-muted:#3d4a5c;--c-rule:#6b7a90;--c-rule-soft:#d9e1ea;--c-night:#0d2240;--c-on-night:#ffffff;--c-night-soft:#b9d0f0;--c-action:#2563c9;--c-action-hover:#1a4fa8;--c-on-action:#ffffff;--c-data:#0d2240;--c-track:#e3eaf3;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--c-ink)}.ds-prog{max-width:360px}.ds-prog-head{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--c-ink-muted)}.ds-prog-pct{font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:800;letter-spacing:-0.025em;font-size:50px;line-height:0.95;color:var(--c-data)}.ds-track{display:flex;gap:3px;margin-top:8px;height:20px;padding:3px;box-sizing:border-box;border:1px solid var(--c-rule);border-radius:9999px;background:var(--c-ground);overflow:hidden}.ds-seg{flex:1 1 0;background:var(--c-track)}.ds-seg:first-child{border-radius:9999px 0 0 9999px}.ds-seg:last-child{border-radius:0 9999px 9999px 0}.ds-done{background:var(--c-data)}"
     },
     {
-      "name": "Painted Band",
-      "kind": "nav",
-      "refersTo": "painted-band",
-      "description": "Masthead: hull band with painted name, slogan in stripe colour, 8px pinstripe below.",
-      "html": "<header class=\"ds-band\"><div><p class=\"ds-name\">Danphil Daniel</p><p class=\"ds-slogan\">Less talk. More service.</p></div><button class=\"ds-menu\" aria-label=\"Menu\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M4 7h16M4 12h16M4 17h16\"/></svg></button></header>",
-      "css": ".ds-band{--c-ground:#fbfaf6;--c-ground-2:#efede6;--c-ink:#101418;--c-ink-muted:#3d4a56;--c-rule:#75828e;--c-rule-soft:#d5dbe0;--c-hull:#0f2a47;--c-on-hull:#fbfaf6;--c-stripe:#bfd9ec;--c-action:#1a4e8c;--c-action-hover:#123a6a;--c-on-action:#ffffff;--c-data:#0f2a47;--c-track:#e1e8ef;--dur-fast:150ms;--dur-base:200ms;--ease-out:cubic-bezier(0.16,1,0.3,1);--band-stripe:var(--c-stripe) 0 4px,var(--c-hull) 4px 8px;position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;padding:12px 16px;background:var(--c-hull);color:var(--c-on-hull);} .ds-band::after{content:\"\";position:absolute;inset:100% 0 auto;height:8px;background:linear-gradient(180deg,var(--band-stripe));} .ds-name{margin:0;font:800 35px/1 'Big Shoulders Display', 'Arial Narrow', system-ui, sans-serif;text-transform:uppercase;letter-spacing:0.01em;} .ds-slogan{margin:4px 0 0;font:800 17px/1.2 'Big Shoulders Display', 'Arial Narrow', system-ui, sans-serif;text-transform:uppercase;letter-spacing:0.01em;color:var(--c-stripe);} .ds-menu{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border:2px solid var(--c-on-hull);border-radius:4px;background:transparent;color:var(--c-on-hull);cursor:pointer;} .ds-menu:hover{background:rgba(255,255,255,0.08);} .ds-menu:focus-visible{outline:3px solid var(--c-stripe);outline-offset:2px;}"
-    },
-    {
-      "name": "Warning Notice",
-      "kind": "custom",
-      "refersTo": "banner-warning",
-      "description": "Shared warning tint with icon and spoken kind.",
-      "html": "<div class=\"ds-note\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v5M12 18h0\"/></svg><div><p class=\"ds-note-t\">Waiting on the land title</p><p class=\"ds-note-b\">Work is paused until the title is registered.</p></div></div>",
-      "css": ".ds-note{display:flex;gap:12px;padding:12px 16px;border:2px solid #a87a3c;border-radius:4px;background:#f4e9da;color:#5e3a0d;font:400 17px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;} .ds-note svg{flex-shrink:0;margin-top:2px;} .ds-note-t{margin:0;font-weight:700;} .ds-note-b{margin:4px 0 0;}"
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Label above, 48px box with 2px rule border and 8px corners.",
+      "html": "<label class=\"ds-field\"><span>Your phone number</span><input class=\"ds-input\" type=\"tel\" placeholder=\"767 ...\"></label>",
+      "css": ":host{--c-ground:#ffffff;--c-ground-2:#eef3f9;--c-ink:#101418;--c-ink-muted:#3d4a5c;--c-rule:#6b7a90;--c-rule-soft:#d9e1ea;--c-night:#0d2240;--c-on-night:#ffffff;--c-night-soft:#b9d0f0;--c-action:#2563c9;--c-action-hover:#1a4fa8;--c-on-action:#ffffff;--c-data:#0d2240;--c-track:#e3eaf3;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--c-ink)}.ds-field{display:flex;flex-direction:column;gap:6px;max-width:360px;font-weight:600}.ds-input{min-height:48px;box-sizing:border-box;padding:8px 12px;border:2px solid var(--c-rule);border-radius:8px;background:var(--c-ground);color:var(--c-ink);font:inherit;font-weight:400;font-size:17px}.ds-input:hover{border-color:var(--c-ink-muted)}.ds-input:focus-visible{outline:3px solid var(--c-action);outline-offset:2px}"
     }
   ],
   "narrative": {
-    "northStar": "The Painted Boat",
-    "overview": "Every page is painted like a Colihaut fishing boat pulled up on the beach: a hull-white ground, a deep gunwale band carrying the owner's name, a pale pinstripe under it, and a registration code painted on the bow of every project. The reader should know whose page it is from the band alone, read the code and the status mark, and see the money and the milestones without hunting. Nothing here is a poster; the paint labels, it does not shout.\n\nThe system serves people reading on cheap Android phones, often outdoors in bright sun and on weak data, many of them elders. That is why it is light only, why the only downloaded face is one small condensed display font, why every press target is at least 44px, and why big text multiplies the whole scale by one ratio rather than enlarging a few pieces. It refuses the campaign-poster default: no candidate-photo hero, no party-colour header, no grid of soft rounded cards with drop shadows.\n\nTwo owners share one set of components and must never blur. The campaign paints a night-navy hull with a single thick sky pinstripe and capital lettering. The Constituency Development Fund paints an aubergine hull with a double hairline lilac stripe and mixed-case lettering, and always carries the line \"Independent of any party or government\". The `data-brand` attribute swaps the whole palette and the lettering style; the components do not change.",
+    "northStar": "Portrait and Record",
+    "overview": "The site is Danphil's own page. His photo, his name and his own words open it, and directly beneath them sits the record that backs them: projects done, EC$ raised, EC$ spent. The person and the proof read as one thing. The page is white, names and headings are set in a bold, tight grotesque in night blue, one clear action blue marks everything you can press, and the record lives in a pale blue-grey field ruled into rows by hairlines. There is no ornament: no stripes, no pattern, no painted texture. Confidence comes from weight and plain arrangement, not from decoration.\n\nThe system serves people reading on cheap Android phones, often outdoors and on weak data, many of them elders. That is why it is light only, why the one downloaded face is a 12 KB subset used only for names, headings and big figures, why every press target is at least 44px, and why big text multiplies the whole scale by one ratio. It refuses two things: the faceless system page that hides the candidate, and the glossy poster campaign site where a photo stands in for facts. Photos are of Danphil out in the community, never studio shots, and the record always sits right under them.\n\nTwo owners share one set of components and must never blur. The campaign wears night blue (#0d2240) with action blue. The Constituency Development Fund wears aubergine (#3a2244) with plum, sets the same display face at open tracking instead of tight, and always carries the line \"Independent of any party or government\". The `data-brand` attribute swaps the whole palette and the display tracking; the components do not change.",
     "keyCharacteristics": [
-      "Hull-white ground with a deep painted band (masthead and section openers only) and an 8px pinstripe beneath it.",
-      "Sign-painted condensed lettering (Big Shoulders Display, weight 800) for names, project codes and big numbers only; the phone's system sans for everything you read.",
-      "2px painted rules and nearly square corners (2px and 4px); flat, with one soft lift reserved for things that float.",
-      "Status reads in greyscale: a small plate whose shape (dashed, outlined, filled, hatched, round) carries the stage.",
-      "Striped tracks whose segments are milestones; every percentage explains itself on tap without JavaScript.",
-      "Light theme only; no party colours (no red, green or yellow brand paint) until UWP permission is confirmed."
+      "White page; night blue for names, headings, the masthead band and the portrait's lower fade.",
+      "One action blue, only on things you press.",
+      "The record in a pale blue-grey field, figures in the display face, rows divided by 1px hairlines.",
+      "Schibsted Grotesk 800 for names, headings and big figures; the phone's system sans for everything you read.",
+      "Soft but not round: 8px on buttons, cards and fields; pills for chips, toggles and progress tracks; photos keep square corners.",
+      "Flat; one soft lift only for things that float over the page.",
+      "Light theme only; no party colours (no red, green or yellow brand colour) until UWP permission is confirmed."
     ],
     "rules": [
       {
-        "name": "The Action Paint Rule",
-        "body": "Action paint (Harbour Blue, Fund Plum) goes only on things you can press: buttons, links, selected chips, summaries. Nothing static is ever painted in it.",
+        "name": "The Press Blue Rule",
+        "body": "Action blue (Fund: plum) goes only on things you can press: buttons, links, selected chips, summaries. Static words, including Danphil's signature, are never set in it.",
         "section": "colors"
       },
       {
-        "name": "The No Party Paint Rule",
-        "body": "No red, green or yellow brand paint anywhere until UWP permission is confirmed. Swap brand values in both `app/globals.css` and `lib/design/tokens.ts`; the token test fails if they drift or a pair drops below WCAG AA.",
+        "name": "The No Party Colour Rule",
+        "body": "No red, green or yellow brand colour anywhere until UWP permission is confirmed. Swap brand values in both `app/globals.css` and `lib/design/tokens.ts`; the token test fails if they drift or a pair drops below WCAG AA.",
         "section": "colors"
       },
       {
-        "name": "The Separate Hulls Rule",
-        "body": "The campaign and the Fund never share a brand colour. Info and success notices take the page's own brand paint, so the Fund never shows campaign blue; only status marks and warning, error and emergency notices are shared.",
+        "name": "The Separate Owners Rule",
+        "body": "The campaign and the Fund never share a brand colour. Info and success notices take the page's own brand colours, so the Fund never shows night or action blue; only status marks and warning, error and emergency notices are shared.",
         "section": "colors"
       },
       {
-        "name": "The Paint Is Not For Reading Rule",
-        "body": "The display face letters names, registration codes and big numbers only. Never a paragraph, a label, a button or a link.",
+        "name": "The Display Is Not For Reading Rule",
+        "body": "The display face sets names, page and section titles and big figures only. Never a paragraph, a label, a button or a link.",
+        "section": "typography"
+      },
+      {
+        "name": "The Under Not Over Rule",
+        "body": "A Kwéyòl line sits under its heading in muted ink, always alongside clear English; nothing sits above a title as a small label.",
         "section": "typography"
       },
       {
@@ -986,29 +1034,33 @@
       },
       {
         "name": "The Only Floaters Lift Rule",
-        "body": "A shadow means \"this is above the page\". Only sticky bars and open menus get one; a card never does.",
+        "body": "A shadow means \"this is above the page\". Only the sticky foot and the open menu get one; a card never does.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** set every colour through the tokens (`bg-ground`, `text-action`, `var(--c-hull)`) and let `data-brand=\"campaign\"` or `data-brand=\"fund\"` choose the palette.",
-      "**Do** keep every press target at least 44px tall (buttons 48px, small buttons, chips and breadcrumbs 44px), also in big text.",
+      "**Do** set every colour through the tokens (`bg-ground`, `text-action`, `var(--c-night)`) and let `data-brand=\"campaign\"` or `data-brand=\"fund\"` choose the palette.",
+      "**Do** keep every press target at least 44px tall (buttons 48px; small buttons, chips, toggles and breadcrumbs 44px), also in big text.",
       "**Do** pair every status with an icon plate and a text label, and every notice with a spoken kind.",
       "**Do** build progress only from milestones, and give every bar its \"Why N%?\" disclosure.",
+      "**Do** keep the record directly under Danphil's words, and say what a figure is (EC$, rounded, approved entries only) whenever it is rounded or grouped.",
       "**Do** make tabs and filter chips plain links, so each view is a shareable URL that works without JavaScript.",
       "**Do** keep motion short and state-only: 150ms for colour changes, 200ms for the disclosure chevron, 250ms at most, with the exponential ease-out (cubic-bezier(0.16, 1, 0.3, 1)); all durations drop to near zero under reduced motion.",
       "**Do** keep every new text and background pair in `contrastPairs()` so the WCAG AA test covers it."
     ],
     "donts": [
-      "**Don't** use red, green or yellow as brand paint, or any colour tied to a party, until UWP permission is confirmed.",
-      "**Don't** let the Fund show campaign navy or blue, or the campaign show aubergine; only status marks and warning, error and emergency notices are shared.",
+      "**Don't** use red, green or yellow as a brand colour, or any colour tied to a party, until UWP permission is confirmed.",
+      "**Don't** let the Fund show night or action blue, or the campaign show aubergine; only status marks and warning, error and emergency notices are shared.",
       "**Don't** add a dark theme; the site is light only for now.",
-      "**Don't** set body text, labels, buttons or links in the display face.",
-      "**Don't** put a shadow on a card, notice or table; only sticky bars and open menus lift.",
-      "**Don't** use the painted band as decoration around ordinary content.",
+      "**Don't** set body text, labels, buttons or links in the display face, or put a small label above a heading.",
+      "**Don't** use a studio shot or stock picture of Danphil; an unchosen photo stays an honest \"To do\" frame.",
+      "**Don't** round photos; they keep square corners.",
+      "**Don't** put a shadow on a card, notice, table or the record row; only the sticky foot and the open menu lift.",
+      "**Don't** mark an item with a bar down one side (menu item, log entry, timeline cell); use full-width rules, a tint or a leading icon.",
+      "**Don't** use the night band or panel as decoration around ordinary content.",
       "**Don't** type a percentage by hand or draw a bar that is not computed from milestones.",
-      "**Don't** round corners past 8px, except the Advocating plate.",
-      "**Don't** download a second font."
+      "**Don't** add stripes, textures or patterns that carry no meaning.",
+      "**Don't** download a second font or another weight."
     ]
   }
 }

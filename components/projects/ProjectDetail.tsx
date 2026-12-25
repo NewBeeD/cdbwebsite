@@ -134,7 +134,7 @@ export function MilestoneChecklist({ project }: { project: ProjectPage }) {
               <span
                 className={cx(
                   "mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-sm border-2 border-data",
-                  m.done ? "bg-data text-on-hull" : "bg-ground",
+                  m.done ? "bg-data text-on-night" : "bg-ground",
                 )}
                 aria-hidden="true"
               >
@@ -240,7 +240,7 @@ export function MoneyBox({ project }: { project: ProjectPage }) {
       title="Money"
       sub={`Approved entries only. Kept in ${BUCKET_BOOKS[project.bucket]}.`}
     >
-      <div className="rounded-md border-2 border-ink bg-ground">
+      <div className="rounded-md border border-rule bg-ground">
         <dl className="grid grid-cols-2 divide-rule-soft sm:grid-cols-4 sm:divide-x-2">
           <Figure label="Budget">
             {m.budgetCents === null ? (

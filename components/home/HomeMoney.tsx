@@ -44,13 +44,13 @@ async function MoneyBox() {
   }
 
   return (
-    <div className="rounded-md border-2 border-ink bg-ground">
+    <div className="rounded-md bg-ground-2">
       {money.hasSample ? (
-        <p className="flex items-center gap-2 border-b-2 border-rule-soft px-4 py-2 text-sm">
+        <p className="flex items-center gap-2 border-b border-rule-soft px-4 py-2.5 text-sm">
           <SampleTag /> These figures are sample data for testing, not real money.
         </p>
       ) : null}
-      <dl className="grid divide-y-2 divide-rule-soft sm:grid-cols-3 sm:divide-x-2 sm:divide-y-0">
+      <dl className="grid divide-y divide-rule-soft sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         <Figure label="Raised" cents={money.raisedCents} />
         <Figure
           label="Spent"
@@ -63,7 +63,7 @@ async function MoneyBox() {
         />
         <Figure label="Balance" cents={money.balanceCents} note="Raised minus spent" />
       </dl>
-      <div className="flex flex-col gap-3 border-t-2 border-rule-soft px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 border-t border-rule-soft px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1 text-sm">
           {money.inKindCents > 0 ? (
             <p>
@@ -92,8 +92,8 @@ async function MoneyBox() {
 
 function Figure({ label, cents, note }: { label: string; cents: number; note?: string }) {
   return (
-    <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 px-4 py-3 sm:flex-col sm:flex-nowrap sm:justify-start">
-      <dt className="font-semibold">{label}</dt>
+    <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 px-4 py-4 sm:flex-col sm:flex-nowrap sm:justify-start">
+      <dt className="font-semibold text-ink-muted">{label}</dt>
       <dd className="ml-auto min-w-0 text-right sm:ml-0 sm:text-left">
         <MoneyAmount
           cents={cents}

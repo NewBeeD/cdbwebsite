@@ -15,10 +15,10 @@ const isBig = () => document.documentElement.dataset.text === "big";
 
 export function BigTextToggle({
   className,
-  onHull = false,
+  onNight = false,
 }: {
   className?: string;
-  onHull?: boolean;
+  onNight?: boolean;
 }) {
   const big = useSyncExternalStore(subscribe, isBig, () => false);
 
@@ -39,12 +39,12 @@ export function BigTextToggle({
       onClick={toggle}
       aria-pressed={big}
       className={cx(
-        "inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-md border-2 px-2.5 text-sm font-semibold",
+        "inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border-2 px-2.5 text-sm font-semibold",
         "transition-colors duration-[var(--dur-fast)] ease-out",
-        onHull
+        onNight
           ? big
-            ? "border-on-hull bg-on-hull text-hull"
-            : "border-on-hull/70 text-on-hull hover:border-on-hull"
+            ? "border-on-night bg-on-night text-night"
+            : "border-on-night/70 text-on-night hover:border-on-night"
           : big
             ? "border-action bg-action text-on-action"
             : "border-rule text-ink hover:border-action hover:text-action",
@@ -52,7 +52,7 @@ export function BigTextToggle({
       )}
     >
       <TextSizeIcon size={20} />
-      <span>Big text</span>
+      <span className="max-sm:sr-only">Big text</span>
     </button>
   );
 }

@@ -26,7 +26,7 @@ export function HomeSection({
     <section aria-labelledby={`${id}-title`} className={cx("flex scroll-mt-4 flex-col", className)}>
       <div className="mb-4 flex min-h-11 flex-wrap items-end justify-between gap-x-6 gap-y-1">
         <div>
-          <h2 id={`${id}-title`} className="text-2xl font-bold text-balance">
+          <h2 id={`${id}-title`} className="display text-3xl text-balance text-night">
             {title}
           </h2>
           {sub ? <p className="mt-0.5 text-ink-muted">{sub}</p> : null}
@@ -41,7 +41,7 @@ export function HomeSection({
 /** Said in place of a section when the database can't be reached. Calm, and honest. */
 export function SectionUnavailable({ what }: { what: string }) {
   return (
-    <p className="rounded-md border-2 border-dashed border-rule px-4 py-4 text-ink-muted">
+    <p className="rounded-md border border-dashed border-rule px-4 py-4 text-ink-muted">
       The {what} couldn&rsquo;t be loaded just now. Please try again in a few minutes.
     </p>
   );
@@ -52,7 +52,7 @@ export function SectionLoading({ what, className }: { what: string; className?: 
   return (
     <p
       className={cx(
-        "flex items-center rounded-md border-2 border-dashed border-rule-soft px-4 text-ink-muted",
+        "flex items-center rounded-md bg-ground-2 px-4 text-ink-muted",
         className,
       )}
     >

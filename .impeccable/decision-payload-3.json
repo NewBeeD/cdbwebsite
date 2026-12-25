@@ -1,0 +1,59 @@
+{
+  "title": "Pick a look for Danphil Daniel, Colihaut Constituency",
+  "question": "Calmer, modern and built around Danphil. Pick one, change one with a few words, or ask for more.",
+  "options": [
+    {
+      "id": "grounded-portrait",
+      "kind": "grounded",
+      "label": "Portrait and record",
+      "lineage": "Modern candidate sites led by the person",
+      "thesis": "Danphil's photo and his own words up front, with the projects and money laid out clearly beneath.",
+      "palette": ["#ffffff", "#0d2240", "#2f6fd6", "#eef3f9", "#101418"],
+      "materials": ["large portrait photo", "first-person note with signature", "crisp ruled record"],
+      "viewport": "Phone: a tall photo of Danphil in the village with his name and slogan; a short note from him in his own voice; then the record: projects done, EC$ raised and spent, the newest project with its milestone bar.",
+      "risk": "Needs real photos of Danphil to work; without them it looks empty, and the layout is close to many modern campaign sites.",
+      "html": ".impeccable/mocks/decision/grounded-portrait.html",
+      "htmlFrame": "390x844"
+    },
+    {
+      "id": "grounded-report",
+      "kind": "grounded",
+      "label": "Public report",
+      "lineage": "Clear modern public-service sites and annual reports",
+      "thesis": "Clean and serious like a well-made public report: big clear numbers, plain words, one strong blue.",
+      "palette": ["#ffffff", "#123b73", "#0a7ea4", "#f2f4f7", "#111111"],
+      "materials": ["strong grid", "big figures", "plain section headings"],
+      "viewport": "Phone: the slogan as a large plain headline, three big figures (projects, raised, spent) in a row, then each project as a tidy line with its status and bar; a 'From Danphil' section with photo further down.",
+      "risk": "Can feel cool, like a government office, unless the photos and the 'From Danphil' section carry the warmth.",
+      "html": ".impeccable/mocks/decision/grounded-report.html",
+      "htmlFrame": "390x844"
+    },
+    {
+      "id": "grounded-village",
+      "kind": "grounded",
+      "label": "Villages in view",
+      "lineage": "Modern community and local-news sites",
+      "thesis": "Wide photos of Colihaut, Dublanc and Bioche, with soft modern cards and a warm sea-blue.",
+      "palette": ["#ffffff", "#0b4f6c", "#20a4b8", "#f06d4f", "#f4f7f8"],
+      "materials": ["wide village photo bands", "soft rounded cards", "village filter tabs"],
+      "viewport": "Phone: a wide photo of the coast with name and slogan; three village tabs (Colihaut, Dublanc, Bioche) that filter the projects below; each project a soft card with its bar.",
+      "risk": "Familiar community-website look; depends on good village photos.",
+      "html": ".impeccable/mocks/decision/grounded-village.html",
+      "htmlFrame": "390x844"
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The usual",
+    "thesis": "A standard modern campaign site, done to the level of good UK and Canadian MP sites.",
+    "palette": ["#ffffff", "#0f2447", "#2563eb", "#f3f5f8"],
+    "materials": ["candidate photo", "clean card grid"],
+    "viewport": "Large photo of Danphil with name and slogan over it, a Donate button, then project cards.",
+    "risk": "Looks like every other campaign site.",
+    "html": ".impeccable/mocks/decision/canon-r2.html",
+    "htmlFrame": "390x844"
+  },
+  "steer": true
+}

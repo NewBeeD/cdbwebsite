@@ -24,7 +24,7 @@ Source of truth for scope and features: `Danphil Daniel Website Plan.md` (the pl
 | Money safety | Enforced **inside the database** (triggers + permissions). Prisma's connection bypasses RLS, so RLS alone is not enough. |
 | Logins | Supabase Auth, no public sign-up; TOTP two-factor required for admin, treasurer, reviewer, board_member, volunteer |
 | Files | Supabase Storage. Original receipts and bank statements are private; only redacted receipts become public, and only after approval. |
-| Hosting | Render Web Service, Next.js as Node server (`output: "standalone"`), `render.yaml` Blueprint, **paid instance** (no sleeping). Render Cron Jobs for scheduled tasks. No Vercel-only features. |
+| Hosting | Render Web Service, Next.js as Node server (`output: "standalone"`), `render.yaml` Blueprint. **Free instance for now** (sleeps after 15 idle min; migrations run in the build command because free has no pre-deploy step); move to paid before launch (RUNBOOK section 11). Scheduled tasks run as GitHub Actions (`.github/workflows/scheduled.yml`) until then. No Vercel-only features. |
 | Tests | Vitest (logic, DB rules) and Playwright (360x740 phone + desktop) |
 | Analytics | Plausible or Umami (privacy-friendly, no ad trackers) |
 | Content | Sample data clearly marked **SAMPLE** until real content is ready |
@@ -79,7 +79,7 @@ Next.js 16 with no `src/` folder; the `@/*` import alias points at the repo root
 
 ```
 app/                     routes (App Router); app/api/health = Render health check
-components/ui/           design-system components ("Painted boat"); import from "@/components/ui". Links: NextLink.tsx (next/link with prefetch off by default, so no data is spent on pages nobody opened; eslint bans "next/link" in components/ and app/(site)/)
+components/ui/           design-system components ("Portrait and record"); import from "@/components/ui". Links: NextLink.tsx (next/link with prefetch off by default, so no data is spent on pages nobody opened; eslint bans "next/link" in components/ and app/(site)/)
 components/site/         public frame: PublicFrame (header, menu, footer, emergency banner), PageFoot, Kweyol
 components/home/         home page sections (each DB part streams in its own Suspense)
 components/projects/     ProjectCard (status, place, plan, milestone bar or action tally, MoneyBar), Tracker (filtered list), StatusKey, ProjectDetail (the project page's sections)
@@ -96,11 +96,14 @@ app/(site)/              public pages, all inside PublicFrame (app/(site)/layout
 app/emergency/route.ts   /emergency: plain HTML, no JS, under 30 KB, OUTSIDE the frame on purpose (GET page, POST "Check on someone")
 app/opengraph-image.tsx  default link-preview image (and twitter-image.tsx); app/not-found.tsx
 app/design/              dev-only specimen of every token and component (404 in production)
-app/fonts/               the one self-hosted face (Big Shoulders Display fixed at weight 800, Latin-1 subset, 12 KB; painted lettering only)
+app/fonts/               the one self-hosted face (Schibsted Grotesk fixed at weight 800, basic Latin + heading accents, 12 KB; names, h1/h2 titles and big figures only; OFL.txt beside it)
 lib/                     server and shared logic; *.test.ts unit tests sit beside the code
   db.ts                  Prisma client (pg adapter, server-only)
   design/                colour tokens as data (contrast-tested against globals.css), statuses, big-text boot
   progress.ts, money.ts, dates.ts   milestone progress, EC$ cents formatting, Dominica-time dates
+  analytics.ts           Plausible/Umami script (NEXT_PUBLIC_ANALYTICS_*; off unless set), loaded by app/(site)/layout.tsx only (components/site/Analytics.tsx)
+  error-report.ts        server error log line ("server_error") + throttled email/webhook alert; called from instrumentation.ts onRequestError
+  cache-headers.ts       browser caching for public/ files and next/image (next.config.ts); link-cache.ts reuses signed photo links (lib/files.server.ts)
   security-headers.ts    CSP + nosniff, frame DENY, referrer, permissions, HSTS (https only); set in next.config.ts headers(), built from NEXT_PUBLIC_* at build time. Scripts allow 'unsafe-inline' (nonces would break Partial Prerendering); a new third-party script/image/frame origin must be added here
   site.ts                name, slogan, menu, policy links, siteUrl/absoluteUrl, env links (WhatsApp, Facebook)
   metadata.ts            pageMetadata(): title, canonical, Open Graph + Twitter tags for a content page
@@ -151,7 +154,13 @@ prisma/                  schema.prisma, migrations/ (incl. raw SQL rules), seed.
 prisma.config.ts         Prisma CLI config (uses DIRECT_URL for migrations)
 e2e/                     Playwright tests (phone 360x740 + desktop); e2e/support = fake Auth + Storage (in memory; logins with `twoFactor` take E2E_TOTP_CODE) + test DB (with SAMPLE public data: sample-public-data.ts)
 proxy.ts                 session refresh + signed-out redirect for /admin
-scripts/                 build helpers (copy-standalone-assets.mjs)
+scripts/                 build helpers (copy-standalone-assets.mjs), create-admin.ts
+  cron/                  scheduled jobs (GitHub Actions for now), plain Node .mjs (no TS, no Prisma): check-site.mjs (nightly), report-reminder.mjs (3rd + 10th), notify.mjs (Resend email); cron.test.ts
+  backup/                weekly export (Dockerfile + export.sh: age-encrypted pg_dump + Storage files to an S3 bucket elsewhere), restore-test.sh (quarterly, local Docker only)
+docs/RUNBOOK.md          production: first set-up, deploy, roll back, restore, emergency mode, compromised account, new admin, restore test log
+render.yaml              Render Blueprint: one free web service (build runs db:deploy, autoDeployTrigger checksPass); secrets sync: false
+.github/workflows/scheduled.yml  weekly export, nightly check, report reminder (secrets in GitHub Actions)
+instrumentation.ts       onRequestError -> lib/error-report.ts
 test/                    test helpers and stubs
 .github/workflows/ci.yml lint, typecheck, unit tests, build
 PRODUCT.md               product/design context for the Impeccable skill
@@ -165,6 +174,7 @@ PRODUCT.md               product/design context for the Impeccable skill
 - Lint / format / typecheck: `npm run lint`, `npm run format`, `npm run typecheck`
 - Unit tests (Vitest): `npm test`
 - E2E tests (Playwright): `npm run test:e2e` builds with a fake Supabase Auth baked in (`scripts/build-e2e.ts`), then starts an in-memory Postgres (PGlite, all migrations), the fake Auth and the standalone server on port 3100 (`e2e/support/`). It never touches the real project. The e2e server uses one DB connection (`DATABASE_POOL_MAX=1`: PGlite's socket multiplexer can mix up concurrent queries), so code inside `withActor` must use its `tx`, never `getDb()`. Run `npm run build` again afterwards before `npm start`. The `perf` project (`e2e/performance.spec.ts`, Prompt 5.2) runs last and alone: a mid-range Android phone on slow 3G, measuring bytes and paint times for Home, Projects, a project page and Every Dollar. Home must stay under 200 KB transferred; the others have a 215 KB guard. On its own: `npx playwright test --project=perf --no-deps` (`PERF_LIST=1` lists every file). First time: `npx playwright install chromium`. Specs that add public data other specs count, or switch emergency mode on (`e2e/content-admin.spec.ts`, `reports.spec.ts`, `emergency-admin.spec.ts`), run in the `*-writes` projects, after the rest and one file at a time (`workers: 1`) (`playwright.config.ts` WRITES).
+- Production (Render): `render.yaml` + `docs/RUNBOOK.md`. Never seed production. A new env var goes in `render.yaml` (secret = `sync: false`), `.env.example` and the runbook. Schedules are UTC. Public photos are uploaded with a year's cache (new upload = new path) and their signed links are reused for 45 min.
 - Production build: `npm run build` (also copies `public/` and `.next/static/` into `.next/standalone/`), then `npm start` runs `node .next/standalone/server.js`, the same as Render.
 - Database migrations: `npm run db:migrate` (dev), `npm run db:deploy` (production)
 - Seed SAMPLE data: `npm run db:seed`
@@ -221,4 +231,4 @@ PRODUCT.md               product/design context for the Impeccable skill
 
 ## Design context
 
-Product and design context for the Impeccable skill: `PRODUCT.md` (users, purpose, brand commitments, open decisions). Visual system ("Painted boat"): `DESIGN.md`; live specimen at `/design` in dev.
+Product and design context for the Impeccable skill: `PRODUCT.md` (users, purpose, brand commitments, open decisions). Visual system ("Portrait and record"): `DESIGN.md`; live specimen at `/design` in dev.

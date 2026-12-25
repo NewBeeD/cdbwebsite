@@ -98,7 +98,7 @@ function ProjectScope({ view, ledger }: { view: MoneyView; ledger: Ledger }) {
     );
   }
   return (
-    <div className="mb-6 rounded-md border-2 border-hull bg-ground-2 px-4 py-3">
+    <div className="mb-6 rounded-md bg-ground-2 px-4 py-3">
       <p className="text-lg">
         Showing only the money for{" "}
         <Link href={`/projects/${view.project}`} prefetch={false}>
@@ -147,7 +147,7 @@ function Books({ view, ledger }: { view: MoneyView; ledger: Ledger }) {
       ) : null}
 
       <Section id="summary" title="The totals" sub={totalLabel}>
-        <div className="rounded-md border-2 border-ink bg-ground">
+        <div className="rounded-md border border-rule bg-ground">
           <dl className="grid divide-y-2 divide-rule-soft sm:grid-cols-3 sm:divide-x-2 sm:divide-y-0">
             <Figure label="Raised" cents={summary.raisedCents} />
             <Figure
@@ -177,7 +177,7 @@ function Books({ view, ledger }: { view: MoneyView; ledger: Ledger }) {
           {share.percentLabel ? (
             <>
               <p className="mt-1">
-                <span className="paint text-3xl text-data">{share.percentLabel}</span>{" "}
+                <span className="display text-3xl text-data">{share.percentLabel}</span>{" "}
                 <span>of all spending</span>
               </p>
               <p className="mt-1 text-sm text-ink-muted">

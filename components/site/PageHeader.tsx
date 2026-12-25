@@ -3,7 +3,7 @@ import { Breadcrumbs, type Crumb } from "@/components/ui";
 
 /**
  * The top of an inner page: where you are, the page's one h1, a short line on what the
- * page is, and an optional small line above the title (a Kwéyòl touch or a label).
+ * page is, and an optional small line under the title (a Kwéyòl touch or a label).
  */
 export function PageHeader({
   crumbs,
@@ -21,10 +21,10 @@ export function PageHeader({
   return (
     <header className="mb-8">
       <Breadcrumbs items={crumbs} className="mb-3" />
-      {kicker ? <p className="text-lg font-semibold text-ink-muted">{kicker}</p> : null}
-      <h1 className="mt-1 text-4xl leading-[1.05] font-bold text-balance break-words hyphens-auto">
+      <h1 className="display text-4xl leading-[1.02] text-balance break-words hyphens-auto text-night">
         {title}
       </h1>
+      {kicker ? <p className="mt-2 text-lg font-semibold text-ink-muted">{kicker}</p> : null}
       {lead ? <p className="mt-3 max-w-[55ch] text-lg text-pretty sm:text-xl">{lead}</p> : null}
       {children}
     </header>

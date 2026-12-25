@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import NextLink from "next/link";
-import { PaintedBand } from "@/components/ui";
+import { Band } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: { default: "Admin", template: "%s | Admin | Danphil Daniel" },
@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
     <div className="flex min-h-dvh flex-col">
-      <PaintedBand as="header">
+      <Band as="header">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-1">
-          <p className="paint text-2xl leading-none">
+          <p className="display text-2xl leading-none">
             <NextLink
               href="/admin"
               className="inline-flex min-h-11 items-center text-inherit no-underline"
@@ -26,7 +26,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
             Back to the public site
           </NextLink>
         </div>
-      </PaintedBand>
+      </Band>
       <div className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">{children}</div>
     </div>
   );

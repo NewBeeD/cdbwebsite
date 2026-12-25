@@ -1,5 +1,6 @@
 import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
+import { IMAGE_CACHE_SECONDS, publicFileCacheHeaders } from "./lib/cache-headers";
 import { securityHeaders } from "./lib/security-headers";
 
 const nextConfig: NextConfig = {
@@ -10,6 +11,10 @@ const nextConfig: NextConfig = {
   // CSP and the other security headers on every page and route (lib/security-headers.ts).
   // Hashed static chunks only get nosniff: CSP and the rest act on documents, and leaving
   // them off the ~10 script/style requests keeps several KB off each first view.
+  //
+  // Caching, so repeat visits on mobile data stay light (lib/cache-headers.ts): hashed
+  // /_next/static files are already cached for a year by Next itself; public/ files (the
+  // PDFs, the favicon) keep a day and revalidate in the background; optimised images a month.
   async headers() {
     return [
       {
@@ -17,6 +22,7 @@ const nextConfig: NextConfig = {
         headers: [{ key: "X-Content-Type-Options", value: "nosniff" }],
       },
       { source: "/((?!_next/static/).*)", headers: securityHeaders() },
+      ...publicFileCacheHeaders(),
     ];
   },
   // Files read with fs at request time, which tracing can't see: the link-preview font.
@@ -34,6 +40,7 @@ const nextConfig: NextConfig = {
   images: {
     // Smallest formats first, for weak mobile data. Optimised on the Node server by sharp.
     formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: IMAGE_CACHE_SECONDS,
   },
   turbopack: {
     rules: {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import { BigTextToggle, PaintedBand, SampleTag, StatusBadge } from "@/components/ui";
+import { BigTextToggle, Band, SampleTag, StatusBadge } from "@/components/ui";
 import { ChevronRightIcon } from "@/components/ui/icons";
 import { contrastRatio, minimumFor } from "@/lib/design/contrast";
 import { PROJECT_STATUSES } from "@/lib/design/status";
@@ -51,7 +51,7 @@ const SPACE_CLASS: Record<(typeof SPACING)[number], string> = {
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-h`} className="mt-14 scroll-mt-4">
-      <h2 id={`${id}-h`} className="paint text-3xl text-data">
+      <h2 id={`${id}-h`} className="display text-3xl text-data">
         {title}
       </h2>
       <div className="mt-4">{children}</div>
@@ -82,7 +82,7 @@ function TypeScale() {
           <span className="w-10 shrink-0 font-mono text-xs text-ink-muted">{s}</span>
           <span className={TYPE_CLASS[s]}>
             {s === "5xl" || s === "4xl" || s === "3xl" ? (
-              <span className="paint">Bon jou, Colihaut</span>
+              <span className="display">Bon jou, Colihaut</span>
             ) : (
               "Every dollar, every project"
             )}
@@ -101,18 +101,18 @@ export default function DesignPage() {
 
   return (
     <div className="pb-24">
-      <PaintedBand
+      <Band
         as="header"
         className="flex flex-wrap items-center justify-between gap-3 px-4 py-4"
       >
         <div>
-          <h1 className="paint text-4xl leading-none">Design system</h1>
-          <p className="mt-1 text-sm text-stripe">
-            Painted boat. Development only; not shown in production.
+          <h1 className="display text-4xl leading-none">Design system</h1>
+          <p className="mt-1 text-sm text-night-soft">
+            Portrait and record. Development only; not shown in production.
           </p>
         </div>
-        <BigTextToggle onHull />
-      </PaintedBand>
+        <BigTextToggle onNight />
+      </Band>
 
       <main className="mx-auto max-w-6xl px-4">
         <p className="mt-6 max-w-[65ch]">
@@ -186,7 +186,7 @@ export default function DesignPage() {
           <p className="max-w-[65ch]">
             Calculated from the tokens on every build ({pairs.length} pairs,{" "}
             {failures === 0 ? "all pass" : `${failures} failing`} WCAG AA). Text needs 4.5:1; large
-            painted numbers and borders need 3:1.
+            big figures and borders need 3:1.
           </p>
           <div className="mt-4 space-y-3">
             {CONTRAST_GROUPS.map((g) => {
@@ -229,8 +229,8 @@ export default function DesignPage() {
 
         <Section id="type" title="Type">
           <p className="max-w-[65ch] text-ink-muted">
-            Body: the phone&apos;s own system font, 17px. Painted: Big Shoulders Display, only for
-            names, project codes and big numbers. Big text multiplies every step by 1.25.
+            Body: the phone&apos;s own system font, 17px. Display: Schibsted Grotesk 800, only for
+            names, page and section titles, and big figures. Big text multiplies every step by 1.25.
           </p>
           <div className="mt-6 grid gap-8 lg:grid-cols-2">
             <div>
@@ -258,9 +258,9 @@ export default function DesignPage() {
           </ul>
           <div className="mt-8 grid gap-6 sm:grid-cols-3">
             {[
-              ["rounded-sm", "sm: 2px (tags)"],
-              ["rounded-md", "md: 4px (buttons, cards)"],
-              ["rounded-lg", "lg: 8px (rare)"],
+              ["rounded-sm", "sm: 4px (tags, status plates)"],
+              ["rounded-md", "md: 8px (buttons, cards, fields)"],
+              ["rounded-full", "full: pills (chips, toggles, progress tracks)"],
             ].map(([cls, label]) => (
               <div key={cls} className="flex items-center gap-3">
                 <span className={`size-14 border-2 border-data bg-track ${cls}`} />

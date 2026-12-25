@@ -54,7 +54,7 @@ export default function DonatePage({ searchParams }: PageProps<"/donate">) {
 
       <section
         aria-labelledby="policy-title"
-        className="mt-10 rounded-md border-2 border-hull bg-ground-2 px-4 py-4"
+        className="mt-10 rounded-md bg-ground-2 px-4 py-4"
       >
         <h2 id="policy-title" className="text-xl font-bold">
           Our donation policy, in short

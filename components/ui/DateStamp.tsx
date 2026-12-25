@@ -18,7 +18,7 @@ type DateStampProps = {
 /**
  * "Last updated 14 Dec 2026". A quiet site is worse than none, so the
  * stamp weathers: after two weeks it says how long it has been, after
- * six weeks its paint fades to a dashed outline and it says so plainly.
+ * six weeks it fades to a dashed outline and it says so plainly.
  */
 export function DateStamp({ updated, now, label = "Last updated", className }: DateStampProps) {
   const state = now ? freshness(updated, now) : "fresh";

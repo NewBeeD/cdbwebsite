@@ -3,7 +3,7 @@ import { isPlanSlug, PLAN_COUNT, PLAN_SLUGS } from "@/lib/manifesto";
 import { renderShareImage, SHARE_IMAGE_SIZE, SHARE_IMAGE_TYPE } from "@/lib/og/share-image";
 import { SITE } from "@/lib/site";
 
-// The link preview for one plan: its name, painted, so a WhatsApp share says which plan.
+// The link preview for one plan: its name, large, so a WhatsApp share says which plan.
 export const alt = `One of the plans: ${SITE.name}, ${SITE.title}`;
 export const size = SHARE_IMAGE_SIZE;
 export const contentType = SHARE_IMAGE_TYPE;

@@ -10,9 +10,8 @@ import {
   FilterChips,
   Link,
   MoneyAmount,
-  PaintedBand,
+  Band,
   ProgressBar,
-  RegCode,
   SampleTag,
   ShareOnWhatsApp,
   StickyFoot,
@@ -84,19 +83,19 @@ function Sub({ children }: { children: ReactNode }) {
 export function Specimen({ brandName, tagline }: { brandName: string; tagline: string }) {
   return (
     <div className="space-y-2">
-      <PaintedBand as="header" className="flex items-center justify-between gap-3">
+      <Band as="header" className="flex items-center justify-between gap-3">
         <div>
-          <p className="paint text-3xl leading-none">{brandName}</p>
-          <p className="paint mt-1 text-base text-stripe">{tagline}</p>
+          <p className="display text-3xl leading-none">{brandName}</p>
+          <p className="display mt-1 text-base text-night-soft">{tagline}</p>
         </div>
         <button
           type="button"
           aria-label="Menu (SAMPLE, not wired up)"
-          className="inline-flex size-11 shrink-0 items-center justify-center rounded-md border-2 border-on-hull text-on-hull"
+          className="inline-flex size-11 shrink-0 items-center justify-center rounded-md border-2 border-on-night text-on-night"
         >
           <MenuIcon size={22} />
         </button>
-      </PaintedBand>
+      </Band>
 
       <div className="px-4 pt-3">
         {/* The project head: its own block, so the sticky foot stays with it. */}
@@ -108,10 +107,8 @@ export function Specimen({ brandName, tagline }: { brandName: string; tagline: s
               { label: "Bioche" },
             ]}
           />
-          <div className="mt-3">
-            <RegCode code="BIO-01" place="Bioche" />
-          </div>
-          <h2 className="mt-3 text-2xl font-bold">
+          <p className="mt-3 text-sm font-semibold text-ink-muted">Bioche</p>
+          <h2 className="display mt-1 text-3xl">
             Basketball court rehab <SampleTag />
           </h2>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -239,7 +236,8 @@ export function Specimen({ brandName, tagline }: { brandName: string; tagline: s
 
         <Sub>Cards</Sub>
         <div className="grid gap-3 sm:grid-cols-2">
-          <Card code={<RegCode code="DUB-02" place="Dublanc" size="sm" />}>
+          <Card>
+            <p className="text-sm font-semibold text-ink-muted">Dublanc</p>
             <p className="font-bold">
               Gas station for fishers <SampleTag />
             </p>

@@ -7,8 +7,8 @@ export type ButtonVariant = "primary" | "secondary" | "quiet";
 export type ButtonSize = "md" | "sm";
 
 /**
- * Action paint is reserved for things you can press. Every size keeps
- * a touch target of at least 44px, also in big-text mode. The paint itself is the
+ * Action blue is reserved for things you can press. Every size keeps
+ * a touch target of at least 44px, also in big-text mode. The look itself is the
  * .btn classes in app/globals.css (short names keep every page lighter).
  */
 export function buttonClasses(variant: ButtonVariant = "primary", size: ButtonSize = "md") {

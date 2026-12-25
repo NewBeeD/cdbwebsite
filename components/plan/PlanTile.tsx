@@ -4,13 +4,13 @@ import { PinIcon } from "@/components/ui/icons";
 import type { PlanMeta } from "@/lib/manifesto";
 import { placeLabel } from "@/lib/places";
 
-/** One of the seven plans on /plan: its painted number, its name (the link) and one line. */
+/** One of the seven plans on /plan: its big number, its name (the link) and one line. */
 export function PlanTile({ plan }: { plan: PlanMeta }) {
   return (
     <Card as="li" className="flex gap-4">
       <span
         aria-hidden="true"
-        className="paint w-10 shrink-0 self-start border-b-4 border-data text-center text-5xl leading-[0.9] text-data"
+        className="display w-10 shrink-0 self-start border-b-4 border-data text-center text-5xl leading-[0.9] text-data"
       >
         {plan.number}
       </span>

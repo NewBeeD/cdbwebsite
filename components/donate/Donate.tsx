@@ -41,7 +41,7 @@ export async function DonateSteps({ searchParams }: { searchParams: SearchParams
   return (
     <>
       {thanks ? (
-        <p role="status" className="mb-8 rounded-md border-2 border-hull bg-ground-2 px-4 py-3">
+        <p role="status" className="mb-8 rounded-md bg-ground-2 px-4 py-3">
           <strong>Thank you.</strong> Your gift shows on Every Dollar once the treasurer has entered
           it and a second person has approved it.
         </p>
@@ -76,7 +76,7 @@ function Step({
       <h2 id={`${id}-title`} className="flex items-baseline gap-3 text-2xl font-bold text-balance">
         <span
           aria-hidden="true"
-          className="paint inline-flex size-10 shrink-0 items-center justify-center rounded-sm bg-hull text-2xl text-on-hull"
+          className="display inline-flex size-10 shrink-0 items-center justify-center rounded-sm bg-night text-2xl text-on-night"
         >
           {number}
         </span>
@@ -187,7 +187,7 @@ function HowToGive({ choice }: { choice: DonateChoice }) {
           </Todo>
         )}
         <p className="mt-3">Write this reference on the transfer, so we know what it is for:</p>
-        <p className="mt-1 inline-block rounded-sm border-2 border-ink px-3 py-1 font-mono text-xl font-bold tracking-wider">
+        <p className="mt-1 inline-block rounded-md border border-rule px-3 py-1 font-mono text-xl font-bold tracking-wider">
           {reference}
         </p>
         <p className="mt-3 text-sm text-ink-muted">

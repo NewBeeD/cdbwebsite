@@ -13,14 +13,14 @@ type ProgressBarProps = {
   milestones: readonly Milestone[];
   /** Accessible name, e.g. "Progress on the Bioche basketball court". */
   label: string;
-  /** "lg" shows the painted percentage; "sm" is for lists. */
+  /** "lg" shows the big percentage; "sm" is for lists. */
   size?: "lg" | "sm";
   className?: string;
 };
 
 /**
- * A striped track with one segment per milestone: painted when done,
- * striped when not. "Why 60%?" opens the working on tap (a native
+ * A rounded track with one segment per milestone: night blue when done,
+ * pale when not. "Why 60%?" opens the working on tap (a native
  * <details>, so it works without JavaScript).
  */
 export function ProgressBar({ milestones, label, size = "lg", className }: ProgressBarProps) {
@@ -43,7 +43,7 @@ export function ProgressBar({ milestones, label, size = "lg", className }: Progr
     <div className={cx("w-full", className)}>
       <div className="flex items-baseline justify-between gap-3">
         {size === "lg" ? (
-          <span className="paint text-5xl text-data" aria-hidden="true">
+          <span className="display text-5xl text-data" aria-hidden="true">
             {p.percent}%
           </span>
         ) : (
@@ -64,8 +64,8 @@ export function ProgressBar({ milestones, label, size = "lg", className }: Progr
         aria-valuenow={p.percent}
         aria-valuetext={`${p.percent}%: ${explainProgress(milestones)}`}
         className={cx(
-          "mt-2 flex w-full gap-0.5 rounded-sm border-2 border-data bg-ground p-0.5",
-          size === "lg" ? "h-7" : "h-4",
+          "mt-2 flex w-full gap-[3px] overflow-hidden rounded-full border border-rule bg-ground p-[3px]",
+          size === "lg" ? "h-5" : "h-3.5",
         )}
       >
         {milestones.map((m, i) => (
@@ -73,10 +73,8 @@ export function ProgressBar({ milestones, label, size = "lg", className }: Progr
             key={i}
             style={{ flexGrow: p.shares[i], flexBasis: 0 }}
             className={cx(
-              "h-full min-w-1",
-              m.done
-                ? "bg-data"
-                : "bg-[repeating-linear-gradient(90deg,var(--c-track)_0_4px,transparent_4px_8px)]",
+              "h-full min-w-1 first:rounded-s-full last:rounded-e-full",
+              m.done ? "bg-data" : "bg-track",
             )}
           />
         ))}
@@ -98,7 +96,7 @@ export function ProgressBar({ milestones, label, size = "lg", className }: Progr
                 <span
                   className={cx(
                     "mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-sm border-2 border-data",
-                    m.done ? "bg-data text-on-hull" : "bg-ground",
+                    m.done ? "bg-data text-on-night" : "bg-ground",
                   )}
                   aria-hidden="true"
                 >
@@ -133,7 +131,7 @@ export function ProgressBar({ milestones, label, size = "lg", className }: Progr
 type ActionTallyProps = {
   /** Each action taken (letters, meetings, petitions). Newest last or first; order doesn't matter. */
   actions: readonly { title: string; date: Date | string }[];
-  /** "lg" paints the count; "sm" matches a small progress bar in lists. */
+  /** "lg" shows the count large; "sm" matches a small progress bar in lists. */
   size?: "lg" | "sm";
   className?: string;
 };
@@ -154,7 +152,7 @@ export function ActionTally({ actions, size = "lg", className }: ActionTallyProp
         <span
           className={cx(
             "text-data",
-            size === "lg" ? "paint me-1.5 text-5xl" : "text-base font-bold",
+            size === "lg" ? "display me-1.5 text-5xl" : "text-base font-bold",
           )}
         >
           {count}

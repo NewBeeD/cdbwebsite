@@ -6,16 +6,16 @@ import { SITE, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 /*
- * The one downloaded face: Big Shoulders Display, self-hosted. It paints names,
- * project codes and big numbers only; everything you read is in the phone's own
- * system font. `.paint` uses one weight, so the file is the variable font fixed
- * at 800 and cut to Latin-1 plus dashes, quotes, bullet, ellipsis and euro
- * (subset-font / harfbuzz, wght=800): 12 KB instead of 35 KB on slow data.
- * Another weight or script needs a new file, not a CSS change.
+ * The one downloaded face: Schibsted Grotesk, self-hosted, for names, headings and big
+ * figures only; everything you read is in the phone's own system font. `.display` uses
+ * one weight, so the file is fixed at 800 and cut to basic Latin, the accents headings use
+ * (É È Ò à ç è é ê ò ô), dashes, curly quotes, bullet and ellipsis, without unused
+ * alternates (subset-font / harfbuzz, noLayoutClosure): 12 KB on slow data.
+ * Another weight or script needs a new file, not a CSS change. OFL: app/fonts/OFL.txt.
  */
-const paintFont = localFont({
-  src: "./fonts/big-shoulders-display-800.woff2",
-  variable: "--font-big-shoulders",
+const displayFont = localFont({
+  src: "./fonts/schibsted-grotesk-800.woff2",
+  variable: "--font-schibsted",
   weight: "800",
   display: "swap",
 });
@@ -36,13 +36,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0f2a47",
+  themeColor: "#0d2240",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // data-text is set before paint by the boot script, so React may see it differ.
-    <html lang="en" data-brand="campaign" className={paintFont.variable} suppressHydrationWarning>
+    <html lang="en" data-brand="campaign" className={displayFont.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: BIG_TEXT_BOOT_SCRIPT }} />
       </head>

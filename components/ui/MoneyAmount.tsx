@@ -6,7 +6,7 @@ type MoneyAmountProps = {
   cents: number;
   /** Adds an "≈ US$" line at the 2.70 peg, for the diaspora. */
   showUsd?: boolean;
-  /** "lg" paints the figure for totals; "md" for tables and body text. */
+  /** "lg" sets the figure large for totals; "md" for tables and body text. */
   size?: "md" | "lg";
   /** Short label above the figure, e.g. "Raised". */
   label?: string;
@@ -26,7 +26,7 @@ export function MoneyAmount({
     <span className={cx("inline-flex flex-col", className)}>
       {label ? <span className="text-sm text-ink-muted">{label}</span> : null}
       <span
-        className={cx("tabular-nums", size === "lg" ? "paint text-3xl text-data" : "font-semibold")}
+        className={size === "lg" ? "display text-3xl text-data" : "font-semibold tabular-nums"}
       >
         <span aria-hidden="true">{text}</span>
         <span className="sr-only">{spokenEcCents(cents)}</span>

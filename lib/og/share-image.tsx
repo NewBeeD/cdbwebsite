@@ -10,27 +10,25 @@ export { SHARE_IMAGE_SIZE, SHARE_IMAGE_TYPE } from "./size";
 
 const c = brandColours.campaign;
 
-// Satori reads ttf/otf/woff only (not woff2), so the painted face is kept here as woff too.
+// Satori reads ttf/otf/woff only (not woff2), so the display face is kept here as woff too.
 // Shipped to the standalone server by outputFileTracingIncludes in next.config.ts.
-const paintFont = readFile(
-  join(process.cwd(), "lib/og/big-shoulders-display-latin-800-normal.woff"),
-);
+const displayFont = readFile(join(process.cwd(), "lib/og/schibsted-grotesk-800.woff"));
 
 type ShareImageInput = {
-  /** The big painted line, e.g. a project name. Keep it short. */
+  /** The big line, e.g. a project name. Keep it short. */
   title: string;
   /** A smaller line above it, e.g. "Project · Bioche". */
   kicker?: string;
 };
 
 /**
- * The link-preview picture for any page: the painted band with the name and slogan,
- * the pinstripe, then the page's own title painted large on hull white.
+ * The link-preview picture for any page: a night-blue bar with the name and slogan, then
+ * the page's own title large on white, and the villages along the foot.
  * Flat colours and one small font, so it stays a few dozen KB.
  */
 export async function renderShareImage({ title, kicker }: ShareImageInput) {
-  const font = await paintFont;
-  const titleSize = title.length > 40 ? 76 : title.length > 24 ? 96 : 120;
+  const font = await displayFont;
+  const titleSize = title.length > 40 ? 72 : title.length > 24 ? 92 : 112;
 
   return new ImageResponse(
     <div
@@ -46,32 +44,18 @@ export async function renderShareImage({ title, kicker }: ShareImageInput) {
       <div
         style={{
           display: "flex",
-          flexDirection: "column",
-          background: c.hull,
-          color: c["on-hull"],
-          padding: "40px 64px 36px",
+          justifyContent: "space-between",
+          alignItems: "baseline",
+          background: c.night,
+          color: c["on-night"],
+          padding: "36px 64px",
         }}
       >
-        <div
-          style={{ fontFamily: "Paint", fontSize: 76, lineHeight: 1, textTransform: "uppercase" }}
-        >
+        <div style={{ fontFamily: "Display", fontSize: 60, lineHeight: 1, letterSpacing: -1.5 }}>
           {SITE.name}
         </div>
-        <div
-          style={{
-            fontFamily: "Paint",
-            fontSize: 40,
-            marginTop: 10,
-            color: c.stripe,
-            textTransform: "uppercase",
-          }}
-        >
-          {SITE.slogan}
-        </div>
+        <div style={{ fontSize: 32, color: c["night-soft"] }}>{SITE.slogan}</div>
       </div>
-      {/* The pinstripe: half stripe colour, half hull, as on the site. */}
-      <div style={{ display: "flex", height: 12, background: c.stripe }} />
-      <div style={{ display: "flex", height: 12, background: c.hull }} />
       <div
         style={{
           display: "flex",
@@ -82,15 +66,15 @@ export async function renderShareImage({ title, kicker }: ShareImageInput) {
         }}
       >
         {kicker ? (
-          <div style={{ fontSize: 34, color: c["ink-muted"], marginBottom: 12 }}>{kicker}</div>
+          <div style={{ fontSize: 34, color: c["ink-muted"], marginBottom: 16 }}>{kicker}</div>
         ) : null}
         <div
           style={{
-            fontFamily: "Paint",
+            fontFamily: "Display",
             fontSize: titleSize,
-            lineHeight: 0.95,
+            lineHeight: 1,
+            letterSpacing: -2.5,
             color: c.data,
-            textTransform: "uppercase",
           }}
         >
           {title}
@@ -100,8 +84,8 @@ export async function renderShareImage({ title, kicker }: ShareImageInput) {
         style={{
           display: "flex",
           justifyContent: "space-between",
-          borderTop: `4px solid ${c["rule-soft"]}`,
-          padding: "18px 64px",
+          background: c["ground-2"],
+          padding: "20px 64px",
           fontSize: 28,
           color: c["ink-muted"],
         }}
@@ -112,7 +96,7 @@ export async function renderShareImage({ title, kicker }: ShareImageInput) {
     </div>,
     {
       ...SHARE_IMAGE_SIZE,
-      fonts: [{ name: "Paint", data: font, weight: 800, style: "normal" }],
+      fonts: [{ name: "Display", data: font, weight: 800, style: "normal" }],
     },
   );
 }

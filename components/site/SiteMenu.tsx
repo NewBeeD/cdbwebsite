@@ -6,7 +6,7 @@ import { MenuIcon } from "@/components/ui/icons";
 /**
  * The phone menu: a native <details>, so it opens even before (or without) JavaScript.
  * With JavaScript it also closes on a link tap, on Escape, and on a tap outside.
- * The panel drops below the band's pinstripe and is the only thing here that lifts.
+ * The panel drops below the band and is the only thing here that lifts.
  */
 export function SiteMenu({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDetailsElement>(null);
@@ -41,11 +41,11 @@ export function SiteMenu({ children }: { children: ReactNode }) {
 
   return (
     <details ref={ref}>
-      <summary className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border-2 border-on-hull px-3 font-semibold text-on-hull select-none hover:bg-on-hull/10">
+      <summary className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border-2 border-on-night px-2.5 min-[360px]:px-3 font-semibold text-on-night select-none hover:bg-on-night/10">
         <MenuIcon size={22} />
-        <span>Menu</span>
+        <span className="max-[359px]:sr-only">Menu</span>
       </summary>
-      <div className="absolute inset-x-0 top-[calc(100%+8px)] z-30 border-b-2 border-hull bg-ground pb-2 text-ink shadow-lift [&_:focus-visible]:outline-action">
+      <div className="absolute inset-x-0 top-full z-30 border-b border-rule-soft bg-ground pb-2 text-ink shadow-lift [&_:focus-visible]:outline-action">
         {children}
       </div>
     </details>

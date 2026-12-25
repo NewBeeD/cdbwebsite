@@ -394,7 +394,7 @@ export async function renderFullReport(
   const { doc, fonts } = await newDoc(data, title);
   const c = brandColours[data.brand];
   const ink = hex(c.ink);
-  const w = new Writer(doc, fonts, ink, hex(c["ink-muted"]), hex(c.hull));
+  const w = new Writer(doc, fonts, ink, hex(c["ink-muted"]), hex(c.night));
   const t = data.monthTotals;
 
   w.text(owner(data), { size: 11, color: w.muted });

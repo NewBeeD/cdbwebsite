@@ -12,7 +12,7 @@ const linkClass = "min-h-11 items-center";
 function FooterSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section aria-label={title}>
-      <h2 className="mb-1 text-base font-bold">{title}</h2>
+      <h2 className="display mb-1 text-lg text-night">{title}</h2>
       {children}
     </section>
   );
@@ -27,7 +27,7 @@ export function SiteFooter() {
   const facebook = facebookUrl();
 
   return (
-    <footer className="mt-auto border-t-2 border-hull bg-ground-2">
+    <footer className="mt-auto bg-ground-2">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 sm:grid-cols-2 lg:grid-cols-3">
         <FooterSection title="Contact">
           <ul>
@@ -74,7 +74,7 @@ export function SiteFooter() {
           </p>
           <div
             data-brand="fund"
-            className="mt-4 rounded-md border-2 border-rule-soft bg-ground p-4 text-ink"
+            className="mt-4 rounded-md border border-rule-soft bg-ground p-4 text-ink"
           >
             <p>
               <span className="font-bold">The {SITE.fundName} is separate.</span> It is independent
@@ -86,7 +86,7 @@ export function SiteFooter() {
           </div>
         </FooterSection>
       </div>
-      <div className="border-t-2 border-rule-soft">
+      <div className="border-t border-rule-soft">
         <p className="mx-auto max-w-6xl px-4 py-4 text-sm text-ink-muted">
           <Kweyol
             phrase={KWEYOL.thanks}

@@ -22,8 +22,8 @@ const ICONS: Record<ProjectStatus, ComponentType<SVGProps<SVGSVGElement> & { siz
 };
 
 /*
- * The plate: a small painted square holding the icon, like a number
- * plate on a hull. Its shape carries the stage, so status reads in
+ * The plate: a small square holding the icon, like a number
+ * plate on a door. Its shape carries the stage, so status reads in
  * greyscale: dashed outline (idea), solid outline (planning, advocating),
  * filled (seeking funds, in progress, on hold), filled with a heavier
  * frame (completed). Literal class strings so Tailwind can see them.
@@ -50,7 +50,7 @@ type StatusBadgeProps = {
 };
 
 /**
- * A status mark: a painted plate with the icon, then the label in ink.
+ * A status mark: a small plate with the icon, then the label in ink.
  * No box around the label, so it never looks like a button, and no
  * brand hue, so the campaign and the Fund share it without blurring.
  */

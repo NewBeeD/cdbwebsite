@@ -28,7 +28,7 @@ export function FilterChips({ label, chips, className }: FilterChipsProps) {
               href={c.href}
               aria-current={c.selected ? "true" : undefined}
               className={cx(
-                "inline-flex min-h-11 items-center gap-1.5 rounded-md border-2 px-3 text-sm font-semibold no-underline",
+                "inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 px-4 text-sm font-semibold no-underline",
                 "transition-colors duration-[var(--dur-fast)] ease-out",
                 c.selected
                   ? "border-action bg-action text-on-action hover:bg-action-hover"

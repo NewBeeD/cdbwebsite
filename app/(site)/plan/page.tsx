@@ -69,7 +69,7 @@ export default function PlanPage() {
 
       <section
         aria-labelledby="by-village-title"
-        className="mt-10 rounded-md border-2 border-hull bg-ground-2 px-4 py-5 sm:px-6"
+        className="mt-10 rounded-md bg-ground-2 px-4 py-5 sm:px-6"
       >
         <h2 id="by-village-title" className="text-2xl font-bold">
           Our four communities

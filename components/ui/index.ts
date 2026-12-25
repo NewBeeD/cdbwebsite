@@ -19,7 +19,7 @@ export { EmptyState } from "./EmptyState";
 export { DateStamp } from "./DateStamp";
 export { ShareOnWhatsApp, whatsAppShareHref } from "./ShareOnWhatsApp";
 export { BigTextToggle } from "./BigTextToggle";
-export { PaintedBand, RegCode } from "./Painted";
+export { Band } from "./Band";
 export { StickyFoot } from "./StickyFoot";
 export {
   TextField,

@@ -5,9 +5,9 @@ import { CompletedIcon, ErrorIcon, InfoIcon, StormIcon, WarningIcon } from "./ic
 export type BannerVariant = "info" | "success" | "warning" | "error" | "emergency";
 
 const STYLE: Record<Exclude<BannerVariant, "emergency">, string> = {
-  // Info and success take the page's own brand paint, so the Fund never shows campaign blue.
-  info: "bg-ground-2 text-ink border-hull",
-  success: "bg-ground-2 text-ink border-hull",
+  // Info and success take the page's own brand colours, so the Fund never shows campaign blue.
+  info: "bg-ground-2 text-ink border-night",
+  success: "bg-ground-2 text-ink border-night",
   warning: "bg-[var(--f-warning-bg)] text-[var(--f-warning-fg)] border-[var(--f-warning-rule)]",
   error: "bg-[var(--f-error-bg)] text-[var(--f-error-fg)] border-[var(--f-error-rule)]",
 };
@@ -56,7 +56,7 @@ export function Banner({ variant = "info", title, children, action, className }:
         <div className="flex gap-3 px-4 py-4">
           <Icon size={28} className="mt-0.5 shrink-0" />
           <div className="min-w-0 [&_a]:text-white [&_a]:underline">
-            <p className="paint text-2xl leading-none">
+            <p className="display text-2xl leading-none">
               <span className="sr-only">{SPOKEN.emergency}: </span>
               {title}
             </p>
@@ -72,7 +72,7 @@ export function Banner({ variant = "info", title, children, action, className }:
   return (
     <div
       role={variant === "error" ? "alert" : undefined}
-      className={cx("flex gap-3 rounded-md border-2 px-4 py-3", STYLE[variant], className)}
+      className={cx("flex gap-3 rounded-md border px-4 py-3", STYLE[variant], className)}
     >
       <Icon size={22} className="mt-0.5 shrink-0" />
       <div className="min-w-0">

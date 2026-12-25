@@ -11,12 +11,12 @@ type EmptyStateProps = {
   className?: string;
 };
 
-/** An honest empty space: a dashed outline where content will be painted in. */
+/** An honest empty space: a dashed outline where content will go. */
 export function EmptyState({ title, children, icon, action, className }: EmptyStateProps) {
   return (
     <div
       className={cx(
-        "flex flex-col items-start gap-2 rounded-md border-2 border-dashed border-rule px-4 py-6",
+        "flex flex-col items-start gap-2 rounded-md border border-dashed border-rule px-4 py-6",
         className,
       )}
     >

@@ -103,7 +103,7 @@ function HowToRead() {
       id="how-to-read-title"
       title="How to read this page"
       icon={<InfoIcon size={22} className="shrink-0" />}
-      className="border-hull bg-ground-2"
+      className="border-rule-soft bg-ground-2"
     >
       <ul className="mt-1 max-w-[60ch] list-disc space-y-2 pl-5">
         <li>

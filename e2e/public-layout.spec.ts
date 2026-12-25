@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 // link previews. Runs on the 360x740 phone and on desktop (see playwright.config.ts).
 
 test.describe("header and menu", () => {
-  test("shows the name and slogan on the painted band", async ({ page }) => {
+  test("shows the name and slogan in the masthead", async ({ page }) => {
     await page.goto("/");
     const header = page.locator("header").first();
     await expect(header.getByRole("link", { name: "Danphil Daniel" })).toBeVisible();

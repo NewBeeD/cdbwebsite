@@ -4,15 +4,18 @@ import { EXPECTED_HOME_MONEY, SAMPLE_NAMES } from "./support/sample-public-data"
 // The home page (Prompt 3.1), against the SAMPLE data in e2e/support/sample-public-data.ts.
 // Runs on the 360x740 phone and on desktop.
 
-test("hero answers who and what: slogan, villages, greeting, photo place", async ({ page }) => {
+test("hero answers who and what: name, slogan, villages, greeting, photo place", async ({
+  page,
+}) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Less talk. More service.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Danphil Daniel");
+  await expect(page.locator("main").getByText("Less talk. More service.")).toBeVisible();
   const main = page.locator("main");
   await expect(
     main.getByText("Still serving Colihaut, Dublanc (including Syndicate) and Bioche."),
   ).toBeVisible();
   await expect(main.getByText("Bonjou!")).toHaveAttribute("lang", "acf");
-  await expect(main.getByText(/photo of Danphil Daniel at work in the community/)).toBeVisible();
+  await expect(main.getByText(/photo of Danphil Daniel in the community/)).toBeVisible();
 });
 
 test("live project cards: bars from milestones, actions for advocating, reasons for on hold", async ({

@@ -89,6 +89,9 @@ export type HomeMoney = MoneySummary & {
   /** Newest month checked against the bank, per account shown on the home page. */
   reconciled: { bucket: "campaign" | "restricted"; month: Date }[];
   hasSample: boolean;
+  /** Campaign and project-gift projects marked Completed (the Fund's are left out too). */
+  projectsDone: number;
+  projectsDoneSample: boolean;
 };
 
 /**
@@ -101,7 +104,7 @@ export async function getHomeMoney(): Promise<HomeMoney> {
   cacheTag(PUBLIC_DATA_TAG);
   const db = getDb();
   const buckets = ["campaign", "restricted"] as const;
-  const [groups, sample, reconciled] = await Promise.all([
+  const [groups, sample, reconciled, done, doneSample] = await Promise.all([
     db.transaction.groupBy({
       by: ["direction", "method"],
       where: { status: "approved", bucket: { in: [...buckets] } },
@@ -119,6 +122,8 @@ export async function getHomeMoney(): Promise<HomeMoney> {
         }),
       ),
     ),
+    db.project.count({ where: { status: "completed", bucket: { not: "fund" } } }),
+    db.project.count({ where: { status: "completed", bucket: { not: "fund" }, isSample: true } }),
   ]);
 
   return {
@@ -134,6 +139,8 @@ export async function getHomeMoney(): Promise<HomeMoney> {
       r ? [{ bucket: r.bucket as "campaign" | "restricted", month: r.month }] : [],
     ),
     hasSample: sample > 0,
+    projectsDone: done,
+    projectsDoneSample: doneSample > 0,
   };
 }
 

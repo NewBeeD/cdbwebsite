@@ -1,0 +1,75 @@
+{
+  "title": "Pick a look for Danphil Daniel, Colihaut Constituency",
+  "question": "Three new looks. Pick one, change one with a few words, or ask for three more.",
+  "options": [
+    {
+      "id": "assigned-r1",
+      "kind": "assigned",
+      "label": "Cricket scoreboard",
+      "kicker": "THE ROLL",
+      "lineage": "Hand-hung tin number boards at village cricket grounds",
+      "thesis": "Like the scoreboard at the village cricket ground: big white numbers hung on a painted board.",
+      "palette": ["#ffffff", "#1b2340", "#f4f1ea", "#2a7fd4", "#e4557a"],
+      "materials": ["painted board", "white tin number plates", "pavilion whitewash"],
+      "viewport": "Phone: white pavilion wall with the name and slogan painted on; set into it a scoreboard showing the constituency's totals (projects done, EC$ raised, EC$ spent) as big hung number plates; below, each project has its own little board with its score.",
+      "risk": "Cricket boards are usually green, a party colour, so the board is painted dark indigo until permission; and the big numbers must always say what they count.",
+      "raised": [
+        { "from": "scientific-notation-oscilloscope-signal-bench", "raise": "Every bar and chart sits on the same fixed scale, so two projects can be compared by eye." },
+        { "from": "notation-diagram-systems-patent-drawing-sheet", "raise": "Every milestone and receipt carries a number that links to its line in the record." },
+        { "from": "medium-native-ebru-floated-pigment", "raise": "A number once hung stays: approved figures never change, corrections are hung beside them." },
+        { "from": "digital-design-canon-dark-first-developer-console", "raise": "Serious actions (Approve, Publish) stand alone with space around them in the admin." }
+      ],
+      "html": ".impeccable/mocks/decision/assigned-r1.html",
+      "htmlFrame": "390x844"
+    },
+    {
+      "id": "model-pick-r1",
+      "kind": "pick",
+      "label": "Fete flyer",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "Bouyon and village fete flyers",
+      "thesis": "Like a bright fete flyer on a lamp post: huge stacked words, a date block, lots of colour.",
+      "palette": ["#ffffff", "#2b2fd9", "#ff4fa3", "#16c2c9", "#111111"],
+      "materials": ["flat bright ink", "stacked heavy words", "date and place blocks"],
+      "viewport": "Phone: the slogan stacked huge across the screen in bright ink, a block with the next event's date and village, then projects as smaller flyers.",
+      "risk": "Familiar: loud flyer graphics are a common look, and too much party energy can make the money pages feel less serious.",
+      "html": ".impeccable/mocks/decision/model-pick-r1.html",
+      "htmlFrame": "390x844"
+    },
+    {
+      "id": "challenger-dive",
+      "kind": "challenger",
+      "catalogId": "rivers-tides-ocean-depths-mesophotic-deep-dive",
+      "label": "Dive the reef wall",
+      "verdict": "competitive",
+      "lineage": "Dominica's volcanic dive walls",
+      "thesis": "Like diving off Dominica's coast: turquoise at the top, deepening blue as you go down the page.",
+      "palette": ["#e9fbfb", "#3fd0cf", "#1278a8", "#0b3b66", "#ff8fb0"],
+      "materials": ["sea-depth colour bands", "depth-gauge markers", "coral pink accents"],
+      "viewport": "Phone: bright turquoise surface with the name; scrolling sinks through deeper blues; each project's progress is a depth gauge, its milestones marked like depth stops.",
+      "case": "Fuses well: fishers and divers know this sea; but the deep blue lower sections are harder to read in sunlight.",
+      "risk": "The lower page goes dark, which works against the light-only choice and older readers.",
+      "html": ".impeccable/mocks/decision/challenger-dive.html",
+      "htmlFrame": "390x844"
+    },
+    { "id": "challenger-ebru", "kind": "challenger", "catalogId": "medium-native-ebru-floated-pigment", "label": "Marbled paper", "verdict": "declined", "lineage": "ebru marbling", "thesis": "Swirled floating colour.", "palette": ["#f5efe2", "#1d4e89", "#c0392b"], "materials": ["floated pigment"], "viewport": "A marbled sheet.", "case": "Fuses poorly: no local tie, heavy canvas.", "risk": "Decorative only.", "kept": "A mark once made is permanent." },
+    { "id": "challenger-scope", "kind": "challenger", "catalogId": "scientific-notation-oscilloscope-signal-bench", "label": "Oscilloscope", "verdict": "declined", "lineage": "lab instrument", "thesis": "Green trace on black glass.", "palette": ["#050805", "#39ff6a", "#ffb000"], "materials": ["phosphor"], "viewport": "A graticule screen.", "case": "Fuses poorly: dark and green.", "risk": "Cold and technical.", "kept": "Everything on one fixed scale." },
+    { "id": "challenger-console", "kind": "challenger", "catalogId": "digital-design-canon-dark-first-developer-console", "label": "Dark console", "verdict": "declined", "lineage": "developer tools", "thesis": "Graphite panels.", "palette": ["#1e1f22", "#7aa2f7", "#e0af68"], "materials": ["hairline seams"], "viewport": "Tiled panels.", "case": "Fuses poorly: a coder's tool, dark.", "risk": "Alien to residents.", "kept": "Serious actions stand alone." },
+    { "id": "challenger-patent", "kind": "challenger", "catalogId": "notation-diagram-systems-patent-drawing-sheet", "label": "Patent drawing", "verdict": "declined", "lineage": "patent sheets", "thesis": "Ink line drawings with numbered parts.", "palette": ["#ffffff", "#111111", "#b3123a"], "materials": ["ink line", "hatching"], "viewport": "Fig. 1 of a project.", "case": "Fuses poorly: cold, not warm or local.", "risk": "Reads as paperwork.", "kept": "Numbered parts link to their record." },
+    { "id": "challenger-city", "kind": "challenger", "catalogId": "light-shadow-caustics-rain-night-cityscape", "label": "Rainy city night", "verdict": "declined", "lineage": "urban nocturne", "thesis": "Neon on wet streets.", "palette": ["#0b1530", "#ffb347", "#c0c8d8"], "materials": ["neon", "rain"], "viewport": "A night skyline.", "case": "Fuses poorly: a city, not three villages.", "risk": "Dark and foreign.", "kept": "Time of day shows freshness." }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The usual",
+    "thesis": "A clean, standard campaign website: a big photo of Danphil, blue buttons, a grid of project cards.",
+    "palette": ["#ffffff", "#0f2447", "#2563eb", "#f3f5f8"],
+    "materials": ["candidate photo", "clean card grid"],
+    "viewport": "Large photo of Danphil with name and slogan over it, a Donate button, then project cards.",
+    "risk": "Looks like every other campaign site; needs a real photo to work.",
+    "html": ".impeccable/mocks/decision/canon-r1.html",
+    "htmlFrame": "390x844"
+  },
+  "steer": true
+}

@@ -28,8 +28,8 @@ export default function Home() {
     <>
       <div className="space-y-12 sm:space-y-16">
         <HomeHero />
-        <HomeProjects />
         <HomeMoney />
+        <HomeProjects />
         <div className="grid gap-12 md:grid-cols-2 md:gap-8">
           <NextEvent />
           <LatestUpdate />

@@ -54,7 +54,7 @@ export function MoneyBar({
         aria-valuenow={share.percent}
         aria-valuetext={`${share.percent}%: ${words}`}
         className={cx(
-          "mt-1.5 w-full rounded-sm border-2 border-ink bg-ground p-0.5",
+          "mt-1.5 w-full rounded-md border border-rule bg-ground p-0.5",
           size === "lg" ? "h-5" : "h-3",
         )}
       >

@@ -1,9 +1,11 @@
 @import "tailwindcss";
 
 /*
- * Design tokens: "Painted boat".
- * White hull ground, a deep gunwale band, a pale pinstripe, sign-painted
- * capitals for names, codes and big numbers. Light theme only for now.
+ * Design tokens: "Portrait and record".
+ * Danphil's photo and words first, the record right under them. A white page,
+ * night blue for names and the masthead, one action blue for things you press,
+ * a pale field for the record. One bold display face for names, headings and
+ * big figures; the phone's own font for reading. Light theme only for now.
  *
  * Colour values are mirrored in lib/design/tokens.ts, where a test checks
  * every text/background pair for WCAG AA and that the two files agree.
@@ -12,39 +14,37 @@
 
 :root,
 [data-brand="campaign"] {
-  --c-ground: #fbfaf6;
-  --c-ground-2: #efede6;
+  --c-ground: #ffffff;
+  --c-ground-2: #eef3f9;
   --c-ink: #101418;
-  --c-ink-muted: #3d4a56;
-  --c-rule: #75828e;
-  --c-rule-soft: #d5dbe0;
-  --c-hull: #0f2a47;
-  --c-on-hull: #fbfaf6;
-  --c-stripe: #bfd9ec;
-  --c-action: #1a4e8c;
-  --c-action-hover: #123a6a;
+  --c-ink-muted: #3d4a5c;
+  --c-rule: #6b7a90;
+  --c-rule-soft: #d9e1ea;
+  --c-night: #0d2240;
+  --c-on-night: #ffffff;
+  --c-night-soft: #b9d0f0;
+  --c-action: #2563c9;
+  --c-action-hover: #1a4fa8;
   --c-on-action: #ffffff;
-  --c-data: #0f2a47;
-  --c-track: #e1e8ef;
-  --c-money-in: #1f5c99;
+  --c-data: #0d2240;
+  --c-track: #e3eaf3;
+  --c-money-in: #2563c9;
   --c-money-out: #a8623a;
 
-  /* Campaign letters are painted in capitals, one thick pinstripe. */
-  --paint-case: uppercase;
-  --paint-tracking: 0.01em;
-  --band-stripe: var(--c-stripe) 0 4px, var(--c-hull) 4px 8px;
+  /* Campaign display letters sit tight, like a name on a poster. */
+  --display-tracking: -0.025em;
 }
 
 [data-brand="fund"] {
-  --c-ground: #faf8f5;
-  --c-ground-2: #eeeaef;
+  --c-ground: #ffffff;
+  --c-ground-2: #f3eff6;
   --c-ink: #16121a;
   --c-ink-muted: #4a4253;
-  --c-rule: #857b8d;
-  --c-rule-soft: #dcd5df;
-  --c-hull: #3a2244;
-  --c-on-hull: #faf8f5;
-  --c-stripe: #e3d2e8;
+  --c-rule: #7d7386;
+  --c-rule-soft: #e0d8e4;
+  --c-night: #3a2244;
+  --c-on-night: #ffffff;
+  --c-night-soft: #e3d2e8;
   --c-action: #5e3570;
   --c-action-hover: #47285a;
   --c-on-action: #ffffff;
@@ -53,11 +53,8 @@
   --c-money-in: #74509a;
   --c-money-out: #a8623a;
 
-  /* The Fund letters in mixed case with a double hairline stripe: civic, not campaign. */
-  --paint-case: none;
-  --paint-tracking: 0;
-  --band-stripe:
-    var(--c-stripe) 0 2px, var(--c-hull) 2px 4px, var(--c-stripe) 4px 6px, var(--c-hull) 6px 8px;
+  /* The Fund sets the same face at open spacing: civic, not campaign. */
+  --display-tracking: 0;
 }
 
 :root {
@@ -116,9 +113,9 @@
   --color-ink-muted: var(--c-ink-muted);
   --color-rule: var(--c-rule);
   --color-rule-soft: var(--c-rule-soft);
-  --color-hull: var(--c-hull);
-  --color-on-hull: var(--c-on-hull);
-  --color-stripe: var(--c-stripe);
+  --color-night: var(--c-night);
+  --color-on-night: var(--c-on-night);
+  --color-night-soft: var(--c-night-soft);
   --color-action: var(--c-action);
   --color-action-hover: var(--c-action-hover);
   --color-on-action: var(--c-on-action);
@@ -128,10 +125,10 @@
   --color-money-out: var(--c-money-out);
   --color-white: #ffffff;
 
-  /* System fonts read the body: nothing to download. One small display face paints names and numbers. */
+  /* System fonts read the body: nothing to download. One bold face sets names, headings and figures. */
   --font-sans:
     system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-  --font-paint: var(--font-big-shoulders), "Arial Narrow", system-ui, sans-serif;
+  --font-display: var(--font-schibsted), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
 
   /* Type scale: ratio ~1.2 from a 17px body; every step multiplies by --type-scale. */
@@ -154,10 +151,10 @@
   --text-5xl: calc(3.125rem * var(--type-scale));
   --text-5xl--line-height: 0.95;
 
-  /* Painted corners stay nearly square. Spacing keeps Tailwind's 4px module. */
-  --radius-sm: 2px;
-  --radius-md: 4px;
-  --radius-lg: 8px;
+  /* Soft but not round: 8px on buttons and panels; photos keep square corners. Spacing keeps Tailwind's 4px module. */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-full: 9999px;
 
   /* One soft lift for things that float over the page (sticky bars, open menus). */
   --shadow-lift: 0 1px 2px rgb(16 20 24 / 0.08), 0 6px 16px -4px rgb(16 20 24 / 0.14);
@@ -184,7 +181,7 @@
   }
 
   ::selection {
-    background: var(--c-stripe);
+    background: var(--c-night-soft);
     color: var(--c-ink);
   }
 
@@ -199,6 +196,14 @@
     text-wrap: balance;
   }
 
+  /* Page and section titles take the display face everywhere; smaller headings read in the system font. */
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: var(--display-tracking);
+  }
+
   p {
     text-wrap: pretty;
   }
@@ -209,7 +214,7 @@
   }
 
   /* A link given no classes still reads as a link (the reset leaves it as plain text).
-     Same paint as LINK_CLASSES; any class on the link opts out. */
+     Same look as LINK_CLASSES; any class on the link opts out. */
   a[href]:not([class]) {
     color: var(--c-action);
     font-weight: 500;
@@ -220,7 +225,7 @@
     text-decoration-thickness: 3px;
   }
 
-  /* A file picker: its button painted like a secondary button, 44px tall, not the
+  /* A file picker: its button drawn like a secondary button, 44px tall, not the
      browser's small grey default. */
   input[type="file"] {
     max-width: 100%;
@@ -267,7 +272,7 @@
     @apply font-medium text-action underline decoration-[1.5px] underline-offset-[0.2em] hover:text-action-hover hover:decoration-[3px];
   }
 
-  /* Action paint is for things you can press; every size keeps a 44px+ touch target. */
+  /* Action blue is for things you can press; every size keeps a 44px+ touch target. */
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-md border-2 font-semibold no-underline;
     @apply transition-[background-color,border-color,color,transform] duration-[var(--dur-fast)] ease-out;
@@ -290,7 +295,7 @@
   .btn-quiet {
     @apply border-transparent bg-transparent text-action underline hover:bg-ground-2;
   }
-  /* A disabled button keeps its muted paint whatever its variant (as the utilities did). */
+  /* A disabled button keeps its muted look whatever its variant (as the utilities did). */
   .btn:is(:disabled, [aria-disabled="true"]) {
     @apply border-rule-soft bg-ground-2 text-ink-muted;
   }
@@ -300,32 +305,22 @@
     @apply inline-flex items-center rounded-sm border-[1.5px] border-ink px-1.5 align-middle text-xs font-bold tracking-[0.08em] uppercase;
   }
 
-  /* Sign-painted lettering: names, registration codes, big numbers. Never body text. */
-  .paint {
-    font-family: var(--font-paint);
+  /* The display face: names, headings, big figures. Never body text, labels or buttons. */
+  .display {
+    font-family: var(--font-display);
     font-weight: 800;
-    text-transform: var(--paint-case);
-    letter-spacing: var(--paint-tracking);
-    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: var(--display-tracking);
+    font-variant-numeric: proportional-nums lining-nums;
   }
 
-  /* The gunwale band: hull colour with a pinstripe below, all on the 4px module. */
+  /* The night-blue band: masthead, and the foot of the home portrait. Flat, no stripe. */
   .band {
-    background: var(--c-hull);
-    color: var(--c-on-hull);
+    background: var(--c-night);
+    color: var(--c-on-night);
     position: relative;
-    margin-bottom: 8px;
-  }
-  .band::after {
-    content: "";
-    position: absolute;
-    inset: 100% 0 auto;
-    height: 8px;
-    background: linear-gradient(180deg, var(--band-stripe));
-    pointer-events: none;
   }
   .band :focus-visible {
-    outline-color: var(--c-stripe);
+    outline-color: var(--c-on-night);
   }
 
   /* Tables stack into ruled cards when their container is narrow. */

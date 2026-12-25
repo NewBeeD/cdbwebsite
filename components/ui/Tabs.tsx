@@ -20,7 +20,7 @@ type TabsProps = {
 /**
  * Tabs as links: each tab is its own URL, so it can be shared on WhatsApp,
  * works without JavaScript, and loads only what it shows. The current tab
- * carries a painted underline, bold text and aria-current.
+ * carries a night-blue underline, bold text and aria-current.
  */
 export function Tabs({ label, items, className }: TabsProps) {
   return (
@@ -39,7 +39,7 @@ export function Tabs({ label, items, className }: TabsProps) {
                   "-mb-0.5 inline-flex min-h-12 items-center gap-2 border-b-4 px-3 text-base no-underline",
                   "transition-colors duration-[var(--dur-fast)] ease-out",
                   t.current
-                    ? "border-hull font-bold text-ink"
+                    ? "border-night font-bold text-ink"
                     : "border-transparent font-medium text-ink-muted hover:border-rule hover:text-ink",
                 )}
               >
