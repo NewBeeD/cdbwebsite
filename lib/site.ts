@@ -24,6 +24,7 @@ export const MAIN_NAV: readonly NavItem[] = [
   { href: "/", label: "Home" },
   { href: "/plan", label: "The Plan" },
   { href: "/projects", label: "Projects" },
+  { href: "/villages", label: "Villages" },
   { href: "/every-dollar", label: "Every Dollar" },
   { href: "/events", label: "Events" },
   { href: "/about", label: "About" },

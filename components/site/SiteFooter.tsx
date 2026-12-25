@@ -4,6 +4,7 @@ import { Link } from "@/components/ui";
 import { KWEYOL } from "@/lib/kweyol";
 import { EMERGENCY_HREF, facebookUrl, FUND_HREF, POLICY_LINKS, SITE } from "@/lib/site";
 import { getWhatsAppChannelUrl } from "@/lib/site-settings";
+import { VILLAGES_HREF } from "@/lib/villages";
 import { Kweyol } from "./Kweyol";
 
 // Footer links are rarely followed: no prefetching, so they cost no data until tapped.
@@ -94,7 +95,10 @@ export function SiteFooter() {
             englishClassName="font-semibold"
           />{" "}
           for checking the work.
-          <span className="block">Colihaut · Dublanc (including Syndicate) · Bioche</span>
+          {/* One plain link (no client Link) to keep every page's weight down. */}
+          <a href={VILLAGES_HREF} className="link block min-h-11 py-2.5">
+            Colihaut · Dublanc (including Syndicate) · Bioche
+          </a>
         </p>
       </div>
     </footer>

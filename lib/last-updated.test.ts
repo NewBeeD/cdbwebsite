@@ -8,6 +8,7 @@ import {
   PAGE_DATA_SOURCES,
   type PageDataSource,
 } from "./last-updated";
+import { VILLAGE_LATEST_CHANGE_SQL } from "./villages";
 
 describe("latestChangeSql", () => {
   it("combines the chosen sources once each", () => {
@@ -78,5 +79,41 @@ describe("latest change in the database", () => {
     expect((await latest(["updates", "projects", "money"]))?.toISOString()).toBe(
       "2026-12-07T09:00:00.000Z",
     );
+  });
+
+  describe("a village page (its own data only)", () => {
+    const latest = async (village: string) =>
+      (await db.query<{ latest: Date | null }>(VILLAGE_LATEST_CHANGE_SQL, [village])).rows[0]
+        .latest;
+
+    it("is empty with no data", async () => {
+      expect(await latest("bioche")).toBeNull();
+    });
+
+    it("counts only that village's projects and posts", async () => {
+      await db.query(
+        `INSERT INTO projects (slug, name, summary, villages, updated_at)
+         VALUES ('sample-village-court', 'SAMPLE court', 'x', '{bioche}', '2026-12-07T09:00:00Z')`,
+      );
+      expect((await latest("bioche"))?.toISOString()).toBe("2026-12-07T09:00:00.000Z");
+      expect(await latest("colihaut")).toBeNull();
+
+      // A post about a Bioche project dates Bioche's page, even with no village tag.
+      await db.query(
+        `INSERT INTO updates (slug, title, body, status, published_at, project_id, author_id, updated_at)
+         SELECT 'village-p1', 'SAMPLE post', 'x', 'published', '2026-12-09T12:00:00Z', id, $1, '2026-12-09T12:00:00Z'
+         FROM projects WHERE slug = 'sample-village-court'`,
+        [author],
+      );
+      expect((await latest("bioche"))?.toISOString()).toBe("2026-12-09T12:00:00.000Z");
+
+      // A draft never counts.
+      await db.query(
+        `INSERT INTO updates (slug, title, body, status, villages, author_id, updated_at)
+         VALUES ('village-d1', 'SAMPLE draft', 'x', 'draft', '{colihaut}', $1, '2026-12-20T12:00:00Z')`,
+        [author],
+      );
+      expect(await latest("colihaut")).toBeNull();
+    });
   });
 });

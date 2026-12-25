@@ -175,7 +175,10 @@ test("our four communities: Syndicate grouped in Dublanc, always labelled", asyn
   await expect(bioche).toContainText("The village where I was raised.");
   await expect(bioche.getByRole("note")).toContainText("Any other local needs");
 
-  await page.getByRole("link", { name: "Bioche", exact: true }).click();
+  await page
+    .getByRole("navigation", { name: "Jump to a community" })
+    .getByRole("link", { name: "Bioche", exact: true })
+    .click();
   await expect(page).toHaveURL(/#bioche$/);
 });
 

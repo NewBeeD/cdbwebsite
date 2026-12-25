@@ -33,11 +33,12 @@ describe("links from env", () => {
   });
 });
 
-it("the menu has the eight sections in order", () => {
+it("the menu has the nine sections in order", () => {
   expect(MAIN_NAV.map((n) => n.label)).toEqual([
     "Home",
     "The Plan",
     "Projects",
+    "Villages",
     "Every Dollar",
     "Events",
     "About",

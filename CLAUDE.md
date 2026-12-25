@@ -75,7 +75,7 @@ Sample data is labelled SAMPLE. Never invent real facts about Danphil, donors or
 
 ## Folder layout
 
-Next.js 16 with no `src/` folder; the `@/*` import alias points at the repo root. Next 16 differs from older versions: read `node_modules/next/dist/docs/` before using an unfamiliar API (see `AGENTS.md`). Cache Components is on, so a route that reads request data or the time must call `await connection()` (or use `"use cache"`).
+Next.js 16 with no `src/` folder; the `@/*` import alias points at the repo root. Next 16 differs from older versions: read `node_modules/next/dist/docs/` before using an unfamiliar API (see `AGENTS.md`). Cache Components is on, so a route that reads request data or the time must call `await connection()` (or use `"use cache"`). Read `params` inside `<Suspense>` (`params.then(...)`, as in `projects/[slug]` and `villages/[village]`), never awaited at the top of a page: Next 16.3+ instant-navigation checks flag it in dev.
 
 ```
 app/                     routes (App Router); app/api/health = Render health check
@@ -88,8 +88,9 @@ components/plan/         plan tiles, linked projects, change history, PDF downlo
 components/events/       EventList (upcoming with .ics + WhatsApp share, past with recaps)
 components/contact/      ContactForm (client; Server Action in app/(site)/contact/actions.ts)
 components/donate/       Donate steps (choose campaign/project, bank/cash/abroad/online), OnlineGiftForm
+components/villages/     VillageSections (one village page's sections: photos, projects, promises, events, news, needs, groups, businesses)
 components/content/      Todo / Confirm / MediaPlaceholder marks for MDX, SampleNotice, RichText (news post text), UpdatePhotos
-content/                 written pages as MDX + YAML frontmatter: about.mdx, plan-overview.mdx, fund.mdx (/fund), manifesto/<slug>.mdx (+ index.ts registry). Words come from "Draft Manifesto Colihaut Constituency.pdf" (`draft: true`)
+content/                 written pages as MDX + YAML frontmatter: about.mdx, plan-overview.mdx, fund.mdx (/fund), manifesto/<slug>.mdx (+ index.ts registry), villages/<village>.mdx (welcome, needs, local groups; + index.ts). Words come from "Draft Manifesto Colihaut Constituency.pdf" (`draft: true`)
 mdx-components.tsx       how MDX elements look (required by @next/mdx)
 public/docs/             manifesto.pdf, brochure.pdf (placeholders; scripts/make-placeholder-pdf.mjs)
 app/(site)/              public pages, all inside PublicFrame (app/(site)/layout.tsx)
@@ -118,6 +119,7 @@ lib/                     server and shared logic; *.test.ts unit tests sit besid
   kweyol.ts              every Kwéyòl phrase in one place (TODO-CONFIRM by a speaker)
   content.ts, manifesto.ts  MDX frontmatter checks; PLAN_SLUGS (the eight plans of the Draft Manifesto, 25 Nov 2026; = projects.plan_slug)
   village-promises.ts    promises by village, exactly as the plan lists them
+  villages.ts, villages.server.ts  village pages: paths, page names ("Dublanc and Syndicate"), frontmatter check (a need needs a source; groups are organisations), VILLAGE_LATEST_CHANGE_SQL (tested in last-updated.test.ts); that village's projects, events, posts, photos (cached)
   every-dollar.ts        Every Dollar rules: ?books=/?project= views, PUBLIC_LEDGER_SQL (approved only; tested on PGlite), sums, admin share, CSV
   every-dollar.server.ts cached ledger + reconciliation reads
   fund.server.ts         getFundMoney(): the Fund's own Raised/Spent/Balance (fund books only) for /fund
@@ -161,7 +163,7 @@ scripts/                 build helpers (copy-standalone-assets.mjs), create-admi
 docs/RUNBOOK.md          production: first set-up, deploy, roll back, restore, emergency mode, compromised account, new admin, restore test log
 render.yaml              Render Blueprint: one free web service (build runs db:deploy, autoDeployTrigger checksPass); secrets sync: false
 .github/workflows/scheduled.yml  weekly export, nightly check, report reminder (secrets in GitHub Actions)
-instrumentation.ts       onRequestError -> lib/error-report.ts
+instrumentation.ts       onRequestError -> lib/error-report.ts; register() -> lib/compression-flush.ts (gzip keeps its dictionary across streamed pieces: about 10 KB less on a fresh Home visit)
 test/                    test helpers and stubs
 .github/workflows/ci.yml lint, typecheck, unit tests, build
 PRODUCT.md               product/design context for the Impeccable skill
@@ -195,7 +197,8 @@ PRODUCT.md               product/design context for the Impeccable skill
 - Written pages are MDX in `content/`, imported by their page (never routed). Frontmatter is checked by `lib/content.ts` / `lib/manifesto.ts` (bad YAML fails build and tests; quote values containing ": "). A plan's `last_updated` must equal its newest `changes` entry, so every change is recorded. Use `<Todo>` for missing detail and `<Confirm>` around unchecked facts.
 - `notFound()` on a public page renders `app/(site)/not-found.tsx` inside the frame. With Cache Components a request-time `notFound()` may return HTTP 200 + noindex (documented Next behaviour).
 - Emergency mode (Prompt 4.4): the switch and message are in site settings. On: the banner (with a link to /emergency) on every page, and `mainNav(true)` puts Emergency first in the menu (`SiteNav` streams it in). `/emergency` is a Route Handler, not a page: one hand-written HTML document (`lib/emergency-page.ts`, everything through `esc()`), no JavaScript, images or fonts, so it works with JS off and stays under 30 KB (`EMERGENCY_PAGE_BUDGET`, unit + e2e tested). It is public all year ("No emergency right now"), linked from the footer, and has its own "Last updated" (source `emergency`) and WhatsApp share link. Link to it with a plain `<a>` (`NavItem.plain`), never next/link. Its "Check on someone" form is a plain POST to /emergency (origin-checked, honeypot, rate limit per IP hash, 303 back to `?check=sent`).
-- Menu and footer paths are fixed in `lib/site.ts` (`/plan`, `/projects`, `/every-dollar`, `/events`, `/about`, `/donate`, `/contact`, `/policies/*`, `/fund`). Build later pages at exactly these paths.
+- Village pages (Prompt 7.1): `/villages` and `/villages/<village>` (colihaut, dublanc, bioche; Dublanc's page includes Syndicate). Only that village's data: projects whose `villages` include it, approved events with that `village`, published posts tagged with it or about one of its projects, public photos of its projects. Promises come from `lib/village-promises.ts` until the promise tracker (7.2). Needs (quotes with a source; `confirm: true` until the village link is checked) and local groups are in `content/villages/<village>.mdx` frontmatter; businesses wait for the directory (7.6). "Last updated" comes from that village's own data (`getVillageLatestChange`), not the whole site's. In the main menu ("Villages", after Projects), and linked from the footer's village line and `/plan/villages`.
+- Menu and footer paths are fixed in `lib/site.ts` (`/plan`, `/projects`, `/villages`, `/every-dollar`, `/events`, `/about`, `/donate`, `/contact`, `/policies/*`, `/fund`). Build later pages at exactly these paths.
 
 ## Schema notes
 
@@ -215,7 +218,7 @@ PRODUCT.md               product/design context for the Impeccable skill
 - Donor names: use SQL `donor_display_name(id)`, which returns the name only while a `name` consent is active, else "Anonymous donor".
 - Audit: AFTER triggers on every table write `audit_log` (append-only). Actor comes from `app.user_id`, so do admin writes through `withActor(userId, tx => ...)` in `lib/db.ts`. A new table needs the audit trigger (a test fails otherwise).
 - RLS is on for every table. Browser roles (`anon`, `authenticated`) can only read projects, milestones, advocacy actions, site settings, published updates and approved events (minus private columns). Everything else is server-only. New tables start closed.
-- Rule tests: `prisma/rules.test.ts` applies all migrations to in-memory Postgres (PGlite, `test/pglite.ts`), no DB needed. Ledger maths (`lib/ledger.ts`): fees reduce the bank balance, in-kind never touches it.
+- Rule tests: `prisma/rules.test.ts` applies all migrations to in-memory Postgres (PGlite, `test/pglite.ts`), no DB needed. Each PGlite file uses a lot of memory: a seventh one running in parallel crashed Vitest workers (exit 0x80000003), so add new SQL checks to an existing PGlite test file, not a new one. Ledger maths (`lib/ledger.ts`): fees reduce the bank balance, in-kind never touches it.
 - Seed is SAMPLE-only and runs once per database (money can't be deleted). Reset a dev DB with `npx prisma migrate reset`, never production.
 
 ## Logins and roles

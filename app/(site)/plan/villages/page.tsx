@@ -9,6 +9,7 @@ import { KWEYOL } from "@/lib/kweyol";
 import { pageMetadata } from "@/lib/metadata";
 import { SITE } from "@/lib/site";
 import { VILLAGE_PROMISES } from "@/lib/village-promises";
+import { villagePath } from "@/lib/villages";
 
 const TITLE = "Our four communities";
 const DESCRIPTION =
@@ -105,6 +106,11 @@ export default function VillagePromisesPage() {
               </div>
             ))}
             {v.toConfirm ? <Todo>{v.toConfirm}</Todo> : null}
+            <p className="mt-3">
+              <Link href={villagePath(v.village)} className="min-h-11 items-center">
+                {v.heading}: projects, events and news
+              </Link>
+            </p>
           </section>
         ))}
       </div>

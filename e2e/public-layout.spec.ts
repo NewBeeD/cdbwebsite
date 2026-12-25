@@ -24,6 +24,7 @@ test.describe("header and menu", () => {
       "Home",
       "The Plan",
       "Projects",
+      "Villages",
       "Every Dollar",
       "Events",
       "About",
