@@ -1,9 +1,12 @@
 // Creates the FIRST admin login, before anyone can use the Staff logins page.
 //
 //   npm run admin:create -- you@example.com "Your Name"
+//   npm run admin:create -- you@example.com "Your Name" --link
 //
 // Sends a Supabase invite email (or reuses the login if that email already has one) and
-// gives the person the admin role. After that, invite everyone else from /admin/users.
+// gives the person the admin role. With --link no email is sent: the script prints a
+// one-time sign-in link instead (for before Supabase's email templates or SMTP are set up).
+// Open it yourself, in your own browser, and share it with nobody: it signs you in. After that, invite everyone else from /admin/users.
 // Needs DATABASE_URL (or DIRECT_URL), NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SECRET_KEY and
 // NEXT_PUBLIC_SITE_URL in .env.
 
@@ -20,11 +23,13 @@ function need(name: string): string {
 }
 
 async function main() {
-  const [rawEmail, ...nameParts] = process.argv.slice(2);
+  const args = process.argv.slice(2);
+  const printLink = args.includes("--link");
+  const [rawEmail, ...nameParts] = args.filter((a) => a !== "--link");
   const email = normaliseEmail(rawEmail);
   const displayName = nameParts.join(" ").trim();
   if (!email || !displayName) {
-    console.error('Usage: npm run admin:create -- you@example.com "Your Name"');
+    console.error('Usage: npm run admin:create -- you@example.com "Your Name" [--link]');
     process.exit(1);
   }
 
@@ -41,7 +46,30 @@ async function main() {
     userId = data.users.find((u) => u.email?.toLowerCase() === email)?.id;
     if (data.users.length < 1000) break;
   }
-  if (userId) {
+  // --link: a one-time link to /admin/auth/confirm, the same page the email template
+  // links to. "invite" for a new login, "recovery" (choose a password) for an existing one.
+  let link: string | null = null;
+  if (printLink) {
+    const type = userId ? "recovery" : "invite";
+    const { data, error } = await supabase.auth.admin.generateLink(
+      type === "invite"
+        ? { type, email, options: { data: { display_name: displayName } } }
+        : { type, email },
+    );
+    if (error) throw error;
+    userId = data.user.id;
+    const q = new URLSearchParams({
+      token_hash: data.properties.hashed_token,
+      type,
+      next: "/admin/set-password",
+    });
+    link = `${site}/admin/auth/confirm?${q}`;
+    console.log(
+      type === "invite"
+        ? `Login made for ${email} (no email sent).`
+        : `${email} already has a login.`,
+    );
+  } else if (userId) {
     console.log(`${email} already has a login. Giving it the admin role.`);
   } else {
     const { data, error } = await supabase.auth.admin.inviteUserByEmail(email, {
@@ -65,6 +93,16 @@ async function main() {
     });
   } finally {
     await prisma.$disconnect();
+  }
+  if (link) {
+    console.log(
+      `Done. ${displayName} is an admin. Open this link in your browser (it works once, and\n` +
+        "expires after Supabase's email link time, usually 1 hour), choose a password, then set\n" +
+        "up two-factor login. Don't send it to anyone or paste it anywhere:\n\n" +
+        link +
+        "\n",
+    );
+    return;
   }
   console.log(
     `Done. ${displayName} is an admin. They choose a password from the email link, then ` +

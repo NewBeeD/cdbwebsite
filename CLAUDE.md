@@ -218,7 +218,7 @@ PRODUCT.md               product/design context for the Impeccable skill
 
 ## Logins and roles
 
-- Supabase Auth, email + password, **no public sign-up** (turn off "Allow new users to sign up" in the Supabase dashboard). The admin invites people from `/admin/users`; the first admin comes from `npm run admin:create -- email@example.com "Name"`.
+- Supabase Auth, email + password, **no public sign-up** (turn off "Allow new users to sign up" in the Supabase dashboard). The admin invites people from `/admin/users`; the first admin comes from `npm run admin:create -- email@example.com "Name"` (add `--link` to print a one-time link instead of emailing, for before SMTP/templates are set up).
 - Supabase email templates must link to `{{ .SiteURL }}/admin/auth/confirm?token_hash={{ .TokenHash }}&type=invite&next=/admin/set-password` (Invite) and the same with `type=recovery` (Reset password). Set the Site URL. Supabase's built-in email sender is heavily rate-limited, so set up custom SMTP before inviting the team.
 - Roles live in `users.roles`. `lib/auth/roles.ts` holds the pure rules: which roles see which `/admin` section, and which need two-factor (admin, treasurer, reviewer, board_member). `lib/auth/staff.ts` `requireStaff(section)` is **the one gate**: every admin page, Server Action and Route Handler calls it. It redirects to sign-in, to `/admin/two-factor` (TOTP set-up or code entry, needs session `aal2`), or to `/admin?denied=<section>`.
 - `proxy.ts` (only on `/admin/*`) refreshes the Supabase session cookies and bounces signed-out visitors. It is a fast first check, not the authorisation.

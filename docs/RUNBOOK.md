@@ -44,6 +44,9 @@ Nothing here runs on its own. Each step is done by a person, deliberately.
 6. Authentication > Emails > Templates:
    - Invite: link to `{{ .SiteURL }}/admin/auth/confirm?token_hash={{ .TokenHash }}&type=invite&next=/admin/set-password`
    - Reset password: the same with `type=recovery`.
+   Supabase may only let you edit templates once custom SMTP (step 5) is set up. Until then
+   the first admin uses `--link` (1.6); set up SMTP and the templates before inviting anyone
+   from `/admin/users` or using "Forgot password".
 7. Storage: create a bucket named `documents`, **Public bucket: OFF**. Never make it public:
    the site hands out short-lived links only after checking each file.
 8. Storage > Settings > S3 connection: create an access key for the weekly export
@@ -124,7 +127,9 @@ From your own computer, with `.env` pointing at production:
 npm run admin:create -- admin@example.org "Full Name"
 ```
 
-It sends an invite email and gives that login the admin role. Accept the invite, set a
+It sends an invite email and gives that login the admin role. If the email templates aren't
+set up yet, add `--link` at the end: no email is sent, and the script prints a one-time
+link instead (valid about an hour). Open it yourself and share it with nobody. Accept the invite, set a
 password, and set up two-factor at the first sign-in. Everyone else is invited from
 `/admin/users` (see 7).
 
