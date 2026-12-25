@@ -39,7 +39,7 @@ test("Bioche's page shows only Bioche's projects, events and news", async ({ pag
   const events = page.getByRole("region", { name: "Events" });
   await expect(events.getByRole("link", { name: SAMPLE_NAMES.event })).toHaveAttribute(
     "href",
-    `/events#event-${SAMPLE_NAMES.eventSlug}`,
+    `/events/${SAMPLE_NAMES.eventSlug}`,
   );
   await expect(events.getByText(SAMPLE_NAMES.pastEvent)).toHaveCount(0);
 

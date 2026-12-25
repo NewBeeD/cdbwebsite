@@ -2,9 +2,8 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { buttonClasses, EmptyState, Link, SampleTag } from "@/components/ui";
 import { CalendarIcon, ClockIcon, PinIcon } from "@/components/ui/icons";
-import { formatEventWhen } from "@/lib/dates";
 import { getUpcomingEvents } from "@/lib/home.server";
-import { eventFacts, eventWhere, isStillAhead } from "@/lib/events";
+import { eventFacts, eventPath, eventWhenText, eventWhere, isStillAhead } from "@/lib/events";
 import { HomeSection, SectionLoading, SectionUnavailable } from "./Section";
 
 /** The next approved event, with "Add to calendar" (an .ics file every phone understands). */
@@ -54,7 +53,11 @@ async function EventBox() {
   return (
     <article className="flex flex-1 flex-col gap-3 rounded-md border-2 border-rule-soft bg-ground p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <h3 className="text-lg leading-snug font-bold text-balance">{event.title}</h3>
+        <h3 className="text-lg leading-snug font-bold text-balance">
+          <Link href={eventPath(event.slug)} className="text-ink">
+            {event.title}
+          </Link>
+        </h3>
         {event.isSample ? <SampleTag /> : null}
       </div>
       <ul className="space-y-1.5">
@@ -62,7 +65,7 @@ async function EventBox() {
           <ClockIcon size={18} className="mt-0.5 shrink-0 text-ink-muted" />
           <span className="sr-only">When: </span>
           <time dateTime={event.startsAt.toISOString()} className="font-semibold">
-            {formatEventWhen(event.startsAt, event.endsAt)}
+            {eventWhenText(event)}
           </time>
         </li>
         <li className="flex items-start gap-2">
@@ -75,16 +78,18 @@ async function EventBox() {
       </ul>
       <p className="text-sm text-ink-muted">{eventFacts(event)}</p>
       {event.description ? <p className="text-pretty">{event.description}</p> : null}
-      <div className="mt-auto pt-1">
-        <a
-          href={`/events/${event.slug}/calendar.ics`}
-          download={`${event.slug}.ics`}
-          className={buttonClasses("secondary", "sm")}
-        >
-          <CalendarIcon size={18} />
-          Add to my calendar
-        </a>
-      </div>
+      {event.dateToConfirm ? null : (
+        <div className="mt-auto pt-1">
+          <a
+            href={`/events/${event.slug}/calendar.ics`}
+            download={`${event.slug}.ics`}
+            className={buttonClasses("secondary", "sm")}
+          >
+            <CalendarIcon size={18} />
+            Add to my calendar
+          </a>
+        </div>
+      )}
     </article>
   );
 }

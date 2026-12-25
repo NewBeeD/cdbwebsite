@@ -24,6 +24,7 @@ import {
   type FormState,
 } from "../../_components/form-bits";
 import {
+  addEventPhoto,
   addUpdatePhoto,
   createEvent,
   createUpdate,
@@ -169,6 +170,28 @@ export function AddUpdatePhotoForm({
 // Events
 // ---------------------------------------------------------------------------
 
+export function AddEventPhotoForm({
+  eventId,
+  consents,
+  today,
+}: {
+  eventId: string;
+  consents: readonly ConsentOption[];
+  today: string;
+}) {
+  const [state, action, pending] = useActionState<FormState, FormData>(addEventPhoto, {});
+  return (
+    <form action={action} key={state.attempt ?? 0} className="flex flex-col gap-4">
+      <Result state={state} />
+      <input type="hidden" name="eventId" value={eventId} />
+      <PhotoFields state={state} consents={consents} today={today} idPrefix="event-photo" />
+      <Button type="submit" variant="secondary" loading={pending} className="self-start">
+        Save photo
+      </Button>
+    </form>
+  );
+}
+
 export type EventFormInitial = {
   id: string;
   title: string;
@@ -185,6 +208,7 @@ export type EventFormInitial = {
   contactName: string | null;
   contactPhone: string | null;
   isFree: boolean;
+  dateToConfirm: boolean;
   approved: boolean;
   recap: string | null;
   isSample: boolean;
@@ -269,6 +293,12 @@ export function EventForm({ initial }: { initial: EventFormInitial | null }) {
             error={errors.endTime}
           />
         </div>
+        <Checkbox
+          name="dateToConfirm"
+          label="Date to be confirmed"
+          hint="Planned for this month, but the day may change. The site shows the month only, with no calendar button, until you untick this."
+          defaultChecked={tickedOf(state, "dateToConfirm", initial?.dateToConfirm ?? false)}
+        />
       </Fieldset>
       <Fieldset legend="Where and who">
         <TextField

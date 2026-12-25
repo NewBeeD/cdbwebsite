@@ -13,7 +13,7 @@ import {
 import { canManageContent } from "@/lib/auth/roles";
 import { requireStaff } from "@/lib/auth/staff";
 import { getEventList } from "@/lib/content-admin.server";
-import { formatEventWhen } from "@/lib/dates";
+import { formatDate, formatEventWhen } from "@/lib/dates";
 import { EVENT_TYPE_LABELS } from "@/lib/events";
 
 export const metadata: Metadata = { title: "Events" };
@@ -38,7 +38,13 @@ export default async function EventsAdminPage({
       <p className="flex flex-wrap items-center gap-2 text-sm text-ink-muted">
         <Tag>{EVENT_TYPE_LABELS[e.type]}</Tag>
         {formatEventWhen(e.startsAt, e.endsAt)} · {e.place}
-        {e.submittedByName ? <span>· sent in by {e.submittedByName}</span> : null}
+        {e.dateToConfirm ? <Tag>Date to be confirmed</Tag> : null}
+        {e.submittedByName ? (
+          <span>
+            · sent in by {e.submittedByName}
+            {e.submittedAt ? ` on ${formatDate(e.submittedAt)}` : ""}
+          </span>
+        ) : null}
         {e.ended && !e.recap ? <span>· needs a recap</span> : null}
       </p>
     </li>
@@ -60,6 +66,10 @@ export default async function EventsAdminPage({
         <h2 id="waiting-heading" className="text-2xl font-bold">
           Waiting for approval ({waiting.length})
         </h2>
+        <p className="max-w-[65ch] text-ink-muted">
+          Events sent in through &ldquo;Submit your event&rdquo; land here, hidden. Open one to see
+          who sent it, check the details, then approve or delete it.
+        </p>
         {waiting.length ? (
           <ul className="flex flex-col divide-y-2 divide-rule-soft">{waiting.map(row)}</ul>
         ) : (

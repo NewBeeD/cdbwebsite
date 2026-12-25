@@ -166,6 +166,7 @@ export type HomeEvent = {
   village: Village | null;
   audience: string | null;
   isFree: boolean;
+  dateToConfirm: boolean;
   isSample: boolean;
 };
 
@@ -188,6 +189,7 @@ export async function getUpcomingEvents(): Promise<HomeEvent[]> {
       village: true,
       audience: true,
       isFree: true,
+      dateToConfirm: true,
       isSample: true,
     },
   });
@@ -248,6 +250,7 @@ export async function getPublicEvent(slug: string): Promise<HomeEvent | null> {
       village: true,
       audience: true,
       isFree: true,
+      dateToConfirm: true,
       isSample: true,
     },
   });

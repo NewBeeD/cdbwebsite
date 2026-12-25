@@ -566,3 +566,123 @@ describe("news sign-ups", () => {
     expect(grants.rows[0].n).toBe(0);
   });
 });
+
+describe("events calendar (*_events_calendar migration)", () => {
+  const submit = (slug: string, extra = "") =>
+    db.query<{ id: string; approved: boolean; submitted_at: Date }>(
+      `INSERT INTO events (slug, title, type, starts_at, place, organiser, submitted_by_name,
+                           submitted_contact, submitted_at, sender_hash, updated_at${extra ? ", " + extra.split("=")[0] : ""})
+       VALUES ($1, 'SAMPLE sent in', 'sport', now() + interval '3 days', 'SAMPLE place',
+               'SAMPLE club', 'SAMPLE Sender', '767 555 0100', '2000-01-01', 'hash', now()
+               ${extra ? ", " + extra.split("=")[1] : ""})
+       RETURNING id, approved, submitted_at`,
+      [slug],
+    );
+
+  it("takes a public submission hidden, stamped by the database clock", async () => {
+    const { rows } = await submit("sample-sent-in");
+    expect(rows[0].approved).toBe(false);
+    expect(new Date(rows[0].submitted_at).getFullYear()).toBeGreaterThan(2000);
+  });
+
+  it("never takes a submission already approved, SAMPLE or with a recap", async () => {
+    await expect(submit("sample-sent-approved", "approved=true")).rejects.toThrow(/waits, hidden/);
+    await expect(submit("sample-sent-sample", "is_sample=true")).rejects.toThrow(/waits, hidden/);
+    await expect(submit("sample-sent-recap", "recap='Hacked'")).rejects.toThrow(/waits, hidden/);
+  });
+
+  it("needs who sent it and how to reach them", async () => {
+    await expect(
+      db.query(
+        `INSERT INTO events (slug, title, type, starts_at, place, organiser, submitted_by_name,
+                             submitted_at, sender_hash, updated_at)
+         VALUES ('sample-sent-nocontact', 'SAMPLE', 'sport', now(), 'SAMPLE', 'SAMPLE',
+                 'SAMPLE Sender', now(), 'hash', now())`,
+      ),
+    ).rejects.toThrow(/events_submission_complete/);
+  });
+
+  it("keeps who sent it as sent, while staff correct and approve the event", async () => {
+    const { rows } = await submit("sample-sent-edit");
+    const id = rows[0].id;
+    await expect(
+      as(U.editor, (tx) =>
+        tx.query(`UPDATE events SET submitted_contact = 'other' WHERE id = $1`, [id]),
+      ),
+    ).rejects.toThrow(/kept as sent/);
+    // Approving records the acting editor, whatever approved_by says.
+    await as(U.editor, (tx) =>
+      tx.query(
+        `UPDATE events SET title = 'SAMPLE corrected', approved = true, approved_by = $2
+         WHERE id = $1`,
+        [id, U.admin],
+      ),
+    );
+    const after = await db.query<{ approved_by: string; title: string }>(
+      `SELECT approved_by, title FROM events WHERE id = $1`,
+      [id],
+    );
+    expect(after.rows[0]).toEqual({ approved_by: U.editor, title: "SAMPLE corrected" });
+  });
+
+  it("is only for the public: staff can't file an event as sent in by someone", async () => {
+    await expect(
+      as(U.editor, (tx) =>
+        tx.query(
+          `INSERT INTO events (slug, title, type, starts_at, place, organiser, submitted_by_name,
+                               submitted_contact, submitted_at, sender_hash, updated_at)
+           VALUES ('sample-staff-sent', 'SAMPLE', 'sport', now(), 'SAMPLE', 'SAMPLE',
+                   'SAMPLE Sender', '767 555 0100', now(), 'hash', now())`,
+        ),
+      ),
+    ).rejects.toThrow(/for the public/);
+  });
+
+  it("keeps the submit page's address free", async () => {
+    await expect(
+      db.query(
+        `INSERT INTO events (slug, title, type, starts_at, place, organiser, updated_at)
+         VALUES ('submit', 'SAMPLE', 'sport', now(), 'SAMPLE', 'SAMPLE', now())`,
+      ),
+    ).rejects.toThrow(/events_slug_not_reserved/);
+  });
+
+  it("closes the sender's details to the browser, but not the date-to-confirm flag", async () => {
+    for (const column of ["submitted_contact", "submitted_note", "submitted_at", "sender_hash"]) {
+      await expect(
+        db.transaction(async (tx) => {
+          await tx.query(`SET LOCAL ROLE anon`);
+          return tx.query(`SELECT ${column} FROM events`);
+        }),
+      ).rejects.toThrow(/permission denied/);
+    }
+    await db.transaction(async (tx) => {
+      await tx.query(`SET LOCAL ROLE anon`);
+      await tx.query(`SELECT date_to_confirm FROM events`);
+    });
+  });
+
+  it("lets editors, not project leads, add photos to an event", async () => {
+    const { rows } = await submit("sample-sent-photos");
+    const event = rows[0].id;
+    const addEventPhoto = (tx: Transaction, by: string, path: string) =>
+      tx.query(
+        `INSERT INTO documents (kind, title, storage_path, mime_type, event_id, uploaded_by, updated_at)
+         VALUES ('photo', 'SAMPLE photo', $1, 'image/jpeg', $2, $3, now())`,
+        [path, event, by],
+      );
+    await as(U.editor, (tx) => addEventPhoto(tx, U.editor, "photos/events/sample-1.jpg"));
+    await expect(
+      as(U.lead, (tx) => addEventPhoto(tx, U.lead, "photos/events/sample-2.jpg")),
+    ).rejects.toThrow(/their own projects/);
+    await expect(
+      as(U.editor, (tx) =>
+        tx.query(
+          `INSERT INTO documents (kind, title, storage_path, mime_type, event_id, uploaded_by, updated_at)
+           VALUES ('other', 'SAMPLE file', 'files/sample.pdf', 'application/pdf', $1, $2, now())`,
+          [event, U.editor],
+        ),
+      ),
+    ).rejects.toThrow(/documents_event_photos_only/);
+  });
+});

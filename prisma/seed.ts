@@ -643,6 +643,21 @@ async function main() {
           approvedById: U.editor,
           isSample: true,
         },
+        {
+          // On the year plan, but the day may still move.
+          slug: "sample-bioche-harvest-day",
+          title: "SAMPLE: Bioche harvest day",
+          type: "cultural",
+          startsAt: daysFromNow(75, 14),
+          place: "Bioche (TODO-CONFIRM venue)",
+          village: "bioche",
+          audience: "Everyone",
+          organiser: "SAMPLE village council",
+          dateToConfirm: true,
+          approved: true,
+          approvedById: U.editor,
+          isSample: true,
+        },
       ],
     });
     await tx.update.create({
@@ -730,7 +745,7 @@ async function main() {
 
   console.log(
     `Seeded SAMPLE data: 4 projects (${electricity.slug} has 3 actions), ${ids.length} money ` +
-      "entries (1 pending, 1 correction, 1 in US$), 2 reconciled months, 3 upcoming events.",
+      "entries (1 pending, 1 correction, 1 in US$), 2 reconciled months, 4 upcoming events (1 with its date to be confirmed).",
   );
 }
 

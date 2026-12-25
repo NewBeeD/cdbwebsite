@@ -80,6 +80,7 @@ export const NOTICES = {
   deleted: "Deleted.",
   "signup-added": "Marked as added to the WhatsApp broadcast list.",
   "signup-stopped": "Stopped: they get no more news.",
+  "event-approved": "Approved: the event is on the calendar now.",
 } as const;
 
 export type NoticeCode = keyof typeof NOTICES;

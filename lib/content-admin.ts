@@ -3,7 +3,7 @@
 // lives in lib/auth/roles.ts (and again in the database).
 
 import { STATUS_LABELS } from "./design/status";
-import { EVENT_TYPE_LABELS, type EventType } from "./events";
+import { EVENT_TYPES, type EventType } from "./events";
 import { parseAmount, parseDay, VILLAGES, type VillageValue } from "./money-entry";
 import { parseVideoUrl } from "./news";
 import { toDesignStatus, type DbProjectStatus } from "./places";
@@ -101,7 +101,7 @@ export const ADVOCACY_LABELS: Record<AdvocacyType, string> = {
   follow_up: "Follow-up",
 };
 
-export const EVENT_TYPES = Object.keys(EVENT_TYPE_LABELS) as EventType[];
+export { EVENT_TYPES };
 
 export const PHOTO_STAGES = ["before", "during", "after"] as const;
 export type PhotoStage = (typeof PHOTO_STAGES)[number];
@@ -518,6 +518,8 @@ export type EventInput = {
   contactName: string | null;
   contactPhone: string | null;
   isFree: boolean;
+  /** Planned, but the day may still move: shown as "March 2027, date to be confirmed". */
+  dateToConfirm: boolean;
   approved: boolean;
   recap: string | null;
   isSample: boolean;
@@ -583,6 +585,7 @@ export function parseEvent(form: FormData): Parsed<EventInput> {
       contactName,
       contactPhone,
       isFree: ticked(form, "isFree"),
+      dateToConfirm: ticked(form, "dateToConfirm"),
       approved: ticked(form, "approved"),
       recap,
       isSample: ticked(form, "isSample"),

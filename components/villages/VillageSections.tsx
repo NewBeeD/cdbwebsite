@@ -8,8 +8,15 @@ import { ProjectCard } from "@/components/projects/ProjectCard";
 import { EmptyState, Link, SampleTag, Tag } from "@/components/ui";
 import { CalendarIcon, ClockIcon, PinIcon } from "@/components/ui/icons";
 import { getPlan } from "@/content/manifesto";
-import { formatDate, formatEventWhen } from "@/lib/dates";
-import { EVENT_TYPE_LABELS, eventAnchor, eventWhere, splitEvents } from "@/lib/events";
+import { formatDate } from "@/lib/dates";
+import {
+  EVENT_TYPE_LABELS,
+  eventPath,
+  eventsHref,
+  eventWhenText,
+  eventWhere,
+  splitEvents,
+} from "@/lib/events";
 import { isPlanSlug } from "@/lib/manifesto";
 import { newsHref, newsPostPath } from "@/lib/news";
 import { photoSources } from "@/lib/photo-src";
@@ -200,7 +207,7 @@ export async function VillageEvents({ village }: { village: Village }) {
               </div>
               <h3 className="text-lg leading-snug font-bold text-balance">
                 <NextLink
-                  href={`/events#${eventAnchor(e.slug)}`}
+                  href={eventPath(e.slug)}
                   className="text-action underline underline-offset-[0.2em] hover:text-action-hover"
                 >
                   {e.title}
@@ -210,7 +217,7 @@ export async function VillageEvents({ village }: { village: Village }) {
                 <ClockIcon size={18} className="mt-0.5 shrink-0 text-ink-muted" />
                 <span className="sr-only">When: </span>
                 <time dateTime={e.startsAt.toISOString()} className="font-semibold">
-                  {formatEventWhen(e.startsAt, e.endsAt)}
+                  {eventWhenText(e)}
                 </time>
               </p>
               <p className="flex items-start gap-2">
@@ -232,7 +239,9 @@ export async function VillageEvents({ village }: { village: Village }) {
           <ul className="mt-2 space-y-2">
             {recent.map((e) => (
               <li key={e.slug}>
-                <span className="font-semibold">{e.title}</span>{" "}
+                <Link href={eventPath(e.slug)} className="font-semibold">
+                  {e.title}
+                </Link>{" "}
                 {e.isSample ? <SampleTag className="ms-1" /> : null}
                 <span className="text-ink-muted">
                   {" · "}
@@ -245,8 +254,8 @@ export async function VillageEvents({ village }: { village: Village }) {
         </>
       ) : null}
       <p className="mt-4">
-        <Link href="/events" className="min-h-11 items-center">
-          Every event, with add-to-calendar
+        <Link href={eventsHref({ view: "list", village })} className="min-h-11 items-center">
+          Every event for {VILLAGE_PAGE_NAMES[village]}, with add-to-calendar
         </Link>
       </p>
     </>

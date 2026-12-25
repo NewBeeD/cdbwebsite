@@ -756,33 +756,44 @@ model CheckRequest {
 
 /// Community events. Submitted events stay hidden until approved.
 model Event {
-  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  slug            String    @unique
-  title           String
-  description     String?
-  type            EventType
-  startsAt        DateTime  @map("starts_at") @db.Timestamptz
-  endsAt          DateTime? @map("ends_at") @db.Timestamptz
-  place           String
-  village         Village?
+  id               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug             String    @unique
+  title            String
+  description      String?
+  type             EventType
+  startsAt         DateTime  @map("starts_at") @db.Timestamptz
+  endsAt           DateTime? @map("ends_at") @db.Timestamptz
+  place            String
+  village          Village?
   /// Who it's for, e.g. "Youths 12-18".
-  audience        String?
-  organiser       String
-  contactName     String?   @map("contact_name")
-  contactPhone    String?   @map("contact_phone")
-  isFree          Boolean   @default(true) @map("is_free")
-  approved        Boolean   @default(false)
-  approvedById    String?   @map("approved_by") @db.Uuid
-  /// Set when sent in through "Submit your event" (private).
-  submittedByName String?   @map("submitted_by_name")
-  recap           String?
-  isSample        Boolean   @default(false) @map("is_sample")
-  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz
-  updatedAt       DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+  audience         String?
+  organiser        String
+  contactName      String?   @map("contact_name")
+  contactPhone     String?   @map("contact_phone")
+  isFree           Boolean   @default(true) @map("is_free")
+  /// Planned, but the day may still change ("Date to be confirmed").
+  dateToConfirm    Boolean   @default(false) @map("date_to_confirm")
+  approved         Boolean   @default(false)
+  approvedById     String?   @map("approved_by") @db.Uuid
+  /// Set when sent in through "Submit your event" (private, like the fields below).
+  submittedByName  String?   @map("submitted_by_name")
+  /// The sender's phone or email, so staff can check the details with them.
+  submittedContact String?   @map("submitted_contact")
+  /// Anything the sender wanted staff to know.
+  submittedNote    String?   @map("submitted_note")
+  submittedAt      DateTime? @map("submitted_at") @db.Timestamptz
+  /// Rate-limit fingerprint of the sender's IP (an HMAC, never the IP itself).
+  senderHash       String?   @map("sender_hash")
+  recap            String?
+  isSample         Boolean   @default(false) @map("is_sample")
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt        DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
 
-  approvedBy User? @relation(fields: [approvedById], references: [id], onDelete: Restrict)
+  approvedBy User?      @relation(fields: [approvedById], references: [id], onDelete: Restrict)
+  photos     Document[] @relation("EventPhotos")
 
   @@index([approved, startsAt])
+  @@index([senderHash, submittedAt])
   @@map("events")
 }
 
@@ -801,6 +812,8 @@ model Document {
   projectId      String?       @map("project_id") @db.Uuid
   /// Photos of a news post.
   updateId       String?       @map("update_id") @db.Uuid
+  /// Photos of an event (shown on its page once it has happened).
+  eventId        String?       @map("event_id") @db.Uuid
   takenOn        DateTime?     @map("taken_on") @db.Date
   /// Project photos only: before, during or after the work.
   photoStage     PhotoStage?   @map("photo_stage")
@@ -824,6 +837,7 @@ model Document {
   transaction     Transaction?          @relation(fields: [transactionId], references: [id], onDelete: Restrict)
   project         Project?              @relation(fields: [projectId], references: [id], onDelete: SetNull)
   update          Update?               @relation("UpdatePhotos", fields: [updateId], references: [id], onDelete: SetNull)
+  event           Event?                @relation("EventPhotos", fields: [eventId], references: [id], onDelete: SetNull)
   uploadedBy      User                  @relation("DocUploadedBy", fields: [uploadedById], references: [id], onDelete: Restrict)
   approvedBy      User?                 @relation("DocApprovedBy", fields: [approvedById], references: [id], onDelete: Restrict)
   milestones      Milestone[]           @relation("MilestoneProof")
@@ -836,6 +850,7 @@ model Document {
 
   @@index([transactionId])
   @@index([updateId])
+  @@index([eventId])
   @@index([projectId])
   @@index([reportBooks, reportMonth])
   @@map("documents")

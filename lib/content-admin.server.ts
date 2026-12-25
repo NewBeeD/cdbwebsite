@@ -526,7 +526,7 @@ async function resolvePhotoConsent(
 async function storePhoto(
   tx: DbTx,
   staff: Staff,
-  target: { projectId?: string | null; updateId?: string | null },
+  target: { projectId?: string | null; updateId?: string | null; eventId?: string | null },
   details: PhotoInput,
   image: CleanImage,
   path: string,
@@ -544,7 +544,9 @@ async function storePhoto(
       mimeType: image.mimeType,
       projectId: target.projectId ?? null,
       updateId: target.updateId ?? null,
-      photoStage: target.updateId ? null : (extra.stage ?? details.stage),
+      eventId: target.eventId ?? null,
+      // Before / during / after is for project work only.
+      photoStage: target.projectId ? (extra.stage ?? details.stage) : null,
       takenOn: maybeDay(details.takenOn),
       showsPeople: details.showsPeople,
       photoConsentId,
@@ -555,23 +557,32 @@ async function storePhoto(
   });
 }
 
-/** Add a photo to a project or to a news post. */
+/** Add a photo to a project, a news post or an event. */
 export async function addPhoto(
   staff: Staff,
-  target: { projectId: string } | { updateId: string },
+  target: { projectId: string } | { updateId: string } | { eventId: string },
   image: CleanImage,
   details: PhotoInput,
 ) {
   const path =
     "projectId" in target
       ? `photos/projects/${target.projectId}/${randomUUID()}.jpg`
-      : `photos/updates/${target.updateId}/${randomUUID()}.jpg`;
+      : "updateId" in target
+        ? `photos/updates/${target.updateId}/${randomUUID()}.jpg`
+        : `photos/events/${target.eventId}/${randomUUID()}.jpg`;
   await uploadPhoto(path, image.data, image.mimeType);
   try {
     return await withActor(staff.id, async (tx) => {
       if ("projectId" in target) {
         await editableProject(tx, staff, target.projectId);
         await storePhoto(tx, staff, { projectId: target.projectId }, details, image, path);
+      } else if ("eventId" in target) {
+        // Events belong to the admin and editors.
+        await editableProject(tx, staff, null);
+        if (!(await tx.event.count({ where: { id: target.eventId } }))) {
+          throw new NotYours("That event no longer exists.");
+        }
+        await storePhoto(tx, staff, { eventId: target.eventId }, details, image, path);
       } else {
         const update = await tx.update.findUnique({
           where: { id: target.updateId },
@@ -877,7 +888,9 @@ export async function getEventList() {
       endsAt: true,
       place: true,
       approved: true,
+      dateToConfirm: true,
       submittedByName: true,
+      submittedAt: true,
       recap: true,
       isSample: true,
     },
@@ -903,11 +916,16 @@ export async function getEventAdmin(id: string) {
       contactName: true,
       contactPhone: true,
       isFree: true,
+      dateToConfirm: true,
       approved: true,
       submittedByName: true,
+      submittedContact: true,
+      submittedNote: true,
+      submittedAt: true,
       recap: true,
       isSample: true,
       approvedBy: { select: { displayName: true } },
+      photos: { orderBy: { createdAt: "asc" }, select: photoSelect },
     },
   });
 }
@@ -928,6 +946,7 @@ function eventData(input: EventInput) {
     contactName: input.contactName,
     contactPhone: input.contactPhone,
     isFree: input.isFree,
+    dateToConfirm: input.dateToConfirm,
     recap: input.recap,
     isSample: input.isSample,
   };
@@ -970,8 +989,31 @@ export async function saveEvent(staff: Staff, id: string, input: EventInput) {
   });
 }
 
+/**
+ * Approve a waiting event as it stands: it goes on the calendar. (The database records the
+ * acting user as its approver.)
+ */
+export async function approveEvent(staff: Staff, id: string) {
+  await withActor(staff.id, async (tx) => {
+    const current = await tx.event.findUnique({ where: { id }, select: { approved: true } });
+    if (!current) throw new NotYours("That event no longer exists.");
+    if (current.approved) return;
+    await tx.event.update({ where: { id }, data: { approved: true, approvedById: staff.id } });
+  });
+}
+
+/** Delete an event (a rejected submission, or one called off) with its photos. */
 export async function deleteEvent(staff: Staff, id: string) {
-  await withActor(staff.id, (tx) => tx.event.delete({ where: { id } }));
+  let paths: string[] = [];
+  await withActor(staff.id, async (tx) => {
+    const photos = await tx.document.findMany({ where: { eventId: id }, select: { id: true } });
+    paths = await deleteDocumentRows(
+      tx,
+      photos.map((p) => p.id),
+    );
+    await tx.event.delete({ where: { id } });
+  });
+  await removeFiles(paths);
 }
 
 // ---------------------------------------------------------------------------

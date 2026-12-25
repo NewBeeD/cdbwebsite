@@ -69,6 +69,23 @@ const timeOfDay = new Intl.DateTimeFormat("en-GB", {
   timeZone: SITE_TIME_ZONE,
 });
 
+/** "2:15 pm", in Dominica time. */
+export function formatTime(value: Date | string): string {
+  return timeOfDay.format(toDate(value));
+}
+
+const weekdayDayMonth = new Intl.DateTimeFormat("en-GB", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  timeZone: SITE_TIME_ZONE,
+});
+
+/** "Saturday 2 January": a day heading in a calendar that already names the year. */
+export function formatWeekdayDay(value: Date | string): string {
+  return weekdayDayMonth.format(toDate(value)).replace(",", "");
+}
+
 /** "2:15 pm, 14 Dec 2026", in Dominica time: for notices where the hour matters. */
 export function formatDateTime(value: Date | string): string {
   const d = toDate(value);

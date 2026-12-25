@@ -14,6 +14,7 @@ import {
 import {
   addFile,
   addPhoto,
+  approveEvent as approveEventRow,
   createEvent as createEventRow,
   createUpdate as createUpdateRow,
   deleteDocument as deleteDocumentRow,
@@ -263,6 +264,49 @@ export async function saveEvent(prev: FormState, form: FormData): Promise<FormSt
     message: parsed.value.approved
       ? "Event saved. It shows on the Events page."
       : "Event saved. It stays hidden until it is approved.",
+  };
+}
+
+/** Approve a waiting event as it stands (one step, from its page or the queue). */
+export async function approveEvent(prev: FormState, form: FormData): Promise<FormState> {
+  const staff = await requireEditor();
+  const id = idFrom(form, "eventId");
+  if (!id) return refused(prev, form, RELOAD);
+  try {
+    await approveEventRow(staff, id);
+  } catch (error) {
+    return refused(prev, form, failure(error, "The event couldn't be approved. Try again."));
+  }
+  contentChanged();
+  backWithNotice(form, "/admin/content/events", "event-approved");
+}
+
+export async function addEventPhoto(prev: FormState, form: FormData): Promise<FormState> {
+  const staff = await requireEditor();
+  const eventId = idFrom(form, "eventId");
+  if (!eventId) return refused(prev, form, RELOAD);
+  const today = dominicaToday();
+  const consents = await getPhotoConsents(today);
+  const parsed = parsePhoto(form, { today, consentIds: new Set(consents.map((c) => c.id)) });
+  if (!fileFrom(form, "photo")) {
+    return invalid(prev, form, { ...(parsed.ok ? {} : parsed.errors), photo: "Choose a photo." });
+  }
+  if (!parsed.ok) return invalid(prev, form, parsed.errors, true);
+  try {
+    await addPhoto(staff, { eventId }, (await photoFrom(form))!, parsed.value);
+  } catch (error) {
+    const message = failure(error, "The photo couldn't be saved. Try again.");
+    return error instanceof UploadProblem
+      ? invalid(prev, form, { photo: message })
+      : refused(prev, form, message);
+  }
+  contentChanged();
+  refresh();
+  return {
+    attempt: (prev.attempt ?? 0) + 1,
+    message: parsed.value.publish
+      ? "Photo saved. It shows on the event's page once the event is approved."
+      : "Photo saved. It stays private until you publish it.",
   };
 }
 

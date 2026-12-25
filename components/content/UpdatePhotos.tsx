@@ -1,8 +1,15 @@
 import { photoSources } from "@/lib/photo-src";
 import type { PublicPhoto } from "@/lib/public-photos";
 
-/** A news post's public photos: small, lazy, each one a link to the full size. */
-export function UpdatePhotos({ photos }: { photos: readonly PublicPhoto[] }) {
+/** A news post's (or an event's) public photos: small, lazy, each one a link to the full size. */
+export function UpdatePhotos({
+  photos,
+  fallbackAlt = "Photo from this update",
+}: {
+  photos: readonly PublicPhoto[];
+  /** The alt text for a photo with no caption. */
+  fallbackAlt?: string;
+}) {
   if (!photos.length) return null;
   return (
     <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -14,7 +21,7 @@ export function UpdatePhotos({ photos }: { photos: readonly PublicPhoto[] }) {
               <img
                 {...photoSources(p.id)}
                 sizes="(min-width: 640px) 33vw, 50vw"
-                alt={p.caption ?? "Photo from this update"}
+                alt={p.caption ?? fallbackAlt}
                 loading="lazy"
                 decoding="async"
                 className="aspect-[4/3] w-full rounded-sm bg-track object-cover"
