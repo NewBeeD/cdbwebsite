@@ -18,12 +18,11 @@ export function GetInvolved() {
         <Kweyol phrase={KWEYOL.together} className="font-semibold" />
       </p>
       <p className="mt-3 max-w-[60ch]">
-        {SITE.villagesLine} Lend a hand on a day of service, give to a project, or get the news on
-        WhatsApp.
+        {SITE.villagesLine} Lend a hand on a day of service, give to a project, report a problem, or
+        get the news on WhatsApp.
       </p>
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-        {/* Phase 1: volunteering sits on the Donate page until its own page (Phase 2). */}
-        <ButtonLink href="/donate#get-involved">Get involved</ButtonLink>
+        <ButtonLink href="/get-involved">Get involved</ButtonLink>
         <ButtonLink href="/donate" variant="secondary">
           Donate
         </ButtonLink>

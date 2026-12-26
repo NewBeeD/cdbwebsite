@@ -2,6 +2,8 @@
  * Emergency mode's rules (migration *_emergency), proved inside the database: who may edit
  * the emergency page, that "Check on someone" requests stay private and as sent, that only
  * an admin or volunteer records an outcome, and that relief money stays in restricted books.
+ * Also Get involved (migration *_get_involved): the private volunteer list and ideas box, and
+ * reported problems that wait, hidden, and keep who reported them private and as sent.
  */
 import type { PGlite, Transaction } from "@electric-sql/pglite";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -193,5 +195,163 @@ describe("relief money", () => {
       );
     await expect(entry("campaign")).rejects.toThrow(/Relief money goes in the restricted books/);
     await entry("restricted");
+  });
+});
+
+describe("volunteer sign-ups", () => {
+  const signUp = (over = "") =>
+    db.query<{ id: string; consented_at: Date }>(
+      `INSERT INTO volunteer_signups (name, phone, skills, consent_text, sender_hash${over ? ", contacted_at, contacted_by" : ""})
+       VALUES ('SAMPLE Helper', '767 555 0100', '{building,driving}', 'I agree', 'h'${over})
+       RETURNING id, consented_at`,
+    );
+
+  it("arrive not yet contacted, and need a way to reach them", async () => {
+    await expect(signUp(`, now(), '${U.admin}'`)).rejects.toThrow(/not been contacted yet/);
+    await expect(
+      db.query(
+        `INSERT INTO volunteer_signups (name, consent_text, sender_hash) VALUES ('x', 'I agree', 'h')`,
+      ),
+    ).rejects.toThrow(/volunteer_signups_reachable/);
+  });
+
+  it("are kept as given; only an admin records getting in touch, once", async () => {
+    const { rows } = await signUp();
+    const id = rows[0].id;
+    await expect(
+      as(U.admin, (tx) => tx.query(`UPDATE volunteer_signups SET name = 'y' WHERE id = $1`, [id])),
+    ).rejects.toThrow(/kept as given/);
+    const touch = (user: string) =>
+      as(user, (tx) =>
+        tx.query(
+          `UPDATE volunteer_signups SET contacted_at = now(), contacted_by = $2 WHERE id = $1`,
+          [id, U.editor],
+        ),
+      );
+    await expect(touch(U.editor)).rejects.toThrow(/Only an admin can update the volunteer list/);
+    await touch(U.admin);
+    const row = await db.query<{ contacted_by: string }>(
+      `SELECT contacted_by FROM volunteer_signups WHERE id = $1`,
+      [id],
+    );
+    expect(row.rows[0].contacted_by).toBe(U.admin);
+    await expect(touch(U.admin)).rejects.toThrow(/recorded once/);
+  });
+
+  it("are deleted by the admin only", async () => {
+    const { rows } = await signUp();
+    await expect(
+      as(U.editor, (tx) => tx.query(`DELETE FROM volunteer_signups WHERE id = $1`, [rows[0].id])),
+    ).rejects.toThrow(/Only an admin can delete from the volunteer signups list/);
+    await as(U.admin, (tx) =>
+      tx.query(`DELETE FROM volunteer_signups WHERE id = $1`, [rows[0].id]),
+    );
+  });
+});
+
+describe("the ideas box", () => {
+  const addIdea = () =>
+    db.query<{ id: string }>(
+      `INSERT INTO ideas (idea, village, sender_hash) VALUES ('SAMPLE fix the steps', 'bioche', 'h')
+       RETURNING id`,
+    );
+
+  it("arrives new, is kept as sent, and only editors record what became of it", async () => {
+    await expect(
+      db.query(`INSERT INTO ideas (idea, sender_hash, status) VALUES ('x', 'h', 'noted')`),
+    ).rejects.toThrow(/A new idea has nothing from staff yet/);
+    const { rows } = await addIdea();
+    const id = rows[0].id;
+    await expect(
+      as(U.editor, (tx) => tx.query(`UPDATE ideas SET idea = 'other' WHERE id = $1`, [id])),
+    ).rejects.toThrow(/An idea is kept as sent/);
+    await expect(
+      as(U.treasurer, (tx) => tx.query(`UPDATE ideas SET status = 'noted' WHERE id = $1`, [id])),
+    ).rejects.toThrow(/Only an admin or editor can change ideas/);
+    await as(U.editor, (tx) =>
+      tx.query(`UPDATE ideas SET status = 'noted', staff_note = 'SAMPLE note' WHERE id = $1`, [id]),
+    );
+  });
+});
+
+describe("reported problems", () => {
+  const report = (extra = "", values = "") =>
+    db.query<{ id: string; number: number }>(
+      `INSERT INTO issues (kind, village, place, description, reporter_name, reporter_contact,
+         sender_hash${extra})
+       VALUES ('road', 'colihaut', 'SAMPLE bend', 'SAMPLE pothole', 'SAMPLE Reporter',
+         '767 555 0101', 'h'${values})
+       RETURNING id, number`,
+    );
+
+  it("wait, hidden, and a public report is never SAMPLE", async () => {
+    await expect(report(", published", ", true")).rejects.toThrow(/waits, hidden/);
+    await expect(report(", status, status_note", ", 'fixed', 'x'")).rejects.toThrow(
+      /waits, hidden/,
+    );
+    await expect(report(", is_sample", ", true")).rejects.toThrow(/issues_public_not_sample/);
+    const { rows } = await report();
+    const row = await db.query<{ published: boolean; published_at: Date | null }>(
+      `SELECT published, published_at FROM issues WHERE id = $1`,
+      [rows[0].id],
+    );
+    expect(row.rows[0]).toEqual({ published: false, published_at: null });
+  });
+
+  it("are published by an admin or editor, who can't change who reported them", async () => {
+    const { rows } = await report(", photo_path", ", 'issues/2026/x.jpg'");
+    const id = rows[0].id;
+    await expect(
+      as(U.treasurer, (tx) => tx.query(`UPDATE issues SET published = true WHERE id = $1`, [id])),
+    ).rejects.toThrow(/Only an admin or editor can change issues/);
+    await expect(
+      as(U.editor, (tx) => tx.query(`UPDATE issues SET reporter_name = 'x' WHERE id = $1`, [id])),
+    ).rejects.toThrow(/kept as sent/);
+    await expect(
+      as(U.editor, (tx) =>
+        tx.query(`UPDATE issues SET photo_path = 'issues/2026/other.jpg' WHERE id = $1`, [id]),
+      ),
+    ).rejects.toThrow(/keeps the photo it was sent with/);
+    // The photo shows only on a published report.
+    await expect(
+      as(U.editor, (tx) => tx.query(`UPDATE issues SET photo_public = true WHERE id = $1`, [id])),
+    ).rejects.toThrow(/issues_photo_public_checked/);
+    await as(U.editor, (tx) =>
+      tx.query(`UPDATE issues SET published = true, photo_public = true WHERE id = $1`, [id]),
+    );
+    const row = await db.query<{ published_at: Date | null }>(
+      `SELECT published_at FROM issues WHERE id = $1`,
+      [id],
+    );
+    expect(row.rows[0].published_at).not.toBeNull();
+  });
+
+  it("say who it was passed to, or why it was closed", async () => {
+    const { rows } = await report();
+    const id = rows[0].id;
+    for (const status of ["passed_on", "closed"]) {
+      await expect(
+        as(U.admin, (tx) => tx.query(`UPDATE issues SET status = $2 WHERE id = $1`, [id, status])),
+      ).rejects.toThrow(/issues_status_note_needed/);
+    }
+    await as(U.admin, (tx) =>
+      tx.query(
+        `UPDATE issues SET status = 'passed_on', status_note = 'SAMPLE Ministry' WHERE id = $1`,
+        [id],
+      ),
+    );
+  });
+
+  it("and the volunteer list and ideas are closed to the browser", async () => {
+    for (const role of ["anon", "authenticated"]) {
+      for (const table of ["volunteer_signups", "ideas", "issues"]) {
+        await db.exec(`SET ROLE ${role}`);
+        try {
+          await expect(db.query(`SELECT * FROM ${table}`)).rejects.toThrow(/permission denied/);
+        } finally {
+          await db.exec(`RESET ROLE`);
+        }
+      }
+    }
   });
 });

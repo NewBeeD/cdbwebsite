@@ -69,7 +69,7 @@ export function HelpButtons({ project, className }: { project: ProjectPage; clas
         </ButtonLink>
       ) : null}
       <ButtonLink
-        href={`/contact?about=volunteer&project=${q}`}
+        href={`/get-involved/volunteer?project=${q}`}
         variant={canGive ? "secondary" : "primary"}
         prefetch={false}
       >

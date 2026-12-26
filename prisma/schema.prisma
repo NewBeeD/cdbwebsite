@@ -321,17 +321,20 @@ model Project {
   createdAt        DateTime      @default(now()) @map("created_at") @db.Timestamptz
   updatedAt        DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
 
-  lead            User?              @relation("ProjectLead", fields: [leadId], references: [id])
-  milestones      Milestone[]
-  advocacyActions AdvocacyAction[]
-  transactions    Transaction[]
-  updates         Update[]
-  documents       Document[]
-  partners        ProjectPartner[]
-  volunteerDays   VolunteerSession[]
-  volunteerThanks VolunteerThanks[]
-  problems        ProjectProblem[]
-  promises        ManifestoPromise[]
+  lead             User?              @relation("ProjectLead", fields: [leadId], references: [id])
+  milestones       Milestone[]
+  advocacyActions  AdvocacyAction[]
+  transactions     Transaction[]
+  updates          Update[]
+  documents        Document[]
+  partners         ProjectPartner[]
+  volunteerDays    VolunteerSession[]
+  volunteerThanks  VolunteerThanks[]
+  problems         ProjectProblem[]
+  promises         ManifestoPromise[]
+  volunteerSignups VolunteerSignup[]
+  ideas            Idea[]
+  issues           Issue[]
 
   @@index([status])
   @@map("projects")
@@ -950,4 +953,145 @@ model PastPromise {
 
   @@index([saidOn])
   @@map("past_promises")
+}
+
+// ---------------------------------------------------------------------------
+// Get involved (plan, section 11): volunteer sign-ups, the ideas box and reported problems
+// ---------------------------------------------------------------------------
+
+/// The skills on the volunteer form (plan, section 11).
+enum VolunteerSkill {
+  building
+  cooking
+  coaching
+  tech
+  driving
+  teaching
+
+  @@map("volunteer_skill")
+}
+
+/// Volunteer sign-ups. PRIVATE (admin only, never public). The consent is the row itself.
+model VolunteerSignup {
+  id            String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name          String
+  phone         String?
+  email         String?
+  village       Village?
+  skills        VolunteerSkill[] @default([])
+  /// Anything else they can do, in their words.
+  otherSkills   String?          @map("other_skills")
+  /// When they are free, e.g. "Saturdays".
+  availability  String?
+  note          String?
+  /// The project page they came from, if any.
+  projectId     String?          @map("project_id") @db.Uuid
+  /// The exact sentence the person ticked to agree.
+  consentText   String           @map("consent_text")
+  consentedAt   DateTime         @default(now()) @map("consented_at") @db.Timestamptz
+  /// HMAC of the sender's IP address, only for the rate limit. Never the address itself.
+  senderHash    String           @map("sender_hash")
+  /// Set by the database when an admin records that someone got in touch with them.
+  contactedAt   DateTime?        @map("contacted_at") @db.Timestamptz
+  contactedById String?          @map("contacted_by") @db.Uuid
+  createdAt     DateTime         @default(now()) @map("created_at") @db.Timestamptz
+
+  project Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+
+  @@index([senderHash, createdAt])
+  @@index([createdAt])
+  @@map("volunteer_signups")
+}
+
+enum IdeaStatus {
+  new
+  noted
+  taken_up
+
+  @@map("idea_status")
+}
+
+/// The ideas box: "What should we fix next?". PRIVATE (admin and editors).
+model Idea {
+  id         String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  idea       String
+  village    Village?
+  /// Optional: who sent it and how to reach them (private).
+  name       String?
+  contact    String?
+  senderHash String     @map("sender_hash")
+  status     IdeaStatus @default(new)
+  /// Private note for the team.
+  staffNote  String?    @map("staff_note")
+  /// The project it became, if any.
+  projectId  String?    @map("project_id") @db.Uuid
+  createdAt  DateTime   @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt  DateTime   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  project Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+
+  @@index([senderHash, createdAt])
+  @@index([status, createdAt])
+  @@map("ideas")
+}
+
+/// What kind of problem: "a broken road, a light out, a water issue".
+enum IssueKind {
+  road
+  water
+  light
+  drain
+  rubbish
+  other
+
+  @@map("issue_kind")
+}
+
+enum IssueStatus {
+  open
+  passed_on
+  being_fixed
+  fixed
+  closed
+
+  @@map("issue_status")
+}
+
+/// Report a problem. Hidden until staff publish it; the reporter's name and contact are
+/// PRIVATE and never shown. The photo (location data stripped) shows only once staff tick it.
+model Issue {
+  id              String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  /// Public running number: "Issue #12".
+  number          Int         @unique @default(autoincrement())
+  kind            IssueKind
+  village         Village
+  /// Where exactly, e.g. "the bend below the school".
+  place           String
+  description     String
+  /// Path inside the private Storage bucket (a cleaned JPEG).
+  photoPath       String?     @map("photo_path")
+  /// Staff checked the photo shows no people, number plates or private details.
+  photoPublic     Boolean     @default(false) @map("photo_public")
+  published       Boolean     @default(false)
+  publishedAt     DateTime?   @map("published_at") @db.Timestamptz
+  status          IssueStatus @default(open)
+  /// Public: who it was passed to, what was done, or why it was closed.
+  statusNote      String?     @map("status_note")
+  statusChangedAt DateTime    @default(now()) @map("status_changed_at") @db.Timestamptz
+  /// The project or advocacy it became part of, if any.
+  projectId       String?     @map("project_id") @db.Uuid
+  /// PRIVATE: who reported it and how to reach them. Never shown in public.
+  reporterName    String?     @map("reporter_name")
+  reporterContact String?     @map("reporter_contact")
+  /// HMAC of the sender's IP (public form only). Never the address itself.
+  senderHash      String?     @map("sender_hash")
+  reportedAt      DateTime    @default(now()) @map("reported_at") @db.Timestamptz
+  isSample        Boolean     @default(false) @map("is_sample")
+  updatedAt       DateTime    @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  project Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+
+  @@index([published, status])
+  @@index([senderHash, reportedAt])
+  @@map("issues")
 }

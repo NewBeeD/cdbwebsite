@@ -11,6 +11,7 @@ import {
   VillageBusinesses,
   VillageEvents,
   VillageGroups,
+  VillageIssues,
   VillageNeeds,
   VillageNews,
   VillagePhotos,
@@ -56,6 +57,7 @@ const SECTIONS = [
   { id: "events", label: "Events" },
   { id: "news", label: "News" },
   { id: "needs", label: "Needs" },
+  { id: "problems", label: "Problems" },
   { id: "groups", label: "Groups" },
   { id: "businesses", label: "Businesses" },
 ] as const;
@@ -155,6 +157,12 @@ function VillageContent({ village }: { village: string }) {
 
         <HomeSection id="needs" title="What people here have asked for">
           <VillageNeeds village={village} needs={content.needs} />
+        </HomeSection>
+
+        <HomeSection id="problems" title="Problems reported here">
+          <Suspense fallback={<SectionLoading what="problems reported" className="min-h-32" />}>
+            <VillageIssues village={village} />
+          </Suspense>
         </HomeSection>
 
         <HomeSection id="groups" title="Local groups">

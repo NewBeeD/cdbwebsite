@@ -114,7 +114,7 @@ test("a project page has every part of the plan, in honest words", async ({ page
   );
   await expect(
     page.getByRole("link", { name: "Volunteer for this project" }).first(),
-  ).toHaveAttribute("href", "/contact?about=volunteer&project=sample-e2e-court");
+  ).toHaveAttribute("href", "/get-involved/volunteer?project=sample-e2e-court");
   await expect(page.getByText(/^Last updated/)).toBeVisible();
 });
 

@@ -37,6 +37,11 @@ export function SiteFooter() {
                 Send a message
               </Link>
             </li>
+            <li>
+              <Link href="/get-involved/report" prefetch={false} className={linkClass}>
+                Report a problem
+              </Link>
+            </li>
             {/* The link is set in the admin (site settings): it streams in after the page. */}
             <Suspense fallback={null}>
               <WhatsAppChannelItem />

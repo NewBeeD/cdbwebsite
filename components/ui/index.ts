@@ -2,7 +2,7 @@ export { Button, ButtonLink, buttonClasses } from "./Button";
 export type { ButtonSize, ButtonVariant } from "./Button";
 export { Link, LINK_CLASSES } from "./Link";
 export { Card } from "./Card";
-export { PromiseStatusBadge, StatusBadge, Tag, SampleTag } from "./Badge";
+export { IssueStatusBadge, PromiseStatusBadge, StatusBadge, Tag, SampleTag } from "./Badge";
 export { ProgressBar, ActionTally } from "./ProgressBar";
 export { MoneyAmount } from "./MoneyAmount";
 export { Table } from "./Table";

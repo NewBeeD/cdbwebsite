@@ -14,6 +14,7 @@ import { getPendingWork, type PendingEntry } from "@/lib/admin/pending";
 import { canAccess, describeRoles, isSection, SECTIONS, sectionsFor } from "@/lib/auth/roles";
 import { requireStaff } from "@/lib/auth/staff";
 import { countWaitingChecks } from "@/lib/emergency.server";
+import { countGetInvolvedWaiting } from "@/lib/get-involved.server";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
@@ -44,11 +45,16 @@ const entryColumns: readonly TableColumn<PendingEntry>[] = [
 
 export default async function DashboardPage({ searchParams }: PageProps<"/admin">) {
   const staff = await requireStaff("dashboard");
-  const [work, params, checks] = await Promise.all([
+  const seesGetInvolved = canAccess(staff.roles, "issues") || canAccess(staff.roles, "volunteers");
+  const [work, params, checks, involved] = await Promise.all([
     getPendingWork(staff),
     searchParams,
     canAccess(staff.roles, "checks") ? countWaitingChecks() : Promise.resolve(0),
+    seesGetInvolved ? countGetInvolvedWaiting() : Promise.resolve(null),
   ]);
+  const newVolunteers = canAccess(staff.roles, "volunteers") ? (involved?.volunteers ?? 0) : 0;
+  const newIdeas = canAccess(staff.roles, "ideas") ? (involved?.ideas ?? 0) : 0;
+  const newIssues = canAccess(staff.roles, "issues") ? (involved?.issues ?? 0) : 0;
 
   const denied = Array.isArray(params.denied) ? params.denied[0] : params.denied;
   const deniedSection = isSection(denied) ? SECTIONS[denied] : null;
@@ -60,7 +66,8 @@ export default async function DashboardPage({ searchParams }: PageProps<"/admin"
     !work.receipts &&
     !work.events &&
     work.ownWaiting === 0 &&
-    checks === 0;
+    checks === 0 &&
+    newVolunteers + newIdeas + newIssues === 0;
 
   return (
     <main className="flex flex-col gap-8">
@@ -99,6 +106,33 @@ export default async function DashboardPage({ searchParams }: PageProps<"/admin"
                 : `${checks} “Check on someone” requests`}
             </NextLink>{" "}
             waiting for a volunteer.
+          </p>
+        ) : null}
+
+        {newIssues > 0 ? (
+          <p>
+            <NextLink href="/admin/issues">
+              {newIssues === 1 ? "1 reported problem" : `${newIssues} reported problems`}
+            </NextLink>{" "}
+            to read before {newIssues === 1 ? "it goes" : "they go"} on the Issues list.
+          </p>
+        ) : null}
+
+        {newIdeas > 0 ? (
+          <p>
+            <NextLink href="/admin/ideas">
+              {newIdeas === 1 ? "1 new idea" : `${newIdeas} new ideas`}
+            </NextLink>{" "}
+            in the ideas box.
+          </p>
+        ) : null}
+
+        {newVolunteers > 0 ? (
+          <p>
+            <NextLink href="/admin/volunteers">
+              {newVolunteers === 1 ? "1 volunteer" : `${newVolunteers} volunteers`}
+            </NextLink>{" "}
+            waiting for someone to get in touch.
           </p>
         ) : null}
 

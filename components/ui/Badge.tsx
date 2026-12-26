@@ -1,6 +1,7 @@
 import type { ComponentType, ReactNode, SVGProps } from "react";
 import { cx } from "@/lib/cx";
 import { STATUS_LABELS, type ProjectStatus } from "@/lib/design/status";
+import { ISSUE_STATUS_LABELS, ISSUE_STATUS_PLATES, type IssueStatus } from "@/lib/issues";
 import { PROMISE_STATUS_LABELS, PROMISE_STATUS_PLATES, type PromiseStatus } from "@/lib/promises";
 import {
   AdvocatingIcon,
@@ -90,7 +91,45 @@ export function PromiseStatusBadge({
   status: PromiseStatus;
   className?: string;
 }) {
-  const plate = PROMISE_STATUS_PLATES[status];
+  return (
+    <PlateBadge
+      plate={PROMISE_STATUS_PLATES[status]}
+      label={PROMISE_STATUS_LABELS[status]}
+      className={className}
+    />
+  );
+}
+
+/**
+ * A reported problem's status (the Issues list), with the plate it reads like (Reported =
+ * Idea's dashed outline, Passed to the authorities = Advocating, Fixed = Completed...).
+ */
+export function IssueStatusBadge({
+  status,
+  className,
+}: {
+  status: IssueStatus;
+  className?: string;
+}) {
+  return (
+    <PlateBadge
+      plate={ISSUE_STATUS_PLATES[status]}
+      label={ISSUE_STATUS_LABELS[status]}
+      className={className}
+    />
+  );
+}
+
+/** A plate with its icon, then words of its own (promises and issues). */
+function PlateBadge({
+  plate,
+  label,
+  className,
+}: {
+  plate: ProjectStatus;
+  label: string;
+  className?: string;
+}) {
   const Icon = ICONS[plate];
   return (
     <span
@@ -104,7 +143,7 @@ export function PromiseStatusBadge({
       </span>
       <span>
         <span className="sr-only">Status: </span>
-        {PROMISE_STATUS_LABELS[status]}
+        {label}
       </span>
     </span>
   );

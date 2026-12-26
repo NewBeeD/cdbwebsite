@@ -9,6 +9,10 @@ import { EmptyState, Link, SampleTag, Tag } from "@/components/ui";
 import { CalendarIcon, ClockIcon, PinIcon } from "@/components/ui/icons";
 import { getPlan } from "@/content/manifesto";
 import { formatDate } from "@/lib/dates";
+import { REPORT_PATH } from "@/lib/get-involved";
+import { issuesHref } from "@/lib/issues";
+import { getPublicIssues } from "@/lib/issues.server";
+import { IssueList } from "@/components/issues/IssueList";
 import {
   EVENT_TYPE_LABELS,
   eventPath,
@@ -358,17 +362,68 @@ export function VillageNeeds({
           ))}
         </ul>
       ) : null}
-      <Todo>
-        {toConfirm ?? "Other needs people have raised here."} Problems reported through the site
-        will show here too, once they have been checked.
-      </Todo>
-      <p className="mt-2 max-w-[65ch] text-pretty">
-        Something that needs fixing in {VILLAGE_PAGE_NAMES[village]}?{" "}
-        <Link href="/contact" prefetch={false}>
-          Tell us about it
-        </Link>
-        .
-      </p>
+      <Todo>{toConfirm ?? "Other needs people have raised here."}</Todo>
+    </>
+  );
+}
+
+/** How many reported problems a village page shows before linking to the full list. */
+export const VILLAGE_ISSUES_SHOWN = 5;
+
+/**
+ * Problems reported here, once staff have read them (still open first). Never who reported
+ * them. Always ends with "Report a problem", so the section is useful even when empty.
+ */
+export async function VillageIssues({ village }: { village: Village }) {
+  await connection();
+  let issues;
+  try {
+    issues = (await getPublicIssues()).filter((i) => i.village === village);
+  } catch (error) {
+    console.error(`Village ${village}: could not load reported problems`, error);
+    return <SectionUnavailable what="problems reported" />;
+  }
+  const report = (
+    <p className="mt-4 max-w-[65ch] text-pretty">
+      Something that needs fixing in {VILLAGE_PAGE_NAMES[village]}?{" "}
+      <Link href={REPORT_PATH} prefetch={false}>
+        Report a problem
+      </Link>
+      .
+    </p>
+  );
+  if (issues.length === 0) {
+    return (
+      <>
+        <p className="max-w-[65ch] text-pretty text-ink-muted">
+          No problems on the list for {VILLAGE_PAGE_NAMES[village]} yet. Reports show here once we
+          have read them.
+        </p>
+        {report}
+      </>
+    );
+  }
+  return (
+    <>
+      <IssueList
+        issues={issues.slice(0, VILLAGE_ISSUES_SHOWN)}
+        headingLevel={3}
+        showVillage={false}
+      />
+      {issues.length > VILLAGE_ISSUES_SHOWN ? (
+        <p className="mt-4">
+          <Link href={issuesHref({ village })} prefetch={false}>
+            All {issues.length} problems reported in {VILLAGE_PAGE_NAMES[village]}
+          </Link>
+        </p>
+      ) : (
+        <p className="mt-4">
+          <Link href={issuesHref({ village })} prefetch={false}>
+            The list of problems reported in {VILLAGE_PAGE_NAMES[village]}
+          </Link>
+        </p>
+      )}
+      {report}
     </>
   );
 }

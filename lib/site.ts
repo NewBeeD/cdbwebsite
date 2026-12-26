@@ -29,8 +29,8 @@ export const MAIN_NAV: readonly NavItem[] = [
   { href: "/every-dollar", label: "Every Dollar" },
   { href: "/events", label: "Events" },
   { href: "/about", label: "About" },
-  // Donate is Phase 1; a separate Get involved page comes in Phase 2 and can take this slot.
-  { href: "/donate", label: "Get involved / Donate" },
+  // The Get involved page (Prompt 7.5) leads to Donate, volunteering, ideas and problems.
+  { href: "/get-involved", label: "Get involved / Donate" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -39,7 +39,9 @@ export const EMERGENCY_HREF = "/emergency";
 
 /** The menu: in emergency mode, the emergency page comes first. */
 export function mainNav(emergency: boolean): readonly NavItem[] {
-  return emergency ? [{ href: EMERGENCY_HREF, label: "Emergency", plain: true }, ...MAIN_NAV] : MAIN_NAV;
+  return emergency
+    ? [{ href: EMERGENCY_HREF, label: "Emergency", plain: true }, ...MAIN_NAV]
+    : MAIN_NAV;
 }
 
 /** Policy pages (built as MDX in Prompt 3.5). */

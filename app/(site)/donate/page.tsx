@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 /** When the words on this page last changed. Update it when you edit the copy. */
-const COPY_UPDATED = "2026-12-22";
+const COPY_UPDATED = "2026-12-25";
 
 /**
  * Donate (plan, section 11): choose the campaign or one project, then give by bank
@@ -28,7 +28,11 @@ export default function DonatePage({ searchParams }: PageProps<"/donate">) {
   return (
     <>
       <PageHeader
-        crumbs={[{ label: "Home", href: "/" }, { label: "Get involved / Donate" }]}
+        crumbs={[
+          { label: "Home", href: "/" },
+          { label: "Get involved", href: "/get-involved" },
+          { label: "Donate" },
+        ]}
         kicker={<Kweyol phrase={KWEYOL.thanks} />}
         title="Give, and see where it goes"
         lead="Every gift is shown on Every Dollar: what came in, and what it was spent on, with the receipts."
@@ -52,10 +56,7 @@ export default function DonatePage({ searchParams }: PageProps<"/donate">) {
         </p>
       </section>
 
-      <section
-        aria-labelledby="policy-title"
-        className="mt-10 rounded-md bg-ground-2 px-4 py-4"
-      >
+      <section aria-labelledby="policy-title" className="mt-10 rounded-md bg-ground-2 px-4 py-4">
         <h2 id="policy-title" className="text-xl font-bold">
           Our donation policy, in short
         </h2>
@@ -75,8 +76,9 @@ export default function DonatePage({ searchParams }: PageProps<"/donate">) {
         </h2>
         <ul className="mt-2 max-w-[65ch] list-disc space-y-1.5 pl-5">
           <li>
-            Give your time on a project day: see what&rsquo;s on in{" "}
-            <Link href="/events">Events</Link>.
+            Give your time on a project day:{" "}
+            <Link href="/get-involved/volunteer">sign up to volunteer</Link>, or see what&rsquo;s on
+            in <Link href="/events">Events</Link>.
           </li>
           <li>
             Give materials or the loan of a vehicle. They are shown at an estimated value.{" "}

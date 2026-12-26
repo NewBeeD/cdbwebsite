@@ -66,6 +66,9 @@ export type Section =
   | "promises"
   | "messages"
   | "subscribers"
+  | "volunteers"
+  | "ideas"
+  | "issues"
   | "emergency"
   | "checks"
   | "settings"
@@ -129,6 +132,24 @@ export const SECTIONS: Record<Section, SectionInfo> = {
     description: "People who asked for news by email or WhatsApp (private).",
     roles: ["admin"],
   },
+  volunteers: {
+    href: "/admin/volunteers",
+    label: "Volunteers",
+    description: "People who signed up to volunteer, with their skills (private).",
+    roles: ["admin"],
+  },
+  ideas: {
+    href: "/admin/ideas",
+    label: "Ideas box",
+    description: "Ideas sent in: what should we fix next? (private).",
+    roles: ["admin", "editor"],
+  },
+  issues: {
+    href: "/admin/issues",
+    label: "Problems reported",
+    description: "Read reported problems, publish them on the Issues list and keep their status.",
+    roles: ["admin", "editor"],
+  },
   emergency: {
     href: "/admin/emergency",
     label: "Emergency page",
@@ -170,6 +191,9 @@ export const SECTION_ORDER: readonly Section[] = [
   "promises",
   "messages",
   "subscribers",
+  "volunteers",
+  "ideas",
+  "issues",
   "checks",
   "emergency",
   "settings",

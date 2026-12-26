@@ -164,5 +164,6 @@ SELECT GREATEST(
      WHERE u.status = 'published'
        AND ($1::village = ANY (u.villages) OR u.project_id IN (SELECT id FROM vp))),
   (SELECT max(p.updated_at) FROM promises p
-     WHERE $1::village = ANY (p.villages) OR cardinality(p.villages) = 0)
+     WHERE $1::village = ANY (p.villages) OR cardinality(p.villages) = 0),
+  (SELECT max(i.updated_at) FROM issues i WHERE i.published AND i.village = $1::village)
 ) AS latest`;

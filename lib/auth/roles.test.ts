@@ -46,6 +46,9 @@ describe("sections by role", () => {
       "promises",
       "messages",
       "subscribers",
+      "volunteers",
+      "ideas",
+      "issues",
       "checks",
       "emergency",
       "settings",
@@ -91,8 +94,26 @@ describe("sections by role", () => {
       "projects",
       "content",
       "promises",
+      "ideas",
+      "issues",
       "emergency",
     ]);
+  });
+
+  it("keeps the volunteer list for the admin only", () => {
+    for (const role of [
+      "treasurer",
+      "editor",
+      "project_lead",
+      "reviewer",
+      "board_member",
+      "volunteer",
+    ] as Role[]) {
+      expect(canAccess([role], "volunteers")).toBe(false);
+    }
+    expect(canAccess(["admin"], "volunteers")).toBe(true);
+    expect(canAccess(["editor"], "issues")).toBe(true);
+    expect(canAccess(["project_lead"], "issues")).toBe(false);
   });
 
   it("shows only the dashboard to someone with no role", () => {

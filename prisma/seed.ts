@@ -743,9 +743,51 @@ async function main() {
     }),
   );
 
+  // --- Problems reported (SAMPLE): staff-entered, so no sender fingerprint. Every report
+  // arrives hidden; the editor then publishes it and sets its status.
+  const reports = [
+    {
+      kind: "road",
+      village: "colihaut",
+      place: "SAMPLE The bend below the school",
+      description: "SAMPLE text. A deep pothole on the bend, filling with water after rain.",
+      status: "passed_on",
+      statusNote: "SAMPLE Letter to the Ministry of Public Works, 2 Dec 2026.",
+    },
+    {
+      kind: "light",
+      village: "dublanc",
+      place: "SAMPLE Syndicate junction",
+      description: "SAMPLE text. The street light at the junction has been out for three weeks.",
+      status: "open",
+      statusNote: null,
+    },
+    {
+      kind: "drain",
+      village: "bioche",
+      place: "SAMPLE By the bus stop",
+      description: "SAMPLE text. The drain is blocked and the road floods in heavy rain.",
+      status: "fixed",
+      statusNote: "SAMPLE Cleared by a volunteer crew.",
+    },
+  ] as const;
+  await as(U.editor, async (tx) => {
+    for (const r of reports) {
+      const { status, statusNote, ...rest } = r;
+      const row = await tx.issue.create({
+        data: { ...rest, isSample: true },
+        select: { id: true },
+      });
+      await tx.issue.update({
+        where: { id: row.id },
+        data: { published: true, status, statusNote },
+      });
+    }
+  });
+
   console.log(
     `Seeded SAMPLE data: 4 projects (${electricity.slug} has 3 actions), ${ids.length} money ` +
-      "entries (1 pending, 1 correction, 1 in US$), 2 reconciled months, 4 upcoming events (1 with its date to be confirmed).",
+      "entries (1 pending, 1 correction, 1 in US$), 2 reconciled months, 4 upcoming events (1 with its date to be confirmed), 3 problems reported.",
   );
 }
 

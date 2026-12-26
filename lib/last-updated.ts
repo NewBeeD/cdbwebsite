@@ -17,6 +17,8 @@ export const PAGE_DATA_SOURCES = {
   promises: `SELECT GREATEST((SELECT max(updated_at) FROM promises), (SELECT max(changed_at) FROM promise_changes))`,
   /** The record of past government promises. */
   pastPromises: `SELECT max(updated_at) FROM past_promises`,
+  /** The public Issues list: published reports only. */
+  issues: `SELECT max(updated_at) FROM issues WHERE published`,
   /** The emergency page: its items, and the emergency switch and message (once saved by someone). */
   emergency: `SELECT GREATEST((SELECT max(updated_at) FROM emergency_items), (SELECT max(updated_at) FROM site_settings WHERE updated_by IS NOT NULL))`,
 } as const;
